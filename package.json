@@ -8,7 +8,7 @@
     "node": ">=20"
   },
   "license": "MIT",
-  "name": "ades-muse",
+  "name": "ades-experimental-studio",
   "private": false,
   "scripts": {
     "qa": "npm test && npm run qa:v23 && npm run qa:v24 && npm run qa:v25 && npm run qa:v26",
@@ -23,5 +23,5 @@
     "refs": "node scripts/reference-inspector.mjs"
   },
   "type": "module",
-  "version": "2.6.0"
+  "version": "3.0.0-experimental.0"
 }
