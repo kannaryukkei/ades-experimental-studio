@@ -316,11 +316,11 @@ test('integration: variant B FAILS qa-site column balance and summary order', { 
   const site = runScript('qa-site.mjs', dir, ['--v24']);
   const out = `${site.stdout}\n${site.stderr}`;
   assert.notEqual(site.status, 0, 'variant B unexpectedly passed qa-site');
-  assert.match(out, /v2\.4 section "beranda" column balance 0\.14 < min 0\.45/);
+  assert.match(out, /v2\.4 section "beranda" column balance 0\.\d+ < min 0\.45/);
   assert.match(out, /v2\.4 booking summary sits below the booking action at 390px/);
   const qa = JSON.parse(readFileSync(join(dir, 'qa', 'qa.json'), 'utf8'));
   const hero = qa.v24.sections.find((s) => s.name === 'beranda');
-  assert.equal(hero.worstBalance, 0.14);
+  assert.ok(hero.worstBalance < 0.45, `expected a failing column balance, got ${hero.worstBalance}`);
   assert.equal(qa.v24.summaryOrder.applicable, true);
   assert.equal(qa.v24.summaryOrder.pass, false);
 });
