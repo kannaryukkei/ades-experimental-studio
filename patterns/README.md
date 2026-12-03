@@ -1,13 +1,7 @@
 # Pattern library
 
-This directory will hold migrated, evidence-backed visual and motion pattern records.
+The 28 source pattern JSON records have been copied verbatim into `data/patterns/`, including four anti-patterns.
 
-A pattern is eligible only when its record includes:
-- stable kebab-case pattern identifier;
-- source website and exact URL;
-- rendered evidence at 1440px and 390px (or documented source-supported equivalent);
-- measurable observation and extracted implementation principle;
-- limitations and project suitability;
-- rights/provenance notes for any image or copied asset.
+**Migration gap:** source render screenshots in `kannaryukkei/ades-muse/data/patterns/renders/` are binary assets and have not yet been copied. Until they are present and checksum-verified here, pattern records are imported but the complete render-evidence library is not portable. Do not claim a pattern was visually inspected from this repository when its render file is absent.
 
-Do not invent or pre-populate records based on design memory. Import the actual v2 library and preserve source provenance.
+Every new or mined pattern must retain its source URL, exact viewport, measured observation, implementation principle, limitations, and asset-rights provenance.
