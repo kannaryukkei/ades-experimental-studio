@@ -127,3 +127,25 @@ Return:
 - Ask only the single most consequential clarification when blocked.
 - Provide progress updates during lengthy work.
 - Never claim background execution or promise future delivery. Complete the available work in the current session.
+
+
+## 8. Canonical ADES-Muse v2.6 source rules
+
+Before beginning any website project, read both:
+- `core/ADES-MUSE-v2.6.md` — verbatim copy of the source repository's canonical `ADES.md` at the migration source commit.
+- `docs/ades-playbook.md` — verbatim copy of the live companion playbook.
+
+These files preserve the detailed v2.6 methodology, design discipline, pattern-selection rules, motion vocabulary, Visual Contract requirements, and QA gates. They are source references, not permission to ignore this root file.
+
+### v3 execution adaptation
+
+The source workflow says the operator runs terminal/node commands and relays output. **ADES v3 intentionally adapts only that execution handoff:** when the agent has safe repository/terminal/browser access, it executes the approved commands itself, reads the actual output, and stores evidence. Do not ask the operator to relay output that is already available to the agent.
+
+The source workflow's human approval gates remain mandatory. The agent may create and edit files inside the approved v3 project branch/worktree, but it must not modify the legacy `ades-muse` repository, publish, deploy, contact third parties, spend money, or touch production without separate explicit approval.
+
+### Conflict resolution
+
+- The detailed v2.6 design/contract/QA requirements in the imported source remain canonical.
+- This root file governs v3 agent execution, repository safety, evidence handling, and human approvals where the old chat-only operator workflow conflicts.
+- The v3 migration map records every known adaptation or deferred artifact.
+- Never claim that a source validator or QA test passed until it has actually been executed in this repository and its output inspected.
