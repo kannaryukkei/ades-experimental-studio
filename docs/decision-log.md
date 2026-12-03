@@ -18,3 +18,11 @@
 - **Deferred:** binary pattern render PNGs and large motion-demo media. The four Roda Pagi example photographs were preserved in SVG wrappers with unchanged embedded JPEG bytes.
 - **Validation:** GitHub Actions workflow added. `npm ci` and Chromium installation completed in the first run; test suite was still running at the time of this update. No test pass is claimed yet.
 - **Safety:** original `ades-muse` repository and v3 `main` branch remain untouched.
+
+
+## 2026-12-04 — First CI validation findings
+
+- **Environment:** GitHub Actions, Node 24, npm install and Chromium setup completed successfully.
+- **First test run:** failed. It revealed missing shared test-fixture vendor files and missing Roda Pagi example assets; those files/assets have since been added (Roda photos are embedded unchanged in SVG wrappers).
+- **Additional finding:** a v2.4 rendered fixture assertion expected a 0.14 column-balance measurement while Chromium measured 0.13; the associated summary-order check also failed. This needs a fresh run and, if it persists, comparison with the source repository baseline before any test or threshold is changed.
+- **Current status:** rerun not yet confirmed. Do not describe the suite as passing or the 429-check target as verified.
