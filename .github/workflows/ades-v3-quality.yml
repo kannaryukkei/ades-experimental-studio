@@ -11,6 +11,8 @@ on:
       - 'schemas/**'
       - 'scripts/**'
       - 'test/**'
+      - 'examples/**'
+      - 'archive/**'
       - 'package.json'
       - 'package-lock.json'
       - '.github/workflows/ades-v3-quality.yml'
