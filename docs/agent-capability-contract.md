@@ -24,6 +24,22 @@ ADES is agent-agnostic in methodology, not capability-agnostic. An environment i
 
 Never claim full ADES compatibility based on GitHub and terminal access alone. Browser rendering and interaction testing are essential.
 
+## Documented instruction discovery
+
+The canonical root AGENTS.md is intentionally shared rather than duplicated:
+
+| Environment | Documented repository instruction discovery | Repository adapter |
+|---|---|---|
+| Codex | AGENTS.md files are discovered from repository root through current working directory | adapters/codex/README.md |
+| Cursor | Supports AGENTS.md; project-specific rules may also live in .cursor/rules/*.mdc | adapters/cursor/README.md |
+| Antigravity | Discovers AGENTS.md or GEMINI.md at workspace/repository root; modular rules may live in .agents/rules/*.md | adapters/antigravity/README.md |
+
+This is configuration-level compatibility only. It does not prove that any installed agent version loads the file correctly in this project, has the required tools, or can complete browser QA. See the official product documentation: [Codex instructions](https://developers.openai.com/cookbook/examples/gpt-5/codex_prompting_guide), [Cursor agent best practices](https://cursor.com/blog/agent-best-practices), and [Antigravity rules](https://antigravity.google/docs/rules/).
+
+## Shared smoke test
+
+Run the conformance prompt in adapters/README.md in each product. Record product/version/date, repository mode, terminal permission model, internet access, browser rendering and interaction tools, screenshot/artifact path, approval behavior, and limitations. Do not claim a capability merely because the product advertises it; capture observed evidence.
+
 ## Adapter conformance
 
 For each agent adapter, record:
@@ -35,4 +51,4 @@ For each agent adapter, record:
 - Approval/confirmation mechanism.
 - Known limitations and safe fallback.
 
-Adapters provide invocation hints only. The root `AGENTS.md` and core methodology remain authoritative.
+Adapters provide invocation hints only. The root AGENTS.md and core methodology remain authoritative.
