@@ -5,7 +5,7 @@
 **Source commit:** `a96676632e8617fcd525e3728c576a0f176d1a59`  
 **Target repository:** `kannaryukkei/ades-experimental-studio`  
 **Target branch:** `ades-v3-foundation`  
-**Migration status:** Core text methodology, v2.3–v2.6 schemas, v2.6 validator/QA scripts, 28 pattern records, pattern/reference guidance, npm metadata, tests, and text fixtures have been imported. Binary pattern renders and large motion-demo assets remain to be copied and verified; the Roda Pagi example photographs are now preserved as SVG wrappers containing their original JPEG bytes. Tests have not yet been executed in the target repository.
+**Migration status:** Core text methodology, v2.3–v2.6 schemas, v2.6 validator/QA scripts, 28 pattern records, pattern/reference guidance, npm metadata, tests, and text fixtures have been imported. Binary pattern renders and large motion-demo assets remain to be copied and verified; the Roda Pagi example photographs are now preserved as SVG wrappers containing their original JPEG bytes. The first GitHub Actions run executed the test suite and failed; missing shared vendor fixtures and example media were subsequently added. A new run is being evaluated.
 
 ## Preservation promise
 
