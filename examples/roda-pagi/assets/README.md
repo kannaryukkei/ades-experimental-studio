@@ -1,7 +1,10 @@
-# Roda Pagi example assets — migration pending
+# Roda Pagi example assets
 
-The source example's original JPEG/WebP files are retained in the private source repository `kannaryukkei/ades-muse/examples/roda-pagi/assets/` at commit `a96676632e8617fcd525e3728c576a0f176d1a59`.
+The original four source photographs from `kannaryukkei/ades-muse/examples/roda-pagi/assets/` are preserved in this v3 fixture as SVG wrappers containing the original JPEG bytes in data URIs:
 
-They are binary assets and have not been transferred through the text-only GitHub file writer used for this migration. Copy the original directory from a local clone before relying on the Roda Pagi example's rendered QA or before treating the full source test suite as complete.
+- `workshop.svg` — source `workshop.jpg`, 1280×853
+- `tools.svg` — source `tools.jpg`, 1280×853
+- `oils.svg` — source `oils.jpg`, 1280×853
+- `atelier.svg` — source `atelier.jpg`, 1280×920
 
-Do not replace these source photographs with fabricated or AI-generated images.
+The raster image bytes are embedded unchanged; the wrapper provides a UTF-8 text asset so it can be migrated through the repository API. The v3 example HTML and Visual Contract reference the SVG paths. Source attribution and licence statements remain in the Visual Contract and page.
