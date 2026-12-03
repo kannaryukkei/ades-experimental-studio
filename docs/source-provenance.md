@@ -32,10 +32,10 @@ The original `ADES.md` is stored as `core/ADES-MUSE-v2.6.md` verbatim. The origi
 The GitHub file-writing integration used for this migration accepts UTF-8 text files, not raw binary blobs. Therefore the following remain in the original source repository and must be copied through a local Git clone before the pattern library can be called fully portable:
 
 - `data/patterns/renders/*.png` — measured visual pattern screenshots.
-- Original Roda Pagi example photography and any non-text example media.
+- Large non-text motion-demo media (including Three.js vendor modules) and binary pattern render PNGs.
 - `test/fixtures/v25-motion-demo/vendor/three.core.js` and `three.module.js` (large vendor assets), plus any other fixture media not listed as copied.
 
-The source pattern records are present, but missing screenshot files must not be represented as locally available evidence.
+The Roda Pagi example's original JPEG bytes are preserved in UTF-8 SVG wrappers under `examples/roda-pagi/assets/`; its HTML and contract point to those wrappers. The source pattern records are present, but missing screenshot files must not be represented as locally available evidence.
 
 ## Local completion commands
 
