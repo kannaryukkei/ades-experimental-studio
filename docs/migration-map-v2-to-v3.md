@@ -5,7 +5,7 @@
 **Source commit:** `a96676632e8617fcd525e3728c576a0f176d1a59`  
 **Target repository:** `kannaryukkei/ades-experimental-studio`  
 **Target branch:** `ades-v3-foundation`  
-**Migration status:** Core text methodology, v2.3–v2.6 schemas, v2.6 validator/QA scripts, 28 pattern records, pattern/reference guidance, npm metadata, tests, and text fixtures have been imported. Binary pattern renders and original project image assets remain to be copied and verified. Tests have not yet been executed in the target repository.
+**Migration status:** Core text methodology, v2.3–v2.6 schemas, v2.6 validator/QA scripts, 28 pattern records, pattern/reference guidance, npm metadata, tests, and text fixtures have been imported. Binary pattern renders and large motion-demo assets remain to be copied and verified; the Roda Pagi example photographs are now preserved as SVG wrappers containing their original JPEG bytes. Tests have not yet been executed in the target repository.
 
 ## Preservation promise
 
@@ -48,7 +48,7 @@ All copied source text is intended to remain behavior-identical at this stage. D
 ## Known migration gaps
 
 1. **Binary pattern renders:** `data/patterns/renders/*.png` have not been transferred. Pattern JSON records are present, but screenshots must be copied from the source repository before claiming the visual pattern library is fully portable. Source location: `kannaryukkei/ades-muse:data/patterns/renders/`.
-2. **Large binary/demo assets:** original example photography and any non-text motion-demo vendor bundles have not been transferred. Text QA fixtures and v2.5/v2.6 local vendor fixtures needed by the main measurement tests have been copied.
+2. **Large binary/demo assets:** the four Roda Pagi source photographs are embedded unchanged in SVG wrappers; the v2.5 motion demo's large Three.js vendor modules and binary pattern screenshots have not been transferred. Text QA fixtures and v2.5/v2.6 local vendor fixtures needed by the main measurement tests have been copied.
 3. **Legacy examples:** `examples/roda-pagi` has not been imported in full because its image assets are binary. The npm quality entry point must use the self-contained test fixtures until that example is copied with its original assets.
 4. **Validation status:** schemas, scripts, and tests are present but **NOT RUN** in the target branch. No 429/429 v2.6 proof claim is made until the imported suite passes in v3.
 5. **Agent compatibility:** Codex/Cursor/Antigravity remain NOT VERIFIED until each environment passes the capability contract, especially rendered browser inspection and interaction QA.
