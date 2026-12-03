@@ -29,7 +29,7 @@ The agent owns safe execution within the approved scope: repository inspection, 
 - reference, hero, body-pattern and quality guidance
 - test suites and text fixtures for contract and motion QA
 
-**Important:** Binary pattern screenshots and some original example/demo assets are still missing from this branch. Imported tests have not yet been run here. See [migration status](docs/migration-map-v2-to-v3.md).
+**Important:** Binary pattern screenshots and large motion-demo assets are still missing. The Roda Pagi example photographs are preserved in text-safe SVG wrappers. Imported tests have not yet completed in this branch. See [migration status](docs/migration-map-v2-to-v3.md).
 
 ## Repository layout
 
