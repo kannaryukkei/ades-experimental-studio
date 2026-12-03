@@ -1,0 +1,66 @@
+name: ADES v3 quality
+
+on:
+  push:
+    branches: [ades-v3-foundation, main]
+    paths:
+      - 'AGENTS.md'
+      - 'core/**'
+      - 'docs/**'
+      - 'data/**'
+      - 'schemas/**'
+      - 'scripts/**'
+      - 'test/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/ades-v3-quality.yml'
+  pull_request:
+    branches: [ades-v3-foundation, main]
+    paths:
+      - 'AGENTS.md'
+      - 'core/**'
+      - 'docs/**'
+      - 'data/**'
+      - 'schemas/**'
+      - 'scripts/**'
+      - 'test/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/ades-v3-quality.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Run source test suite
+        run: npm test
+      - name: Validate Visual Contract versions
+        run: |
+          npm run qa:v23
+          npm run qa:v24
+          npm run qa:v25
+          npm run qa:v26
+      - name: Run v2.6 rendered commercial QA fixture
+        run: npm run qa:commercial
+      - name: Upload QA evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ades-v3-qa-evidence
+          path: test/fixtures/v26-site/qa/
+          if-no-files-found: warn
