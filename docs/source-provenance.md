@@ -35,7 +35,7 @@ The GitHub file-writing integration used for this migration accepts UTF-8 text f
 - Large non-text motion-demo media (including Three.js vendor modules) and binary pattern render PNGs.
 - `test/fixtures/v25-motion-demo/vendor/three.core.js` and `three.module.js` (large vendor assets), plus any other fixture media not listed as copied.
 
-The Roda Pagi example's original JPEG bytes are preserved in UTF-8 SVG wrappers under `examples/roda-pagi/assets/`; its HTML and contract point to those wrappers. The source pattern records are present, but missing screenshot files must not be represented as locally available evidence.
+The Roda Pagi example retains both the original JPEG files (`workshop.jpg`, `tools.jpg`, `oils.jpg`, `atelier.jpg`) and UTF-8 SVG wrappers containing those unchanged JPEG bytes. The live HTML and Visual Contract point to the original JPEG paths so legacy frozen contracts and current commercial QA resolve the same assets. The source pattern records are present, but missing screenshot files must not be represented as locally available evidence.
 
 ## Local completion commands
 
