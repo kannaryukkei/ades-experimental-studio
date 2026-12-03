@@ -31,6 +31,10 @@ on:
       - '.github/workflows/ades-v3-quality.yml'
   workflow_dispatch:
 
+concurrency:
+  group: ades-v3-quality-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
