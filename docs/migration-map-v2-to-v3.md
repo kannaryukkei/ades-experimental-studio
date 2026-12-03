@@ -1,26 +1,28 @@
 # Migration Map — ADES-Muse v2.6 to ADES v3
 
-**Source repository:** `kannaryukkei/ades-muse`  
-**Source branch:** `main`  
-**Source commit:** `a96676632e8617fcd525e3728c576a0f176d1a59`  
-**Target repository:** `kannaryukkei/ades-experimental-studio`  
-**Target branch:** `ades-v3-foundation`  
-**Migration status:** Core text methodology, v2.3–v2.6 schemas, v2.6 validator/QA scripts, 28 pattern records, pattern/reference guidance, npm metadata, tests, and text fixtures have been imported. The four Roda Pagi photographs are present as original JPEG files and as UTF-8 SVG wrappers containing the unchanged JPEG bytes. Binary pattern renders and large motion-demo assets remain to be copied and verified. CI exposed legacy contract paths and a browser-sensitive exact measurement assertion; the JPEG paths have been restored and the regression assertion now checks the intended threshold rather than a single browser-specific decimal.
+**Source repository:** kannaryukkei/ades-muse  
+**Source branch:** main  
+**Source commit:** a96676632e8617fcd525e3728c576a0f176d1a59  
+**Target repository:** kannaryukkei/ades-experimental-studio  
+**Target branch:** ades-v3-foundation  
+**Migration status:** Core methodology, v2.3–v2.6 schemas and QA engine, 28 pattern records, guidance, npm metadata, tests, text fixtures, original Roda Pagi JPEGs, all seven motion-demo vendor modules, and 54 of 56 responsive pattern screenshots are imported. Two large pattern screenshots remain outstanding. CI dependency installation and browser setup pass; the source test suite is being rerun after restoring legacy image paths and making one browser-sensitive regression assertion threshold-based.
 
 ## Preservation promise
 
-The successful Muse.ai v2 workflow remains the quality benchmark. This migration copies source files into a separate repository/branch; it does not modify `ades-muse`.
+The successful Muse.ai v2 workflow remains the quality benchmark. This migration copies source files into a separate repository/branch; it does not modify ades-muse.
 
 ## Imported source assets
 
-- `core/ADES-MUSE-v2.6.md` — source `ADES.md` copied verbatim.
-- `docs/ades-playbook.md`, `docs/pattern-library.md`, `docs/body-patterns.md`, `docs/hero-patterns.md`, `docs/reference-library.md`, `docs/sellable-bar.md`, `docs/what-ten-looks-like.md`.
-- `data/repo-library.json`, `data/verdicts.md`, and all 28 JSON records in `data/patterns/` (including four anti-pattern records).
-- `schemas/visual-contract-v2.3.schema.json` through `visual-contract-v2.6.schema.json`.
-- `scripts/`: v2.3–v2.6 contract validators, site/commercial QA, reference inspector, motion and version-specific measurement utilities, image-quality utility.
-- `test/`: source test files and the valid/invalid contract and HTML fixture files required by the imported tests, including v2.3–v2.6 site fixtures and their text vendor stubs.
+- core/ADES-MUSE-v2.6.md — source ADES.md copied verbatim.
+- docs/ades-playbook.md, docs/pattern-library.md, docs/body-patterns.md, docs/hero-patterns.md, docs/reference-library.md, docs/sellable-bar.md, docs/what-ten-looks-like.md.
+- data/repo-library.json, data/verdicts.md, and all 28 JSON records in data/patterns/ (including four anti-pattern records).
+- 54 responsive screenshot PNGs under data/patterns/renders/ (1440px and 390px evidence where available).
+- schemas/visual-contract-v2.3.schema.json through visual-contract-v2.6.schema.json.
+- scripts/: v2.3–v2.6 contract validators, site/commercial QA, reference inspector, motion and version-specific measurement utilities, image-quality utility.
+- test/: source test files and the valid/invalid contract and HTML fixture files required by the imported tests, including v2.3–v2.6 site fixtures and local vendor assets. The v2.5 motion demo's seven vendor modules are now present.
+- examples/roda-pagi/: original four JPEG photos and matching SVG wrappers containing the unchanged JPEG bytes.
 
-All copied source text is intended to remain behavior-identical at this stage. Do not refactor validators during migration.
+All copied source text is intended to remain behavior-identical at this stage, except the documented test assertion hardening. Do not refactor validators during migration.
 
 ## Rule-by-rule treatment
 
@@ -47,17 +49,16 @@ All copied source text is intended to remain behavior-identical at this stage. D
 
 ## Known migration gaps
 
-1. **Binary pattern renders:** `data/patterns/renders/*.png` have not been transferred. Pattern JSON records are present, but screenshots must be copied from the source repository before claiming the visual pattern library is fully portable. Source location: `kannaryukkei/ades-muse:data/patterns/renders/`.
-2. **Large binary/demo assets:** the four Roda Pagi source photographs are embedded unchanged in SVG wrappers; the v2.5 motion demo's large Three.js vendor modules and binary pattern screenshots have not been transferred. Text QA fixtures and v2.5/v2.6 local vendor fixtures needed by the main measurement tests have been copied.
-3. **Legacy examples:** `examples/roda-pagi` has not been imported in full because its image assets are binary. The npm quality entry point must use the self-contained test fixtures until that example is copied with its original assets.
-4. **Validation status:** schemas, scripts, and tests are present but **NOT RUN** in the target branch. No 429/429 v2.6 proof claim is made until the imported suite passes in v3.
-5. **Agent compatibility:** Codex/Cursor/Antigravity remain NOT VERIFIED until each environment passes the capability contract, especially rendered browser inspection and interaction QA.
+1. Two large pattern screenshots — data/patterns/renders/no-two-sections-share-layout-1440.png and no-two-sections-share-layout-390.png — remain to be copied and checksum-verified. The other 54 of 56 source PNGs are present.
+2. Exact text provenance audit: every text file has not yet been compared automatically against the source snapshot; the source provenance document identifies intentional adaptations.
+3. Agent compatibility: Codex/Cursor/Antigravity remain NOT VERIFIED until each environment passes the capability contract, especially rendered browser inspection and interaction QA.
+4. TAMU pilot: the uploaded TAMU brief's Visual Contract is proposed, not approved; do not build that pilot until the human approval gate is satisfied.
 
 ## Next sequence
 
-1. Finish the text-only migration and update the v3 command entry points.
-2. Copy binary pattern renders and required example assets from the source repository using a local Git clone in a trusted agent environment; compare checksums and preserve provenance.
-3. Run `npm ci`, `npm test`, and `npm run qa:v23` through `qa:v26` in the target repository; record exact outputs.
-4. Add a CI workflow so every pull request runs the same checks.
-5. Test the same approved project in Muse.ai v2 and v3; compare render quality, factual accuracy, function, QA coverage, operator time, and usage.
+1. Complete the two missing screenshot files and verify their SHA-256 values.
+2. Finish CI validation: npm test, npm run qa:v23 through qa:v26, and rendered commercial QA.
+3. Automate a source-to-target text provenance diff and record intentional adaptations.
+4. Test Codex, Cursor, and Antigravity against the capability contract, including browser-rendered inspection.
+5. Only then proceed to the approved TAMU pilot and compare Muse.ai v2/v3 using render quality, factual accuracy, function, QA coverage, operator time, and usage.
 6. Only propose changes to quality gates after pilot evidence and explicit operator approval.

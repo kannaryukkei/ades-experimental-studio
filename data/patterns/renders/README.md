@@ -1,9 +1,10 @@
-# Pattern render assets — migration pending
+# Pattern render assets — partial binary migration
 
-The canonical PNG renders remain in the source repository:
+The original responsive pattern screenshots were imported from source repository kannaryukkei/ades-muse at commit a96676632e8617fcd525e3728c576a0f176d1a59.
 
-`kannaryukkei/ades-muse/data/patterns/renders/` at source commit `a96676632e8617fcd525e3728c576a0f176d1a59`.
+**54 of 56 PNG files are present unchanged.** The two largest screenshots could not be transferred through the current GitHub file transport and remain outstanding:
 
-They are not yet copied into this repository because the current GitHub text-file writer cannot create raw binary blobs. Copy them using a local Git clone as documented in [source provenance](../../../docs/source-provenance.md).
+- no-two-sections-share-layout-1440.png
+- no-two-sections-share-layout-390.png
 
-Until copied and checksum-verified, do not claim the local pattern library includes its render evidence. Pattern JSON metadata alone is not a substitute for screenshots.
+Do not claim the local pattern evidence set is complete until these two files are copied from the source repository and SHA-256 verified. Pattern JSON metadata alone is not a substitute for screenshots. See docs/source-provenance.md for completion steps.
