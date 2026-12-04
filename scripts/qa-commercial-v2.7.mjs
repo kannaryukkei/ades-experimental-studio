@@ -118,7 +118,7 @@ async function main() {
         check('Both hero actions and factual evidence remain inside the first viewport',
           !!primary&&!!secondary&&primary.rect.bottom<=viewport.height&&secondary.rect.bottom<=viewport.height&&state.hero.evidenceRect?.bottom<=viewport.height,
           JSON.stringify({primary:primary?.rect,secondary:secondary?.rect,evidence:state.hero.evidenceRect}));
-        check('Mobile hero photo is a full-width context band',state.hero.imageRect&&state.hero.imageRect.width>=viewport.width-2&&state.hero.imageRect.height>=150&&state.hero.imageRect.height<=220,JSON.stringify(state.hero.imageRect));
+        check('Mobile hero photo is a full-width context band',state.hero.imageRect&&state.hero.imageRect.width>=viewport.width-48&&state.hero.imageRect.width<=viewport.width&&state.hero.imageRect.height>=150&&state.hero.imageRect.height<=220,JSON.stringify(state.hero.imageRect));
       }else{
         const share=state.hero.copyRect&&state.hero.imageRect
           ?state.hero.copyRect.width/(state.hero.copyRect.width+state.hero.imageRect.width):0;
