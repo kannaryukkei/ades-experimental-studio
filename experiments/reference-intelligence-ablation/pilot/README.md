@@ -19,7 +19,7 @@ This tests the **incremental value of explicit codified BIZ rules over the same 
 
 - `PROMPT-BASELINE.md` — paste into one fresh ChatGPT conversation.
 - `PROMPT-TREATMENT.md` — paste into a second fresh ChatGPT conversation.
-- `../../../../mnt/data/ades-biz-reference-pack-2026-12-04.png` — not stored in the repository; attach the supplied PNG to both conversations. The operator receives it separately with this kit.
+- `ades-biz-reference-pack-2026-12-04.png` — supplied separately with this kit, not stored in the repository. Attach this exact same PNG to both conversations.
 - The shared prompt uses the fixed brief and pinned Core references. Do not edit either prompt between runs.
 
 ## Operator runbook
