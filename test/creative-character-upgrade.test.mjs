@@ -39,7 +39,7 @@ test('Treatment geometry audit preserves useful visit pin but rejects static com
   assert.match(audit, /3,000px/);
   assert.match(audit, /1,700px/);
   assert.match(audit, /has no data-pin marker/);
-  assert.match(audit, /neither output contains any img element/);
+  assert.match(audit, /Neither output contains any img element/);
 });
 
 test('scroll-track selection measures the nearest plausible long ancestor', () => {
