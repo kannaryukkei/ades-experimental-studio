@@ -12,7 +12,7 @@ test('reference-intelligence paired benchmark exposes the expected measurable de
 });
 
 test('benchmark checks are independently measurable, not inferred from a declared score', () => {
-  const treatment = evaluate('<form id="service-intake"><select name="problem"></select><select name="service"></select><input name="bike"></form><output id="booking-summary" aria-live="polite">Tidak ada data yang dikirim</output><script>function updateSummary() {}</script>');
+  const treatment = evaluate('<fieldset id="service-intake"><select name="problem"></select><select name="service"></select><input name="bike"></fieldset><output id="booking-summary" aria-live="polite">Tidak ada data yang dikirim</output><script>function updateSummary() {}</script>');
   assert.equal(treatment.guidedIntake, true);
   assert.equal(treatment.contextPreservingHandoff, true);
   assert.equal(treatment.contextualPricing, false);
