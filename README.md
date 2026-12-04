@@ -23,6 +23,7 @@ The agent owns safe execution within the approved scope: repository inspection, 
 7. Read the [Pangkas Senja v41 gold-standard benchmark](docs/benchmarks/pangkas-senja-v41.md) for cross-cutting quality lessons and documented design decisions.
 8. Use the [80-resource intelligence catalogue](docs/reference-intelligence/resource-catalogue.md), [20-site business audit](docs/reference-intelligence/business-site-deep-audit-2026-12-04.md), and [reference operating rules](docs/reference-intelligence/operating-rules.md) as separate research inputs—not as a dependency list or visual pattern library.
 9. Review the [20-site viewport audit](docs/reference-intelligence/business-site-render-review-2026-12-04.md) and the [render-capture artifact](https://github.com/kannaryukkei/ades-experimental-studio/actions/runs/47292128652) before selecting visually grounded business-site patterns.
+10. Use the [machine-readable 20-site evidence index](docs/reference-intelligence/business-site-evidence-index.json) for SITE-01…SITE-20 capture status, commercial lessons and pattern-promotion boundaries.
 8. Use the [80-resource intelligence catalogue](docs/reference-intelligence/resource-catalogue.md), [20-site business audit](docs/reference-intelligence/business-site-deep-audit-2026-12-04.md), and [reference operating rules](docs/reference-intelligence/operating-rules.md) as separate research inputs—not as a dependency list or visual pattern library.
 
 ## Imported engine and assets

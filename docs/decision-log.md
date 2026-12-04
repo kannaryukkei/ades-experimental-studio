@@ -55,3 +55,5 @@
 - **Unconfirmed issue:** Oasi reports DOM horizontal overflow at 390px, but the screenshot does not show the cause; keep as a signal until the offending element is identified.
 - **Pattern disposition:** Skip’s guided intake, Spoke’s type-led service hero, The Sill’s customer-language product matching, Poilâne’s product-price rail, Flour’s category-first menu, and destination/visit heroes are candidates for deeper source and interaction review—not automatically promoted patterns.
 - **Limitations:** no transactions, booking or checkout; no keyboard/accessibility audit; cookie/newsletter overlays are captured states; Cloudflare-blocked pages remain NOT_VERIFIED.
+
+- Machine-readable per-site evidence is available at `docs/reference-intelligence/business-site-evidence-index.json` (SITE-01…SITE-20); every pattern remains candidate-only until deeper verification.
