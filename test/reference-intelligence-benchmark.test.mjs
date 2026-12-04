@@ -32,7 +32,7 @@ test('baseline and treatment embed the exact same shared visual stylesheet', () 
   const shared = readFileSync(resolve(root, 'experiments/reference-intelligence-ablation/style.css'), 'utf8').trim();
   const baselineHtml = readFileSync(resolve(root, 'experiments/reference-intelligence-ablation/baseline/index.html'), 'utf8');
   const treatmentHtml = readFileSync(resolve(root, 'experiments/reference-intelligence-ablation/treatment/index.html'), 'utf8');
-  const extract = html => html.match(/<style>\\s*([\\s\\S]*?)\\s*<\\/style>/)?.[1]?.trim() ?? null;
+  const extract = html => html.match(/<style>\s*([\s\S]*?)\s*<\/style>/)?.[1]?.trim() ?? null;
   assert.equal(extract(baselineHtml), shared);
   assert.equal(extract(treatmentHtml), shared);
 });
