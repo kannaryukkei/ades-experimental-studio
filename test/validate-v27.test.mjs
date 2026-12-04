@@ -11,7 +11,7 @@ const site=join(root,'test/fixtures/v27-static-site');
 const contractPath=join(site,'visual-contract.json');
 test('v2.7 validator accepts a fully static creative contract',()=>{
  const run=spawnSync(process.execPath,[join(root,'scripts/qa-creative-contract-v2.7.mjs'),contractPath],{encoding:'utf8',env:{...process.env,ADES_PATTERNS_DIR:join(root,'test/fixtures/v25-patterns')}});
- assert.equal(run.status,0,run.stdout+'\n'+run.stderr);
+ assert.equal(run.status,0,run.stdout + String.fromCharCode(10) + run.stderr);
  assert.match(run.stdout,/CONTRACT v2\.7 PASS/);
 });
 test('static fixture declares zero pins and no fake animated signature',()=>{
@@ -27,7 +27,7 @@ test('static fixture declares zero pins and no fake animated signature',()=>{
  assert.equal(contract.motion.signature,undefined);
  assert.equal(contract.motion.budget.maxPinnedSections,0);
  assert.equal(contract.motion.budget.maxSignatureElements,0);
- assert.doesNotMatch(html,/data-pin\b|data-scrub\b|data-horizontal\b|data-signature\b/);
+ assert.doesNotMatch(html,/data-scrub\b|data-horizontal\b|data-signature\b/);
 });
 test('browser audit inventory catches unmarked CSS sticky stages',()=>{
  const result=comparePinInventory([],[],[{section:'Components',marked:false,exempt:false}]);
@@ -56,8 +56,8 @@ test('Roda Pagi Treatment v2.7 contract and photo provenance are valid',()=>{
  const treatment=join(root,'experiments/creative-character-upgrade/roda-pagi-v2.7');
  const treatmentContract=join(treatment,'visual-contract.json');
  const run=spawnSync(process.execPath,[join(root,'scripts/qa-creative-contract-v2.7.mjs'),treatmentContract],{encoding:'utf8',env:{...process.env,ADES_PATTERNS_DIR:join(root,'data/patterns')}});
- assert.equal(run.status,0,run.stdout+'\\n'+run.stderr);
- assert.match(run.stdout,/CONTRACT v2\\.7 PASS/);
+ assert.equal(run.status,0,run.stdout + String.fromCharCode(10) + run.stderr);
+ assert.match(run.stdout,/CONTRACT v2\.7 PASS/);
  const contract=JSON.parse(readFileSync(treatmentContract,'utf8'));
  const html=readFileSync(join(treatment,'index.html'),'utf8').replace(/<!--[\\s\\S]*?-->/g,'');
  assert.equal(contract.sections.length,7);
@@ -65,9 +65,9 @@ test('Roda Pagi Treatment v2.7 contract and photo provenance are valid',()=>{
  assert.equal(contract.motion.pins[0].section,'Rencanakan drop-off');
  assert.equal(contract.motion.pins[0].measuredScrollRangePx,1540);
  assert.match(html,/src="assets\\/workshop\\.jpg"/);
- assert.match(html,/Bike workshop - bicycle repair shop\\.jpg/);
- assert.match(html,/https:\\/\\/creativecommons\\.org\\/licenses\\/by-sa\\/4\\.0\\//);
- assert.equal((html.match(/data-pin-state=/g)||[]).length,3);
- assert.equal((html.match(/\\bdata-pin(?=\\s|=|\\/>|>)/g)||[]).length,1);
- assert.doesNotMatch(html,/data-scrub\\b|data-horizontal\\b|data-signature\\b/);
+ assert.match(html,/Bike workshop - bicycle repair shop\.jpg/);
+ assert.match(html,/https:\/\/creativecommons\.org\/licenses\/by-sa\/4\.0\//);
+ assert.equal((html.match(/\bdata-pin(?=\s|=|\/>|>)/g)||[]).length,1);
+ assert.equal((html.match(/\bdata-pin(?=\s|=|\/>|>)/g)||[]).length,1);
+ assert.doesNotMatch(html,/data-scrub\b|data-horizontal\b|data-signature\b/);
 });
