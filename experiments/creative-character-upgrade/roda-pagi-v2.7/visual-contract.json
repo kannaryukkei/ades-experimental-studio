@@ -447,7 +447,7 @@
     {
       "name": "Local request preview",
       "purpose": "Create a readable summary of what the visitor has entered without transmitting anything.",
-      "expectedBehaviour": "The preview button validates only the minimum local draft requirement and builds a local in-page summary; reset returns the form to its starting state.",
+      "expectedBehaviour": "The preview button validates only the minimum local draft requirement and builds a local in-page summary; on narrow viewports the form precedes the preview and generating a draft brings the result into view; reset returns the form to its starting state.",
       "reducedMotion": "The preview appears in its final visible state with no movement."
     },
     {

@@ -397,7 +397,7 @@
       .request-head{margin-bottom:24px}
       .request-grid{grid-template-columns:1fr;gap:20px}
       .request-form,.request-preview{padding:20px}
-      .request-preview{order:-1;box-shadow:6px 6px 0 rgba(232,201,99,.35)}
+      .request-preview{box-shadow:6px 6px 0 rgba(232,201,99,.35)}
       .faq-layout{gap:25px}
       .faq-stamp{width:82px;height:82px;margin-top:10px;font-size:8px}
       .faq-item summary{min-height:64px;padding-block:14px;font-size:19px}
@@ -703,6 +703,7 @@
     const stateNode=document.getElementById('preview-state');
     const previewButton=document.getElementById('preview-button');
     const form=document.getElementById('service-request');
+    const previewCard=document.querySelector('.request-preview');
     const issueNode=observeTextarea;
     const contextNode=document.getElementById('visit-context');
     const selectService=(name,shouldScroll=false)=>{
@@ -743,6 +744,7 @@
       if(service==='Belum yakin'&&!observationsText&&!context){errorNode.textContent='Tambahkan satu catatan pengamatan atau konteks waktu terlebih dahulu. Kamu tetap boleh memilih “Belum yakin”.';issueNode.focus();return;}
       errorNode.textContent='';outputNode.replaceChildren();appendRow('Minat layanan',service);appendRow('Pengamatan',observationsText||'Belum ada catatan pengamatan.');appendRow('Konteks waktu',context||'Belum ditentukan.');
       const notice=document.createElement('p');notice.className='preview-notice';notice.textContent='Ini hanya ringkasan lokal. Tidak ada permintaan yang dikirim, disimpan, atau dikonfirmasi.';outputNode.append(notice);stateNode.textContent='PRATINJAU LOKAL';
+      if(window.innerWidth<=760)previewCard?.scrollIntoView({behavior:reducedMotion||coarsePointer?'auto':'smooth',block:'start'});
     });
     form.addEventListener('reset',()=>{setTimeout(()=>{serviceSelect.value='Belum yakin';selectService('Belum yakin');errorNode.textContent='';outputNode.replaceChildren();const placeholder=document.createElement('p');placeholder.className='preview-placeholder';placeholder.textContent='Belum ada draf. Pilih layanan atau tulis pengamatan, lalu buat pratinjau.';outputNode.append(placeholder);stateNode.textContent='BELUM DIBUAT';},0);});
 

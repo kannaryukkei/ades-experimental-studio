@@ -86,7 +86,7 @@ async function main() {
             actionsRect:rect(actions),evidenceRect:rect(evidence),anchors},
           prices,visit,componentCards,details,
           form:{exists:!!form,action:form?.getAttribute('action')??null,submitButtons:form?.querySelectorAll('button[type="submit"]').length??0,
-            previewButton:!!form?.querySelector('#preview-button'),serviceOptions:select?[...select.options].map(o=>({value:o.value,label:text(o)})):[]},
+            previewButton:!!form?.querySelector('#preview-button'),formRect:rect(form),previewRect:rect(document.querySelector('.request-preview')),serviceOptions:select?[...select.options].map(o=>({value:o.value,label:text(o)})):[]},
           footerText:text(footer),creditLinks,images
         };
       });
@@ -114,6 +114,9 @@ async function main() {
         &&normalize(state.footerText).includes('alextredz'),
         state.creditLinks.map(x=>x.href).join(' | '));
       if(mobile){
+        check('Mobile request form precedes the empty preview',
+          state.form.formRect&&state.form.previewRect&&state.form.formRect.top<state.form.previewRect.top,
+          JSON.stringify({form:state.form.formRect,preview:state.form.previewRect}));
         check('Mobile hero copy precedes its illustrative photo',state.hero.copyRect&&state.hero.imageRect&&state.hero.copyRect.top<state.hero.imageRect.top);
         check('Both hero actions and factual evidence remain inside the first viewport',
           !!primary&&!!secondary&&primary.rect.bottom<=viewport.height&&secondary.rect.bottom<=viewport.height&&state.hero.evidenceRect?.bottom<=viewport.height,
@@ -171,6 +174,20 @@ async function main() {
         await page.waitForTimeout(20);
         check('Reset restores the untouched preview state',normalize(await page.locator('#preview-state').innerText()).includes('belum dibuat'),
           await page.locator('#preview-state').innerText());
+      }else{
+        await page.locator('#observed-issue').fill('Ada bunyi saat pedal ditekan.');
+        await page.locator('#visit-context').fill('Rencana drop-off setelah akhir pekan.');
+        await page.locator('#preview-button').click();
+        const mobileOutput=normalize(await page.locator('#preview-output').innerText());
+        const previewVisible=await page.locator('.request-preview').evaluate(node=>{
+          const rect=node.getBoundingClientRect();
+          return rect.top>=-1&&rect.top<window.innerHeight&&rect.bottom>0;
+        });
+        check('Mobile preview creates the local note and brings it into view',
+          mobileOutput.includes('bunyi saat pedal ditekan')&&mobileOutput.includes('setelah akhir pekan')
+          &&normalize(await page.locator('#preview-state').innerText()).includes('pratinjau lokal')&&previewVisible,
+          JSON.stringify({output:await page.locator('#preview-output').innerText(),previewVisible}));
+        check('Mobile preview flow still makes no network requests',httpRequests.length===0,httpRequests.join(', '));
       }
       await page.evaluate(()=>scrollTo(0,0));
       const tag=viewport.width+'x'+viewport.height;
