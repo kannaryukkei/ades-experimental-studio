@@ -33,12 +33,12 @@
       "mitigation": "Keep the image locally vendored; caption and alt text say it is illustrative and not the Roda Pagi location; retain Commons, CC BY-SA 4.0, author and Tredz attribution."
     },
     {
-      "decision": "Turn observation prompts, the six-price ledger, component atlas and local draft into connected interactive tasks.",
-      "rejectedAlternative": "Present these as passive sections with isolated cards and a generic enquiry form.",
+      "decision": "Connect observation tabs, the six-price ledger, component atlas and local-only request preview into one visitor task journey, with first-party smooth wheel easing and anchor navigation.",
+      "rejectedAlternative": "Passive content sections, a generic enquiry form, and a third-party scroll runtime or no smooth navigation at all.",
       "reasonClass": "original",
-      "reason": "A visitor can select an observation, insert sample wording, choose a listed service and see the selection carried into the draft; diagrams clarify what a visitor may refer to.",
-      "cost": "More behavior states need responsive, keyboard and no-JavaScript review.",
-      "mitigation": "Use native buttons, select, textarea and details; keep all core information visible without any one enhanced interaction."
+      "reason": "Visitors can move from observation to service choice to a local draft; smooth desktop wheel motion supports the editorial journey without replacing native touch or keyboard behavior.",
+      "cost": "More behavior states need responsive, keyboard and no-JavaScript review, while a custom wheel handler can interfere with embedded form controls if poorly scoped.",
+      "mitigation": "Use native buttons, select, textarea and details; keep core information visible without enhanced interactions; do not intercept modifier gestures or form controls; never capture touch scroll; disable wheel easing for reduced motion; generate an on-page summary only, with a visible no-send/no-store notice and no network request."
     },
     {
       "decision": "Use one short desktop visit chapter for the three changing operational facts and a stacked static version elsewhere.",
@@ -47,22 +47,6 @@
       "reason": "Hours, cutoff and the drop-off model are separate visitor decisions; one purposeful progression gives them emphasis without adding artificial effects.",
       "cost": "The sticky interaction needs exact travel and release QA.",
       "mitigation": "Use the measured 563px stage in a 112vh track (1120px total track height and 557px actual pinned travel at 1440×1000); remove sticky behavior on touch, narrow screens, reduced motion and no-JS."
-    },
-    {
-      "decision": "Add first-party fine-pointer wheel easing and smooth anchor navigation, retaining native touch and reduced-motion behavior.",
-      "rejectedAlternative": "A third-party scroll runtime or no smooth scrolling at all.",
-      "reasonClass": "original",
-      "reason": "Continuous desktop wheel motion improves the long editorial journey while keeping the build self-contained and preserving native gestures on touch and keyboard.",
-      "cost": "A custom wheel handler can interfere with embedded form controls or user input if poorly scoped.",
-      "mitigation": "Do not intercept ctrl/meta/shift gestures or form controls; never capture touch scroll; disable the handler for prefers-reduced-motion; measure actual wheel progress and anchor behavior."
-    },
-    {
-      "decision": "Keep the request builder entirely local and explicitly non-submitting.",
-      "rejectedAlternative": "A fabricated WhatsApp, appointment, payment, or success flow.",
-      "reasonClass": "timeless",
-      "reason": "No real contact channel, backend or availability system exists in the brief.",
-      "cost": "The prototype cannot contact or reserve anything with the fictional business.",
-      "mitigation": "Generate only an on-page summary with a visible no-send/no-store notice and no network request."
     }
   ],
   "antiDefault": {
@@ -133,7 +117,7 @@
       {
         "text": "#172725",
         "background": "#F2EEE3",
-        "backgroundAsRendered": "Ink on Paper",
+        "backgroundAsRendered": "#F2EEE3",
         "ratio": 13.38,
         "size": "normal body text",
         "pass": true
@@ -141,7 +125,7 @@
       {
         "text": "#172725",
         "background": "#FBF8F0",
-        "backgroundAsRendered": "Ink on Paper Light",
+        "backgroundAsRendered": "#FBF8F0",
         "ratio": 14.62,
         "size": "normal body text",
         "pass": true
@@ -149,7 +133,7 @@
       {
         "text": "#FBF8F0",
         "background": "#173D39",
-        "backgroundAsRendered": "Paper Light on Forest",
+        "backgroundAsRendered": "#173D39",
         "ratio": 11.22,
         "size": "normal body text",
         "pass": true
@@ -157,7 +141,7 @@
       {
         "text": "#E8C963",
         "background": "#173D39",
-        "backgroundAsRendered": "Yellow on Forest",
+        "backgroundAsRendered": "#173D39",
         "ratio": 7.35,
         "size": "large display and action text",
         "pass": true
@@ -165,7 +149,7 @@
       {
         "text": "#F06445",
         "background": "#173D39",
-        "backgroundAsRendered": "Orange on Forest",
+        "backgroundAsRendered": "#173D39",
         "ratio": 3.75,
         "size": "large display text",
         "pass": true
@@ -173,7 +157,7 @@
       {
         "text": "#172725",
         "background": "#E8C963",
-        "backgroundAsRendered": "Ink on Yellow",
+        "backgroundAsRendered": "#E8C963",
         "ratio": 9.58,
         "size": "normal button text",
         "pass": true
@@ -181,7 +165,7 @@
       {
         "text": "#59675F",
         "background": "#F2EEE3",
-        "backgroundAsRendered": "#F2EEE3 (Paper background)",
+        "backgroundAsRendered": "#F2EEE3",
         "ratio": 5.13,
         "size": "normal secondary text",
         "pass": true
@@ -189,7 +173,7 @@
       {
         "text": "#172725",
         "background": "#F3D477",
-        "backgroundAsRendered": "#F3D477 (Action button field)",
+        "backgroundAsRendered": "#F3D477",
         "ratio": 10.71,
         "size": "normal button text",
         "pass": true
@@ -648,19 +632,19 @@
       "dimension": "perception",
       "claim": "The H1 remains the only loud typographic hero element; the licensed context image adds warmth and the smaller RP—01 SVG preserves the original technical signal.",
       "viewport": "1440×1000 desktop",
-      "passSignal": "CI screenshot inspection shows the photograph loaded at naturalWidth 1280, the H1 remains primary, and the original SVG inset is readable without obscuring the photo caption."
+      "passSignal": "NOT VERIFIED — formal CI and operator visual acceptance are pending. CI screenshot inspection shows the photograph loaded at naturalWidth 1280, the H1 remains primary, and the original SVG inset is readable without obscuring the photo caption."
     },
     {
       "dimension": "comprehension",
       "claim": "At 390px, the visitor sees the drop-off-only model, the request and price actions, and the Bandung/hours/seats evidence before the photo.",
       "viewport": "390×844 mobile",
-      "passSignal": "Measured local Chromium layout places both actions and the hero evidence above the photo; the hero image is a 160–190px context band and has no horizontal overflow."
+      "passSignal": "NOT VERIFIED — formal CI and operator visual acceptance are pending. Measured local Chromium layout places both actions and the hero evidence above the photo; the hero image is a 160–190px context band and has no horizontal overflow."
     },
     {
       "dimension": "responsive",
       "claim": "The service ledger keeps prices and extra-part/scope limitations attached; the page has no horizontal overflow across 320–1920px.",
       "viewport": "320–1920px responsive sweep",
-      "passSignal": "Browser QA records no horizontal document overflow and the section/visit pin behavior falls back to static flow at touch/mobile and reduced motion."
+      "passSignal": "NOT VERIFIED — formal CI and operator visual acceptance are pending. Browser QA records no horizontal document overflow and the section/visit pin behavior falls back to static flow at touch/mobile and reduced motion."
     }
   ],
   "colorSequence": [
