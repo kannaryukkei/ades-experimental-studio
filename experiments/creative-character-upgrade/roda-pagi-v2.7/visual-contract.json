@@ -377,7 +377,7 @@
       "rights": "CC BY-SA 4.0 — attribution to Alextredz, link to the license deed, indicate the CSS crop, and do not imply endorsement. The Commons caption also asks for a link to Tredz.",
       "crop": "Local 1280×853 JPEG; CSS object-fit: cover with object-position 24% 48%; original asset bytes are unchanged.",
       "localFile": "assets/workshop.jpg",
-      "loadEvidence": "LOCAL LAYOUT PASS — same-aspect-ratio layout stand-in was used in this runtime because its browser cannot navigate local files. The Studio commit reuses the verified 1280×853 Wikimedia JPEG blob from examples/roda-pagi/assets/workshop.jpg; GitHub CI must verify naturalWidth=1280 at 1440×1000 and 390×844.",
+      "loadEvidence": "VERIFIED — GitHub Actions run 47358967851 (success, 2026-12-04): Chromium reports naturalWidth=1280 at both 1440×1000 and 390×844; image loading, alt/caption disclosure, and linked Commons source/CC BY-SA 4.0/Tredz attribution pass. The photo is illustrative category context, not the Roda Pagi premises.",
       "role": "Hero category-context photograph",
       "assetType": "Licensed photograph (Wikimedia Commons, CC BY-SA 4.0)",
       "subject": "A bicycle shop display with several bicycles, including a prominent foreground bicycle. Not the Roda Pagi premises.",

@@ -24,9 +24,17 @@
 
 Original Treatment at 1440×1000: 9,829px document height; 3,397px visit chapter; 1,940px component section; five computed sticky stages across the page. The original visit stage used a 3,000px track. The component stage held static content while decorative rails moved.
 
-Revised layout snapshot at 1440×1000: 7,762px document height (2,067px / 21.0% shorter); 2,697px visit section; 618px component section; one computed sticky stage; 2,300px visit track and 760px sticky stage (1,540px actual sticky travel). The four component SVGs remain.
+Final v2.7 Chromium evidence from GitHub Actions run **47358967851 (SUCCESS, 2026-12-04)**:
 
-The earlier local screenshot pass used a same-ratio layout stand-in because this runtime's Chromium blocks local file navigation. The repository commit reuses the actual licensed 1280×853 JPEG Git blob from `examples/roda-pagi/assets/workshop.jpg`; CI browser QA must verify `naturalWidth === 1280` at 1440×1000 and 390×844 before this is treated as an image-load pass.
+- Desktop 1440×1000: 8,016px document height (1,813px / 18.4% shorter than the original Treatment); 2,697px visit chapter; 619px component section; exactly one computed main-content sticky stage.
+- The visit pin uses a 2,300px track and 760px stage (1,540px intended travel). Browser sampling observed entry, hold (12 held samples) and exit; all three fact states appeared; the following content had a maximum measured step jump of 0px.
+- Desktop reduced-motion and both mobile 390×844 contexts: zero active sticky stages; all three visit facts remain in normal flow.
+- Mobile 390×844: 9,042px document height; observation section 1,253px against its 1,260px limit; all seven section heights and unexplained-gap limits pass. Document overflow is 0px.
+- The actual committed Wikimedia JPEG loads at naturalWidth 1280 in both desktop and mobile Chromium renders. The caption, alt text, linked Commons source, CC BY-SA 4.0 deed and Tredz attribution all pass.
+- Commercial browser QA: **72/72 checks passed** (desktop, mobile and no-JavaScript), including the request-preview interactions, all six service prices, four component illustrations, five FAQs and no third-party requests.
+- The static zero-pin/no-marquee fixture, Roda Pagi v2.7 contract, v2.3–v2.6 gates, v2.6 responsive and commercial QA, paired reference-intelligence benchmark, and baseline/Treatment rendering also passed.
+
+The original baseline and Muse Core/v2.6 files are unchanged. These are repeatable browser/contract checks, not a conversion-lift claim or real-device/production transaction certification.
 
 ## Attribution
 
