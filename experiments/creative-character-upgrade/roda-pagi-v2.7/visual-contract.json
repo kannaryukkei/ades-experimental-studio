@@ -46,7 +46,7 @@
       "reasonClass": "timeless",
       "reason": "Hours, cutoff and the drop-off model are separate visitor decisions; one purposeful progression gives them emphasis without adding artificial effects.",
       "cost": "The sticky interaction needs exact travel and release QA.",
-      "mitigation": "Use a 560px stage in a 168vh track (1120px intended travel at 1440×1000); remove sticky behavior on touch, narrow screens, reduced motion and no-JS."
+      "mitigation": "Use the measured 563px stage in a 112vh track (1120px total track height and 557px actual pinned travel at 1440×1000); remove sticky behavior on touch, narrow screens, reduced motion and no-JS."
     },
     {
       "decision": "Add first-party fine-pointer wheel easing and smooth anchor navigation, retaining native touch and reduced-motion behavior.",
@@ -796,7 +796,7 @@
         "maxExpectedMobileHeightPx": 1700,
         "maxUnexplainedGapPx": 70,
         "whitespaceEarned": true,
-        "reason": "The 168vh desktop track gives the three decision-changing visit states 1120px of progression; mobile presents all three cards in normal flow.",
+        "reason": "The 112vh desktop track gives the three decision-changing visit states 557px of measured sticky travel after subtracting the 563px stage; mobile presents all three cards in normal flow.",
         "correctionIfExceeded": "Reduce track length or chapter padding if the journey feels slow; preserve the three distinct state changes and their mobile stack."
       },
       {
