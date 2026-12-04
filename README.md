@@ -1,10 +1,10 @@
 # ADES v3 — Experimental Studio
 
-**Status:** Experimental migration branch.  
-**Purpose:** Agent-agnostic operating system for research-led website design and implementation.  
+**Status:** Experimental, agent-agnostic ADES evolution; canonical working branch: `main`.  
+**Purpose:** Portable operating system for research-led website design and implementation.  
 **Compatibility targets:** Codex, Cursor, Antigravity, and other repository-capable agents.
 
-ADES v3 is an execution-environment evolution of the proven ADES-Muse v2.6 system. The original kannaryukkei/ades-muse repository remains untouched and is the quality reference.
+ADES v3 evolves the execution environment of the proven ADES-Muse v2.6 system. The original `kannaryukkei/ades-muse` repository remains untouched and is the methodology and quality benchmark. Experimental Studio is an independent evolution; it does not replace the source methodology.
 
 ## Core principle
 
@@ -26,19 +26,17 @@ The agent owns safe execution within the approved scope: repository inspection, 
 - v2.6 workflow and playbook
 - v2.3–v2.6 Visual Contract schemas and QA scripts
 - 28 machine-readable pattern records, including four anti-patterns
-- 54 of 56 responsive pattern screenshot PNGs; two large images remain outstanding
+- 54 of 56 responsive pattern screenshot PNGs; two large source images remain outstanding
 - all seven v2.5 motion-demo vendor modules, including Three.js
 - original Roda Pagi JPEG assets and matching SVG wrappers
 - source tests and local fixtures
+- source-to-target Git blob audit: 206 identical blobs and four documented intentional adaptations
 
 ## Validation evidence
 
-GitHub Actions run 47228858366 passed at commit 845c8754d8ca9c02097c1672fa62a939d4e6c2fc:
-- 199/199 automated tests
-- v2.3: 322/322; v2.4: 361/361; v2.5: 400/400; v2.6: 429/429
-- rendered v2.6 commercial fixture: 28/28 checks
+The merge to `main` triggered [GitHub Actions run 47235025790](https://github.com/kannaryukkei/ades-experimental-studio/actions/runs/47235025790). Dependency installation succeeded. Chromium installation was still in progress at the last inspection; test and versioned QA results are pending. Do not treat the earlier run on the foundation branch as validation of this exact merged tree.
 
-A rerun is in progress for the later binary-asset import. This is not proof that Codex, Cursor, or Antigravity have been tested. See [migration status](docs/migration-map-v2-to-v3.md).
+A passing CI run does not prove Codex, Cursor, or Antigravity runtime compatibility. Their browser/render and interaction capabilities remain NOT VERIFIED.
 
 ## Non-goals
 
