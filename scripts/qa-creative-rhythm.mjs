@@ -38,7 +38,7 @@ export function whitespaceNeedsReview(sectionHeight, maxChildGap, viewportHeight
     && maxChildGap >= viewportHeight * 0.65;
 }
 
-async function auditViewport(browser, pageUrl, viewport) {
+async function auditViewport(browser, pageUrl, viewport, screenshotPath) {
   const page = await browser.newPage({ viewport, reducedMotion: 'no-preference' });
   const pageErrors = [];
   page.on('pageerror', (error) => pageErrors.push(error.message));
@@ -83,7 +83,7 @@ async function auditViewport(browser, pageUrl, viewport) {
     function selectorFor(element) {
       if (element.id) return '#' + element.id;
       const classes = typeof element.className === 'string'
-        ? element.className.trim().split(/\\s+/).filter(Boolean).slice(0, 3)
+        ? element.className.trim().split(/\s+/).filter(Boolean).slice(0, 3)
         : [];
       return element.tagName.toLowerCase() + (classes.length ? '.' + classes.join('.') : '');
     }
@@ -134,10 +134,9 @@ async function auditViewport(browser, pageUrl, viewport) {
     };
   }, viewport.height);
 
-  const screenshotName = viewport.width + 'x' + viewport.height + '.png';
-  await page.screenshot({ path: screenshotName, fullPage: false });
+  await page.screenshot({ path: screenshotPath, fullPage: false });
   await page.close();
-  return { ...measured, pageErrors, screenshot: screenshotName };
+  return { ...measured, pageErrors, screenshot: screenshotPath };
 }
 
 async function main() {
@@ -150,16 +149,9 @@ async function main() {
   const results = [];
   try {
     for (const viewport of [{ width: 1440, height: 1000 }, { width: 390, height: 844 }]) {
-      const result = await auditViewport(browser, pageUrl, viewport);
       const screenshotPath = join(outputDir, viewport.width + 'x' + viewport.height + '.png');
-      const fromPath = result.screenshot;
-      // Capture directly into the requested audit directory.
-      const page = await browser.newPage({ viewport, reducedMotion: 'no-preference' });
-      await page.goto(pageUrl, { waitUntil: 'load', timeout: 20000 });
-      await page.waitForTimeout(900);
-      await page.screenshot({ path: screenshotPath, fullPage: false });
-      await page.close();
-      results.push({ ...result, screenshot: screenshotPath, temporaryScreenshot: fromPath });
+      const result = await auditViewport(browser, pageUrl, viewport, screenshotPath);
+      results.push(result);
     }
   } finally {
     await browser.close();
