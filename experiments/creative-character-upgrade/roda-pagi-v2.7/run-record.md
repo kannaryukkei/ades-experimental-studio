@@ -1,49 +1,36 @@
-# Roda Pagi — Treatment v2.7 candidate
+# Roda Pagi — Treatment v2.7 creative rework
 
-**Status:** Experimental Studio candidate only. Muse Core and v2.6 remain unchanged.
+**Status:** Reworked candidate in ADES Experimental Studio; awaiting CI and fresh operator visual acceptance. PR #14 remains draft, unmerged and undeployed. Muse Core and frozen v2.6 are unchanged.
 
-## Source and scope
+## Rejection addressed
 
-- Source HTML: the operator-supplied ADES TREATMENT archive (`Index.html`, `visual-contract.json`, `run-record.md`).
-- Brief: fictional bicycle workshop in Bandung; no real address verification, contact channel, staff identities, availability source, booking backend or transaction is claimed.
-- All seven original content sections remain: symptom observation, service ledger, visit planning, component references, local draft builder and FAQs.
-- The hero retains the original RP—01 inline-SVG bicycle system index. It is paired with a local Wikimedia Commons licensed context photograph. The Commons source describes a different bicycle shop; it is clearly captioned as illustrative and is never presented as Roda Pagi's premises.
+The previous v2.7 page passed its automated engineering checks but was rejected for weak commercial character, repetitive section composition, unearned whitespace, insufficient interaction and responsive quality. This pass treats that as a creative-direction failure, not a spacing-only correction.
 
-## v2.7 changes
+## Creative direction
 
-- Replaced the purely technical SVG-only hero with a 52/48 editorial composition: the original promise and two actions remain prominent; a licensed bicycle-shop image provides category context; the original RP—01 SVG remains a compact inset.
-- Mobile order is independently composed: identity and service status, H1 and lead, both actions, factual evidence, then the photo/index visual. The first action remains in the first 390×844 viewport.
-- Removed the component showcase's 1,700px scroll track and sticky stage; the four original SVG references remain together in a normal gallery.
-- Removed sticky positioning from the observation, request-preview and FAQ asides.
-- Removed the price ticker, component scrub rails, hero line-draw and preview pop animation. Content is visible at rest.
-- Retained one desktop-only three-state visit planner for opening hours, the 10.00 cutoff and drop-off-only policy. Mobile, touch and reduced-motion users see the three facts in normal flow.
-- Updated the progression range calculation to use the actual sticky travel: 2,300px track minus 760px stage = 1,540px at 1440×1000.
-- Kept the request builder as a local-only draft preview. It sends, uploads and stores nothing; no contact or booking is implied.
+**Roda Pagi / Service Field Notes** turns the fictional workshop into a practical, tactile field guide: warm paper, workshop forest green, signal orange and yellow, editorial serif headlines, mono utility labels, illustrated component indexing and cropped workshop photography. This identity is original to the bicycle-service context. It does not borrow Pangkas Senja’s visual identity, brand assets, exact layout or vendor code.
 
-## Before/after measurements
+The signature combines the photo-led hero, RP—01 wheel index, two crop-grounded annotations and recurring field-note numbering. Distinct page fields and layouts alternate between: immersive photo hero, observation tabs, dark price ledger, yellow visit-planning chapter, component atlas, request worksheet and quiet FAQ/closing band.
 
-Original Treatment at 1440×1000: 9,829px document height; 3,397px visit chapter; 1,940px component section; five computed sticky stages across the page. The original visit stage used a 3,000px track. The component stage held static content while decorative rails moved.
+## Customer journey and interactions
 
-Final v2.7 Chromium evidence from GitHub Actions run **47358967851 (SUCCESS, 2026-12-04)**:
+- The hero explains the service proposition and exposes both the main draft action and price ledger.
+- Observation tabs (heard / felt / seen) provide non-diagnostic prompts and insert sample wording into the local draft.
+- The six-row price ledger preserves all prices and extra-part caveats. Selecting a service preselects the corresponding form field and moves to the draft builder.
+- The visit chapter uses one short desktop sticky progression (112vh track; 557px measured travel at 1440×1000) for opening hours, the 10.00 same-day cutoff and drop-off-only model. Touch, narrow layouts, reduced motion and no-JavaScript show every fact in normal flow.
+- The four original SVG component drawings become keyboard-operable choices with a linked explanatory panel.
+- The request builder creates a local preview only. No request is transmitted, saved, or confirmed.
+- Five native FAQ disclosures remain.
+- Smooth scrolling uses native CSS anchor scrolling plus a small first-party fine-pointer wheel-easing enhancement. Touch and reduced-motion remain native; no Lenis or third-party dependency is loaded.
 
-- Desktop 1440×1000: 8,016px document height (1,813px / 18.4% shorter than the original Treatment); 2,697px visit chapter; 619px component section; exactly one computed main-content sticky stage.
-- The visit pin uses a 2,300px track and 760px stage (1,540px intended travel). Browser sampling observed entry, hold (12 held samples) and exit; all three fact states appeared; the following content had a maximum measured step jump of 0px.
-- Desktop reduced-motion and both mobile 390×844 contexts: zero active sticky stages; all three visit facts remain in normal flow.
-- Mobile 390×844: 9,042px document height; observation section 1,253px against its 1,260px limit; all seven section heights and unexplained-gap limits pass. Document overflow is 0px.
-- The actual committed Wikimedia JPEG loads at naturalWidth 1280 in both desktop and mobile Chromium renders. The caption, alt text, linked Commons source, CC BY-SA 4.0 deed and Tredz attribution all pass.
-- Commercial browser QA: **72/72 checks passed** (desktop, mobile and no-JavaScript), including the request-preview interactions, all six service prices, four component illustrations, five FAQs and no third-party requests.
-- The static zero-pin/no-marquee fixture, Roda Pagi v2.7 contract, v2.3–v2.6 gates, v2.6 responsive and commercial QA, paired reference-intelligence benchmark, and baseline/Treatment rendering also passed.
+## Content and evidence boundaries
 
-The original baseline and Muse Core/v2.6 files are unchanged. These are repeatable browser/contract checks, not a conversion-lift claim or real-device/production transaction certification.
+All original factual content is retained: fictional Jl. Cihampelas No. 88, Bandung; Monday–Saturday 08.00–17.00, Sunday closed; same-day request cutoff 10.00; drop-off only; six waiting seats and coffee Rp15.000; six service price rows and their extra-part/unknown-scope notes. These remain clearly fictional and are not represented as verified real-world business facts.
 
-## Attribution
+The locally bundled photograph is “Bike workshop - bicycle repair shop.jpg” by Alextredz, Wikimedia Commons, CC BY-SA 4.0. It is illustrative category imagery, explicitly not the Roda Pagi premises. The footer links the Commons source, license and requested Tredz credit. Existing inline SVG bicycle illustrations are retained.
 
-“Bike workshop - bicycle repair shop.jpg” by Alextredz, Wikimedia Commons, CC BY-SA 4.0. The file caption asks users to link to Tredz; the footer links the Commons file page, CC BY-SA 4.0 deed and Tredz. The photograph is a category-context image, not documentary evidence of Roda Pagi.
+## Local browser diagnostics
 
-## QA boundary
+Chromium `page.set_content` diagnostic exercised 1440×1000, 390×844, 320×800 and 768×1024; normal and reduced-motion preferences; plus no-JavaScript mobile fallback. The photo loaded at naturalWidth 1280, document width matched viewport in all recorded contexts, and there were no page errors. Service selection, observation insertion, component selection, local preview and annotation toggle were exercised. Fine-pointer wheel easing interpolated a 650px wheel request to 648px after 700ms; reduced-motion applied the immediate native scroll behavior. At 320px, the hero photo band is shortened to keep the evidence rail within the 800px viewport; the final diagnostics include this exact breakpoint. Image callouts now calculate their positions from natural-image coordinates and the rendered object-fit crop on load/resize.
 
-The measured geometry is a local diagnostic; it is not an official Studio QA pass. The CI contract, commercial QA and computed sticky behavior QA are the release gates. Human taste review and real-device testing remain separate from automated assertions.
-
-## Release boundary
-
-This is a v2.7 experimental candidate, not a deployed site or a production booking backend. CI must verify the committed Wikimedia image, pin progression, geometry, mobile/reduced-motion/no-JavaScript fallbacks, and local-only draft interactions.
+These are local browser diagnostics—not GitHub CI results, a real-device certification, conversion data or an operator 8/10 score. The new direction remains subject to fresh visual review.
