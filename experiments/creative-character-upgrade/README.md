@@ -14,7 +14,7 @@ The original Roda Pagi Treatment has been creatively reworked at `experiments/cr
 - A purpose-led hero offers both service-draft preparation and direct price discovery.
 - Three observation tabs (heard / felt / seen) help visitors describe what they notice without diagnosing a fault. An action inserts sample wording into the local request draft.
 - The dark six-row service ledger preserves every listed price and all extra-part / unspecified-scope caveats. Choosing a service preselects the draft and moves the visitor to it.
-- One short desktop-only visit chapter progresses through opening hours, the 10.00 same-day cutoff and drop-off-only service. It uses a 112vh track and a 563px stage, measured at 557px actual sticky travel at 1440×1000. Touch, narrow screens, reduced motion and no-JavaScript use normal-flow facts.
+- One short desktop-only visit chapter progresses through opening hours, the 10.00 same-day cutoff and drop-off-only service. It sits over a yellow-tinted, low-opacity category-photo field and uses a 112vh track with a 563px stage, measured at 557px actual sticky travel at 1440×1000. Touch, narrow screens, reduced motion and no-JavaScript use normal-flow facts.
 - Four original SVG component drawings are keyboard-operable selections with an explanatory detail panel.
 - The local request worksheet creates an on-page preview only. It transmits, stores and submits nothing.
 - Five native FAQ disclosures and a single closing task action complete the page.
