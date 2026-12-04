@@ -42,9 +42,11 @@ The agent owns safe execution within the approved scope: repository inspection, 
 
 ## Validation evidence
 
-Latest completed ADES quality run: [47236223470](https://github.com/kannaryukkei/ades-experimental-studio/actions/runs/47236223470) — PASS on commit `4dae43b9`. The subsequent migration-only commit `be34cf0` restored two verified PNGs; no ADES Actions run was observed for that commit at the last check. Re-run the suite against the purge/integration PR before merging.
+Latest completed ADES quality run: [47295118805](https://github.com/kannaryukkei/ades-experimental-studio/actions/runs/47295118805) — **PASS** on the reference-intelligence PR head `f768c0c` (2026-12-04). The run completed **200/200 Node tests**, the Roda Pagi visual contract passed **429/429 checks**, and the commercial QA passed **28/28 checks**.
 
-A passing CI run does not prove Codex, Cursor, or Antigravity runtime compatibility. Their browser/render and interaction capabilities remain NOT VERIFIED.
+The 20-business reference capture run: [47292128652](https://github.com/kannaryukkei/ades-experimental-studio/actions/runs/47292128652) — **PASS**. It produced **37 usable viewport pages from 40**. Eighteen sites were usable at both viewports; Campfire Cycling was desktop-only because mobile hit a Cloudflare challenge; Estéban was blocked at both viewports. The render-review document records the individual outcomes and limitations.
+
+A passing Studio suite does not prove Codex, Cursor, or Antigravity runtime compatibility. Their browser/render and interaction capabilities remain NOT VERIFIED. The external business-site capture is first-viewport evidence, not full-site, transaction, accessibility or rights QA.
 
 ## Optional capabilities
 
