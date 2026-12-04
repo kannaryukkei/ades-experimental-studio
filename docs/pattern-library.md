@@ -4,6 +4,8 @@
 
 ## Why this library exists
 
+**Separate quality benchmark:** [`docs/benchmarks/pangkas-senja-v41.md`](benchmarks/pangkas-senja-v41.md) records an operator-supplied 9/10 site. It is source-inspected but not render-verified in this audit, so it is not one of the selectable measured patterns and does not replace category-specific rendered references. Its annotated-service-hero remains a candidate until desktop/mobile evidence exists.
+
 Three owner verdicts on the same barbershop brief vs the same comparator
 (Arunika, 8/10): Senja v2.2 5/10, Senja v2.3 rematch 5/10, Senja v2.3
 round 2 ≤5/10 ("still very lacking, no character, same or worse, too

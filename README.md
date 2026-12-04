@@ -20,6 +20,7 @@ The agent owns safe execution within the approved scope: repository inspection, 
 4. Review [the migration map](docs/migration-map-v2-to-v3.md) and [source provenance](docs/source-provenance.md).
 5. Check [agent capability requirements](docs/agent-capability-contract.md) before claiming an environment is fully supported.
 6. Use [the agent adapter notes](adapters/README.md) for Codex, Cursor, and Antigravity setup.
+7. Read the [Pangkas Senja v41 gold-standard benchmark](docs/benchmarks/pangkas-senja-v41.md) for cross-cutting quality lessons and documented design decisions.
 
 ## Imported engine and assets
 
@@ -31,6 +32,7 @@ The agent owns safe execution within the approved scope: repository inspection, 
 - original four Roda Pagi JPEGs; unused target-only SVG transport wrappers were removed
 - source tests and local fixtures
 - source-to-target Git blob audit after screenshot restoration: 208 identical blobs and four documented intentional adaptations
+- Pangkas Senja v41 benchmark extracted from an operator-supplied HTML source; analysis only, not copied website code or licensed asset payloads
 
 ## Validation evidence
 

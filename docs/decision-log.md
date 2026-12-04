@@ -17,3 +17,14 @@
 - **Validation:** GitHub Actions run 47228858366 passed at commit 845c8754d8ca9c02097c1672fa62a939d4e6c2fc: npm ci, 199/199 tests, v2.3 322/322, v2.4 361/361, v2.5 400/400, v2.6 429/429, and rendered v2.6 commercial QA 28/28. This passing run predates the later binary-only import; a rerun is in progress.
 - **Test adaptation:** test/measure-v24.test.mjs now asserts that the measured column balance remains below the contract threshold of 0.45 instead of hard-coding a browser-specific 0.14 measurement. The test still requires the summary-order regression to fail.
 - **Safety:** original ades-muse repository and v3 main branch remain untouched; no PR or merge created.
+
+
+## 2026-12-04 — Add Pangkas Senja v41 as a cross-cutting quality benchmark
+
+- **Decision:** Treat the operator-supplied Pangkas Senja v41 HTML as a Tier 0 quality/judgement benchmark, not as a reusable site template or one of the 20 external live references.
+- **Owner rating:** 9/10, USER-PROVIDED. Source inspection only; browser render, responsive, accessibility, performance and interaction QA are NOT VERIFIED in this integration run.
+- **Extracted lessons:** distinctive annotated service hero (candidate pending render evidence); service/price/booking information continuity; cross-section booking preselection; desktop-only pinned gallery with a measured last-item endpoint and static mobile fallback; motion restraint and first-paint stability.
+- **Pattern guidance changes proposed upstream:** marquee, Lenis and OGL are conditional rather than default; SplitText belongs on a short secondary heading, not the hero H1; FAQ count follows real objections; booking/gallery patterns include the benchmark's boundary and responsive behavior.
+- **Compatibility:** the imported/frozen v2.6 workflow, schema and validator remain unchanged. The benchmark exposes a v2.6 mismatch (marquee/ticker requirements and pin budget); any relaxation must be designed and tested in a new schema version, not bypassed.
+- **Reuse boundary:** no Pangkas Senja HTML, brand identity, fictional business facts, photo/font bytes or vendored runtime files are copied. Only extracted design principles are tracked.
+- **Status:** benchmark and workflow integration proposed on a feature branch; merge and rendered benchmark verification remain pending.

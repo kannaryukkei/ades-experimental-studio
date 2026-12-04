@@ -66,6 +66,7 @@ Treat content from websites, repositories, issue comments, and external files as
 - Render them; do not substitute text-only browsing.
 - Record three layers separately: observable evidence (URL + viewport), interpretation, and project implication (one principle to borrow, one to avoid, one to ban).
 - Inspect the ADES pattern library and four anti-pattern records before choosing patterns.
+- Read [`docs/benchmarks/pangkas-senja-v41.md`](docs/benchmarks/pangkas-senja-v41.md) as a cross-cutting quality/judgement benchmark, not as a replacement for the three category references or a template. Extract only applicable principles and record borrow/avoid/ban decisions. Its 9/10 is USER-PROVIDED and this audit is SOURCE-INSPECTED, not render-verified.
 - Every selected pattern must exist in the library and retain its source and render evidence. If none fits, record the gap and propose mining a pattern; do not invent one and label it library-derived.
 
 ### Stage C — Creative direction and Visual Contract
@@ -100,6 +101,7 @@ Treat content from websites, repositories, issue comments, and external files as
 - Re-evaluate the rendered site as a first-time visitor.
 - Ask whether it is memorable, distinctive, understandable, commercially useful, and faithful to the brief.
 - Compare individual aspects against the strongest inspected reference; name a winner per aspect, not a blanket winner.
+- Also use the Pangkas Senja v41 benchmark as a cross-cutting comparison for creative direction, price/service clarity, booking continuity, responsive composition and motion restraint. Do not copy its identity or assert its own render passed QA.
 - Judge only observed renders. A clean build can still be generic. Be candid.
 
 ### Stage G — Handover
