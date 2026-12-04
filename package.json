@@ -11,7 +11,7 @@
   "name": "ades-experimental-studio",
   "private": false,
   "scripts": {
-    "qa": "npm test && npm run qa:v23 && npm run qa:v24 && npm run qa:v25 && npm run qa:v26",
+    "qa": "npm test && npm run qa:v23 && npm run qa:v24 && npm run qa:v25 && npm run qa:v26 && npm run qa:v27",
     "qa:contract": "npm run qa:v26",
     "qa:commercial": "node scripts/qa-commercial.mjs test/fixtures/v26-site --v26",
     "qa:site": "node scripts/qa-site.mjs test/fixtures/v26-site",
@@ -22,7 +22,8 @@
     "test": "node --test test/*.test.mjs",
     "refs": "node scripts/reference-inspector.mjs",
     "benchmark:reference-intelligence": "node scripts/benchmark-reference-intelligence.mjs",
-    "qa:creative-rhythm": "node scripts/qa-creative-rhythm.mjs"
+    "qa:creative-rhythm": "node scripts/qa-creative-rhythm.mjs",
+    "qa:v27": "node scripts/qa-creative-contract-v2.7.mjs test/fixtures/v27-static-site/visual-contract.json && node scripts/qa-creative-behavior-v2.7.mjs test/fixtures/v27-static-site"
   },
   "type": "module",
   "version": "3.0.0-experimental.0"
