@@ -2,13 +2,14 @@ name: Business reference render capture
 
 on:
   push:
-    branches: [feat/pangkas-senja-gold-standard]
+    branches: [main]
     paths:
       - 'scripts/capture-business-reference-set.mjs'
       - 'docs/reference-intelligence/business-site-render-manifest-2026-12-04.json'
       - 'scripts/reference-inspector.mjs'
       - 'scripts/reference-page-status.mjs'
       - '.github/workflows/business-reference-render.yml'
+  workflow_dispatch:
 
 permissions:
   contents: read
