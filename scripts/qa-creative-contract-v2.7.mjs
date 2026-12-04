@@ -2107,11 +2107,17 @@ function validateV2_7(c) {
   let html='';
   try{html=readFileSync(pagePath,'utf8');}catch{}
   const source=html.replace(/<!--[\s\S]*?-->/g,'');
-  const markers=[...source.matchAll(/data-pin\b/g)];
+  const markers=[...source.matchAll(/\bdata-pin(?=\s|=|\/>|>)/g)];
   const pinSections=[...source.matchAll(/data-pin-section\s*=\s*["']([^"']+)["']/g)].map(x=>x[1]);
   check('v2.7 pin markers match declared pin count',html.length>0&&markers.length===(pins?.length??-1));
   check('v2.7 data-pin-section values match declared sections',
     html.length>0&&pinSections.length===(pins?.length??-1)&&(pins||[]).every(x=>pinSections.includes(x.section)));
+  const pinStates=[...source.matchAll(/data-pin-state\\s*=\\s*[\"']([^\"']+)[\"']/g)].map(x=>x[1]);
+  if(Array.isArray(pins)) pins.forEach((pin,i)=>{
+    const visibleStateMarkers=pinStates.filter(value=>value.startsWith(pin.section+'::'));
+    check('v2.7 pin['+i+'] has a state marker for every declared progression step',visibleStateMarkers.length>=pin.progression.length,
+      'section='+pin.section+'; markers='+visibleStateMarkers.length+'; progression='+pin.progression.length);
+  });
   const signatureCount=[...source.matchAll(/data-signature\b/g)].length;
   check('v2.7 static visual signature is not marked as animated',
     isPlainObject(motion.signature)?signatureCount===1:signatureCount===0);
@@ -2138,8 +2144,8 @@ else if (c.schemaVersion===2.6){
   validateV2_6(c);
   const failedV26=checks.filter(x=>!x.ok);
   console.log('\n'+(checks.length-failedV26.length)+'/'+checks.length+' checks passed.');
-  if(failedV26.length){console.error('\nCONTRACT v2.7 FAIL — '+failedV26.length+' check(s) failed.');exitAfterFlush(1);}
-  else {console.log('\nCONTRACT v2.7 PASS — Visual Contract v2.7 is machine-checkable.');exitAfterFlush(0);}
+  if(failedV26.length){console.error('\nCONTRACT v2.6 FAIL — '+failedV26.length+' check(s) failed.');exitAfterFlush(1);}
+  else {console.log('\nCONTRACT v2.6 PASS — Visual Contract v2.6 is machine-checkable.');exitAfterFlush(0);}
 }
 else if (c.schemaVersion===2.5){
   validateV2_2(c);
@@ -2149,8 +2155,8 @@ else if (c.schemaVersion===2.5){
   validateV2_6(c);
   const failedV26=checks.filter(x=>!x.ok);
   console.log('\n'+(checks.length-failedV26.length)+'/'+checks.length+' checks passed.');
-  if(failedV26.length){console.error('\nCONTRACT v2.7 FAIL — '+failedV26.length+' check(s) failed.');exitAfterFlush(1);}
-  else {console.log('\nCONTRACT v2.7 PASS — Visual Contract v2.7 is machine-checkable.');exitAfterFlush(0);}
+  if(failedV26.length){console.error('\nCONTRACT v2.5 FAIL — '+failedV26.length+' check(s) failed.');exitAfterFlush(1);}
+  else {console.log('\nCONTRACT v2.5 PASS — Visual Contract v2.5 is machine-checkable.');exitAfterFlush(0);}
 }
 else if (c.schemaVersion===2.4){
   validateV2_2(c);
@@ -2160,8 +2166,8 @@ else if (c.schemaVersion===2.4){
   validateV2_6(c);
   const failedV26=checks.filter(x=>!x.ok);
   console.log('\n'+(checks.length-failedV26.length)+'/'+checks.length+' checks passed.');
-  if(failedV26.length){console.error('\nCONTRACT v2.7 FAIL — '+failedV26.length+' check(s) failed.');exitAfterFlush(1);}
-  else {console.log('\nCONTRACT v2.7 PASS — Visual Contract v2.7 is machine-checkable.');exitAfterFlush(0);}
+  if(failedV26.length){console.error('\nCONTRACT v2.4 FAIL — '+failedV26.length+' check(s) failed.');exitAfterFlush(1);}
+  else {console.log('\nCONTRACT v2.4 PASS — Visual Contract v2.4 is machine-checkable.');exitAfterFlush(0);}
 }
 else if (c.schemaVersion===2.3){
   validateV2_2(c);
@@ -2171,8 +2177,8 @@ else if (c.schemaVersion===2.3){
   validateV2_6(c);
   const failedV26=checks.filter(x=>!x.ok);
   console.log('\n'+(checks.length-failedV26.length)+'/'+checks.length+' checks passed.');
-  if(failedV26.length){console.error('\nCONTRACT v2.7 FAIL — '+failedV26.length+' check(s) failed.');exitAfterFlush(1);}
-  else {console.log('\nCONTRACT v2.7 PASS — Visual Contract v2.7 is machine-checkable.');exitAfterFlush(0);}
+  if(failedV26.length){console.error('\nCONTRACT v2.3 FAIL — '+failedV26.length+' check(s) failed.');exitAfterFlush(1);}
+  else {console.log('\nCONTRACT v2.3 PASS — Visual Contract v2.3 is machine-checkable.');exitAfterFlush(0);}
 }
 else if (c.schemaVersion===2.2){
   validateV2_2(c);
@@ -2182,8 +2188,8 @@ else if (c.schemaVersion===2.2){
   validateV2_6(c);
   const failedV26=checks.filter(x=>!x.ok);
   console.log('\n'+(checks.length-failedV26.length)+'/'+checks.length+' checks passed.');
-  if(failedV26.length){console.error('\nCONTRACT v2.7 FAIL — '+failedV26.length+' check(s) failed.');exitAfterFlush(1);}
-  else {console.log('\nCONTRACT v2.7 PASS — Visual Contract v2.7 is machine-checkable.');exitAfterFlush(0);}
+  if(failedV26.length){console.error('\nCONTRACT v2.2 FAIL — '+failedV26.length+' check(s) failed.');exitAfterFlush(1);}
+  else {console.log('\nCONTRACT v2.2 PASS — Visual Contract v2.2 is machine-checkable.');exitAfterFlush(0);}
 }
 else if (c.schemaVersion===2.1){
   validateV2_1(c);

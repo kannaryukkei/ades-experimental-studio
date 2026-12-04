@@ -1188,7 +1188,7 @@
         },
         "pins": {
           "type": "array",
-          "description": "Declared CSS/JS pin stages; empty is valid. Every retained pin must have a visitor-facing purpose, meaningful progression, measured scroll range, entry/exit conditions and mobile/reduced-motion alternatives.",
+          "description": "Declared CSS/JS pin stages; empty is valid. Every retained pin must have a visitor-facing purpose, meaningful progression, measured scroll range, entry/exit conditions and mobile/reduced-motion alternatives. Each progression state must be represented in HTML by a visible data-pin-state marker whose value begins with the exact section name followed by :: (for example, Visit::hours).",
           "items": {
             "type": "object",
             "additionalProperties": false,
@@ -1207,7 +1207,8 @@
                 "items": {
                   "type": "string",
                   "minLength": 3
-                }
+                },
+                "description": "Meaningful states in order. Mark each in HTML with data-pin-state=\"Exact section name::state-key\" so browser QA can verify the transition."
               },
               "startCondition": {
                 "type": "string",

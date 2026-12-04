@@ -4,13 +4,15 @@ import { join, resolve } from 'node:path';
 import { pathToFileURL, fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 
-export function comparePinInventory(declared, marked, sticky) {
+export function comparePinInventory(declared, marked, sticky, activePins=declared) {
   const issues=[];
   if((marked||[]).length!==(declared||[]).length) issues.push('data-pin markers do not match declarations');
-  if((sticky||[]).length!==(declared||[]).length) issues.push('computed sticky stages do not match declarations');
+  if((sticky||[]).filter(x=>!x.exempt).length!==(activePins||[]).length) issues.push('computed sticky stages do not match active pins for this viewport/preference');
   if((sticky||[]).some(x=>!x.marked&&!x.exempt)) issues.push('unmarked computed sticky stage found');
-  const a=(declared||[]).map(x=>x.section), b=(marked||[]).map(x=>x.section);
-  if(a.some(x=>!b.includes(x))||b.some(x=>!a.includes(x))) issues.push('declared pin sections do not match marker sections');
+  const declaredNames=(declared||[]).map(x=>x.section), markerNames=(marked||[]).map(x=>x.section);
+  const activeNames=(activePins||[]).map(x=>x.section), stickyNames=(sticky||[]).filter(x=>!x.exempt).map(x=>x.section);
+  if(declaredNames.some(x=>!markerNames.includes(x))||markerNames.some(x=>!declaredNames.includes(x))) issues.push('declared pin sections do not match marker sections');
+  if(activeNames.some(x=>!stickyNames.includes(x))||stickyNames.some(x=>!activeNames.includes(x))) issues.push('active sticky sections do not match expected viewport behavior');
   return {ok:issues.length===0,issues};
 }
 export function analyzeStickySamples(samples, top=0, tolerance=2) {
@@ -20,7 +22,8 @@ export function analyzeStickySamples(samples, top=0, tolerance=2) {
   const exited=held.length>0&&data.some(x=>x.scrollY>held[held.length-1].scrollY&&x.rectTop<top-tolerance);
   const followers=data.map(x=>x.followerDocumentTop).filter(Number.isFinite);
   const jump=followers.length>1?Math.max(...followers.slice(1).map((x,i)=>Math.abs(x-followers[i]))):null;
-  return {entered,exited,heldSamples:held.length,stickyActuallyHeld:held.length>=2,followerMaxStepJumpPx:jump===null?null:Math.round(jump*100)/100,followerContinuityOk:jump===null?null:jump<=tolerance};
+  const visibleStateKeys=[...new Set(data.flatMap(x=>Array.isArray(x.visibleStates)?x.visibleStates:[]))];
+  return {entered,exited,heldSamples:held.length,stickyActuallyHeld:held.length>=2,followerMaxStepJumpPx:jump===null?null:Math.round(jump*100)/100,followerContinuityOk:jump===null?null:jump<=tolerance,visibleStateKeys};
 }
 async function main(){
   const site=resolve(process.argv[2]||'test/fixtures/v27-static-site');
@@ -42,6 +45,7 @@ async function main(){
         const initial=await page.evaluate(()=>({
           height:document.documentElement.scrollHeight,width:document.documentElement.scrollWidth,
           viewportWidth:innerWidth,reduced:matchMedia('(prefers-reduced-motion: reduce)').matches,
+          scrollBehavior:getComputedStyle(document.documentElement).scrollBehavior,
           touchPoints:navigator.maxTouchPoints,
           images:[...document.images].map(x=>({src:x.getAttribute('src'),loaded:x.complete&&x.naturalWidth>0,alt:x.alt}))
         }));
@@ -54,7 +58,7 @@ async function main(){
           return {
             sticky:stages.map(e=>({index:Number(e.getAttribute('data-qa-sticky-index')),section:e.getAttribute('data-pin-section')||e.closest('[data-section-name]')?.getAttribute('data-section-name')||e.closest('section')?.id||null,marked:!!e.closest('[data-pin]'),exempt:!!e.closest('header,nav,[data-sticky-exempt]'),top:parseFloat(getComputedStyle(e).top)||0,selector:e.id||e.getAttribute('data-pin-section')||e.tagName.toLowerCase()})),
             marked:[...main.querySelectorAll('[data-pin]')].map(e=>({section:e.getAttribute('data-pin-section')})),
-            sections:[...main.querySelectorAll('section[data-section-name]')].map(section=>{
+            sections:[...document.querySelectorAll('main [data-section-name],footer[data-section-name]')].map(section=>{
               const r=section.getBoundingClientRect(),wrap=section.querySelector(':scope > .wrap')||section;
               const blocks=[...wrap.children].map(x=>x.getBoundingClientRect()).filter(r=>r.height>0).sort((a,b)=>a.top-b.top);
               let gap=0;for(let i=1;i<blocks.length;i++)gap=Math.max(gap,blocks[i].top-blocks[i-1].bottom);
@@ -70,7 +74,8 @@ async function main(){
           const state=await page.evaluate(()=>[...document.querySelectorAll('main [data-qa-sticky-index]')].map(e=>{
             const rect=e.getBoundingClientRect();let node=e;while(node&&node!==document.body&&!node.nextElementSibling)node=node.parentElement;const follower=node?.nextElementSibling?.getBoundingClientRect();
             const key=e.getAttribute('data-pin-section')||e.closest('[data-section-name]')?.getAttribute('data-section-name')||e.closest('section')?.id||e.tagName.toLowerCase();
-            return {key, index:Number(e.getAttribute('data-qa-sticky-index')),scrollY,rectTop:rect.top,top:parseFloat(getComputedStyle(e).top)||0,followerDocumentTop:follower?follower.top+scrollY:null};
+            const visibleStates=[...e.querySelectorAll('[data-pin-state]')].filter(state=>{const s=getComputedStyle(state),r=state.getBoundingClientRect();return s.display!=='none'&&s.visibility!=='hidden'&&Number(s.opacity)>0.05&&r.bottom>0&&r.top<innerHeight;}).map(state=>state.getAttribute('data-pin-state'));
+            return {key, index:Number(e.getAttribute('data-qa-sticky-index')),scrollY,rectTop:rect.top,top:parseFloat(getComputedStyle(e).top)||0,followerDocumentTop:follower?follower.top+scrollY:null,visibleStates};
           }));
           for(const item of state){if(!samples.has(String(item.index)))samples.set(String(item.index),[]);samples.get(String(item.index)).push(item);}
         }
@@ -80,11 +85,16 @@ async function main(){
           const e=expected.get(x.name),maxH=e?(mobile?e.maxExpectedMobileHeightPx:e.maxExpectedDesktopHeightPx):null;
           return {...x,maxExpectedHeight:maxH,maxUnexplainedGap:e?.maxUnexplainedGapPx??null,withinHeight:maxH!==null&&x.height<=maxH,withinGap:e!==undefined&&x.gap<=e.maxUnexplainedGapPx};
         });
-        const pinCheck=comparePinInventory(contract.motion?.pins||[],inventory.marked,inventory.sticky);
+        const declaredPins=contract.motion?.pins||[];
+        const activePins=(!mobile&&motionPreference==='no-preference')?declaredPins:[];
+        const pinCheck=comparePinInventory(declaredPins,inventory.marked,inventory.sticky,activePins);
+        const actualSectionNames=geometry.map(x=>x.name);
+        const missingSections=(contract.geometryReview?.sectionReviews||[]).map(x=>x.section).filter(x=>!actualSectionNames.includes(x));
         const tag=viewport.width+'x'+viewport.height+'-'+motionPreference;
+        await page.evaluate(()=>window.scrollTo(0,0));
         await page.screenshot({path:join(output,tag+'-top.png')});
         await page.screenshot({path:join(output,tag+'-full.png'),fullPage:true});
-        const item={viewport,motionPreference,...initial,sticky:stages,markedPins:inventory.marked,sections:geometry,pinCheck,pageErrors,failedRequests:failed};
+        const item={viewport,motionPreference,...initial,sticky:stages,markedPins:inventory.marked,sections:geometry,missingGeometrySections:missingSections,pinCheck,pageErrors,failedRequests:failed};
         results.push(item);
         if(initial.width-initial.viewportWidth>1)failures.push(tag+': horizontal overflow '+(initial.width-initial.viewportWidth)+'px');
         if(initial.images.some(x=>!x.loaded))failures.push(tag+': broken image asset');
@@ -92,6 +102,8 @@ async function main(){
         if(failed.length)failures.push(tag+': failed request '+failed.join(', '));
         if(mobile&&initial.touchPoints<1)failures.push(tag+': touch emulation was not active');
         if((motionPreference==='reduce')!==initial.reduced)failures.push(tag+': requested reduced-motion context did not apply');
+        if(motionPreference==='reduce'&&initial.scrollBehavior!=='auto')failures.push(tag+': reduced-motion did not disable smooth document scrolling');
+        if(missingSections.length)failures.push(tag+': missing geometry sections '+missingSections.join(', '));
         if(!pinCheck.ok)failures.push(tag+': '+pinCheck.issues.join('; '));
         for(const section of geometry){
           if(!section.withinHeight)failures.push(tag+': '+section.name+' height '+section.height+'px exceeds '+section.maxExpectedHeight+'px');
@@ -102,6 +114,8 @@ async function main(){
           if(!pin.behavior.entered)failures.push(tag+': sticky entry was not observed '+pin.selector);
           if(!pin.behavior.stickyActuallyHeld)failures.push(tag+': sticky stage did not hold '+pin.selector);
           if(!pin.behavior.exited)failures.push(tag+': sticky exit was not observed '+pin.selector);
+          const declared=declaredPins.find(x=>x.section===pin.section);
+          if(declared){const expectedStates=declared.progression.length;const observedStates=pin.behavior.visibleStateKeys.filter(x=>x.startsWith(declared.section+'::')).length;if(observedStates<expectedStates)failures.push(tag+': '+pin.section+' visible progression '+observedStates+'/'+expectedStates+' states');}
           if(pin.behavior.followerContinuityOk===null)failures.push(tag+': follower continuity NOT VERIFIED '+pin.selector);
           else if(pin.behavior.followerContinuityOk===false)failures.push(tag+': follower discontinuity '+pin.selector);
         }

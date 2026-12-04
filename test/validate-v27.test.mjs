@@ -34,10 +34,15 @@ test('browser audit inventory catches unmarked CSS sticky stages',()=>{
 test('browser audit inventory accepts an explicitly declared pin',()=>{
  assert.equal(comparePinInventory([{section:'Visit'}],[{section:'Visit'}],[{section:'Visit',marked:true,exempt:false}]).ok,true);
 });
+test('mobile and reduced-motion contexts retain declaration markers but disable pinned positioning',()=>{
+ assert.equal(comparePinInventory([{section:'Visit'}],[{section:'Visit'}],[],[]).ok,true);
+});
 test('scroll sample analysis verifies entry, hold, exit and follower continuity',()=>{
  const s=[{scrollY:0,rectTop:220,followerDocumentTop:1600},{scrollY:100,rectTop:120,followerDocumentTop:1600},{scrollY:200,rectTop:20,followerDocumentTop:1600},{scrollY:300,rectTop:20,followerDocumentTop:1600},{scrollY:400,rectTop:20,followerDocumentTop:1600},{scrollY:500,rectTop:-30,followerDocumentTop:1600}];
+ s[2].visibleStates=['Visit::hours'];s[3].visibleStates=['Visit::cutoff'];s[4].visibleStates=['Visit::dropoff'];
  const a=analyzeStickySamples(s,20,2);
  assert.equal(a.entered,true);assert.equal(a.stickyActuallyHeld,true);assert.equal(a.exited,true);assert.equal(a.followerContinuityOk,true);
+ assert.equal(a.visibleStateKeys.length,3);
 });
 test('sticky audit surfaces a follower discontinuity',()=>{
  const a=analyzeStickySamples([{scrollY:0,rectTop:140,followerDocumentTop:1000},{scrollY:100,rectTop:20,followerDocumentTop:1000},{scrollY:200,rectTop:20,followerDocumentTop:1000},{scrollY:300,rectTop:-20,followerDocumentTop:1008}],20,2);
