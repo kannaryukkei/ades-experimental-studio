@@ -38,7 +38,11 @@ Latest completed ADES quality run: [47236223470](https://github.com/kannaryukkei
 
 A passing CI run does not prove Codex, Cursor, or Antigravity runtime compatibility. Their browser/render and interaction capabilities remain NOT VERIFIED.
 
-## Optional capabilities\n\nCurated, non-mandatory Graphify and official Scrapling skills are stored under `integrations/skills/`. OmniRoute is documented as a reference-only model-routing option. Hallmark and Ponytail remain existing Core entries in the repository library; they are not duplicated. See [integrations](integrations/README.md).\n\n## Non-goals
+## Optional capabilities
+
+Curated, non-mandatory Graphify and official Scrapling skills are stored under `integrations/skills/`. OmniRoute is documented as a reference-only model-routing option. Hallmark and Ponytail remain existing Core entries in the repository library; they are not duplicated. See [integrations](integrations/README.md).
+
+## Non-goals
 
 - No automatic deployment, spending, credential handling, production mutation, or public release.
 - No fabricated business facts, testimonials, metrics, images presented as documentary evidence, or rights claims.
