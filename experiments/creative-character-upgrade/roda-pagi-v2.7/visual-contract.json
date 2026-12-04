@@ -599,7 +599,7 @@
       {
         "section": "Rencanakan drop-off",
         "density": "moderate",
-        "composition": "One centered Forest chapter pin over a Yellow patterned field; the panel advances across hours, same-day cutoff and drop-off-only model with a visible counter and state cards.",
+        "composition": "One centered Forest chapter pin over a Yellow field textured with a subtle, transparently tinted version of the licensed category-context photo; the panel advances across hours, same-day cutoff and drop-off-only model with a visible counter and state cards.",
         "transitionToNext": "The Yellow field releases into Paper Light; an editorial component atlas turns the visitor from scheduling logistics to naming a bicycle part."
       },
       {
@@ -702,7 +702,7 @@
         "Forest Deep",
         "Orange"
       ],
-      "transition": "Make a deliberate high-energy shift to Yellow; the Forest chapter panel and Orange progress cue carry the three operational facts."
+      "transition": "Make a deliberate high-energy shift to Yellow; a low-opacity, tinted category-context photo and diagonal pattern give the scroll field texture, while the Forest chapter panel and Orange progress cue carry the three operational facts."
     },
     {
       "section": "Kenali komponen",
@@ -745,9 +745,9 @@
     ],
     "characterSystem": {
       "typography": "Use expressive Georgia display type for the hero and section titles, Trebuchet-style sans for direct task copy and prices, and a restrained monospace gear for field-note labels. The H1 shifts from serif instruction to an Orange italic word and a heavier final line.",
-      "color": "Use a deliberately composed Forest/Paper/Forest Deep/Yellow sequence. Orange is the brand marker, Yellow is the action signal, and Ink/Muted keep information readable; the palette changes by section rather than repeating one pale surface.",
+      "color": "Use a deliberately composed Forest/Paper/Forest Deep/Yellow sequence. Orange is the brand marker, Yellow is the action signal, and Ink/Muted keep information readable; the visit field adds a low-opacity tinted workshop photo behind its Forest chapter, and the palette changes by section rather than repeating one pale surface.",
       "imageTreatment": "Give the licensed bicycle-shop photo a large, high-contrast crop, subtle overlay, a wheel-index graphic and two labels attached to visible wheel/frame areas. The caption and alt must disclose that the image is illustrative, not the fictional workshop.",
-      "materials": "Use paper fields, deep enamel-like Forest surfaces, fine technical rules, a small diagonal pattern, and offset Orange/Yellow shadows. Avoid fake grunge, metallic textures or generic neumorphic panels.",
+      "materials": "Use paper fields, deep enamel-like Forest surfaces, fine technical rules, a small diagonal pattern, a subtle yellow-tinted workshop photo behind the visit chapter, and offset Orange/Yellow shadows. Avoid fake grunge, metallic textures or generic neumorphic panels.",
       "graphicLanguage": "Repeat the RP wheel index, numbered field-note labels, Orange anchor rules, service ledger prices, component SVG drawings and the visit chapter index. Each cue identifies a task or bicycle feature.",
       "interactionBehavior": "Make observation tabs, service choices, component references, visit chapter progression and the local draft work together. The user never needs to diagnose a fault or leave the browser; smooth wheel motion is desktop fine-pointer only."
     },
