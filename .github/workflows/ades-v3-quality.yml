@@ -69,6 +69,8 @@ jobs:
           npm run qa:v26
       - name: Run v2.6 responsive rendered-site QA
         run: npm run qa:site
+      - name: Run static v2.7 contract fixture and the Roda Pagi Treatment v2.7 browser QA
+        run: npm run qa:v27
       - name: Run paired reference-intelligence benchmark
         run: npm run benchmark:reference-intelligence
       - name: Render baseline and reference-informed benchmark sites
@@ -84,6 +86,9 @@ jobs:
           name: ades-v3-qa-evidence
           path: |
             test/fixtures/v26-site/qa/
+            test/fixtures/v27-static-site/creative-behavior-v2.7/
+            experiments/creative-character-upgrade/roda-pagi-v2.7/qa-v2.7/
+            experiments/creative-character-upgrade/roda-pagi-v2.7/creative-behavior-v2.7/
             experiments/reference-intelligence-ablation/baseline/qa/
             experiments/reference-intelligence-ablation/treatment/qa/
           if-no-files-found: warn

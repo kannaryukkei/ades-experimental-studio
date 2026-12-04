@@ -1,0 +1,22 @@
+{
+  "name": "visit-fact-chapter-pin",
+  "sourceSite": "Roda Pagi Treatment v2.7",
+  "what": "One desktop-only sticky stage keeps a decision panel at the viewport top while three separate visit facts become active in order: business hours, the 10.00 same-day cutoff, and drop-off-only service. The track is 230vh and the stage is 760px at a 1000px viewport, giving 1540px of intended pinned travel. Each chapter is marked with a data-pin-state identifier; the page updates the active state from normalized scroll progress.",
+  "whenToUse": "Use only when two or three sequential facts meaningfully change a visitor's decision and each can be read inside a single viewport. Keep the panel readable without internal scrolling, cap it at one stage per page, measure entry/hold/exit and release continuity in Chromium, and keep the factual content visible when pinning is unavailable.",
+  "whenNotToUse": "Do not pin decorative card showcases, static component indexes, or single facts. Do not use for touch/coarse-pointer layouts, reduced-motion preferences, or where a normal vertical sequence is clearer. Never use an oversized scroll track merely to create animation time.",
+  "measurement": {
+    "status": "LOCAL LAYOUT MEASURED; CI RENDER VERIFICATION REQUIRED",
+    "viewport": "1440x1000",
+    "trackHeightPx": 2300,
+    "stickyStageHeightPx": 760,
+    "measuredScrollRangePx": 1540,
+    "mobileAlternative": "Normal document flow, all three chapters visible",
+    "reducedMotionAlternative": "Normal document flow, all three chapters visible",
+    "stateMarkers": [
+      "Rencanakan drop-off::jam-operasional",
+      "Rencanakan drop-off::batas-pukul-10",
+      "Rencanakan drop-off::drop-off-only"
+    ]
+  },
+  "accessibility": "Content is authored visible by default. JavaScript only activates the desktop pin. Touch, viewport widths <=1000px, reduced-motion, and no-JavaScript use the static three-chapter stack. Each chapter keeps its semantic article heading and factual content."
+}

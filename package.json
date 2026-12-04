@@ -11,7 +11,7 @@
   "name": "ades-experimental-studio",
   "private": false,
   "scripts": {
-    "qa": "npm test && npm run qa:v23 && npm run qa:v24 && npm run qa:v25 && npm run qa:v26",
+    "qa": "npm test && npm run qa:v23 && npm run qa:v24 && npm run qa:v25 && npm run qa:v26 && npm run qa:v27",
     "qa:contract": "npm run qa:v26",
     "qa:commercial": "node scripts/qa-commercial.mjs test/fixtures/v26-site --v26",
     "qa:site": "node scripts/qa-site.mjs test/fixtures/v26-site",
@@ -21,7 +21,13 @@
     "qa:v26": "node scripts/qa-creative-contract-v2.6.mjs test/fixtures/valid-v2.6-contract.json",
     "test": "node --test test/*.test.mjs",
     "refs": "node scripts/reference-inspector.mjs",
-    "benchmark:reference-intelligence": "node scripts/benchmark-reference-intelligence.mjs"
+    "benchmark:reference-intelligence": "node scripts/benchmark-reference-intelligence.mjs",
+    "qa:creative-rhythm": "node scripts/qa-creative-rhythm.mjs",
+    "qa:v27": "npm run qa:contract:v27 && npm run qa:contract:treatment:v27 && npm run qa:commercial:v27 && npm run qa:site:v27",
+    "qa:contract:v27": "node scripts/qa-creative-contract-v2.7.mjs test/fixtures/v27-static-site/visual-contract.json",
+    "qa:commercial:v27": "node scripts/qa-commercial-v2.7.mjs experiments/creative-character-upgrade/roda-pagi-v2.7",
+    "qa:site:v27": "node scripts/qa-creative-behavior-v2.7.mjs experiments/creative-character-upgrade/roda-pagi-v2.7",
+    "qa:contract:treatment:v27": "node scripts/qa-creative-contract-v2.7.mjs experiments/creative-character-upgrade/roda-pagi-v2.7/visual-contract.json"
   },
   "type": "module",
   "version": "3.0.0-experimental.0"
