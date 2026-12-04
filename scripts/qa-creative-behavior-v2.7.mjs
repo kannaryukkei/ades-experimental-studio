@@ -50,8 +50,9 @@ async function main(){
           const visible=e=>{const s=getComputedStyle(e),r=e.getBoundingClientRect();return s.display!=='none'&&s.visibility!=='hidden'&&r.width>0&&r.height>0};
           const all=[...main.querySelectorAll('*')].filter(e=>visible(e)&&(getComputedStyle(e).position==='sticky'||(getComputedStyle(e).position==='fixed'&&e.hasAttribute('data-pin'))));
           const stages=all.filter((e,i)=>!all.some((other,j)=>i!==j&&other.contains(e)));
+          stages.forEach((element,index)=>element.setAttribute('data-qa-sticky-index',String(index)));
           return {
-            sticky:stages.map(e=>({section:e.getAttribute('data-pin-section')||e.closest('[data-section-name]')?.getAttribute('data-section-name')||e.closest('section')?.id||null,marked:!!e.closest('[data-pin]'),exempt:!!e.closest('header,nav,[data-sticky-exempt]'),top:parseFloat(getComputedStyle(e).top)||0,selector:e.id||e.getAttribute('data-pin-section')||e.tagName.toLowerCase()})),
+            sticky:stages.map(e=>({index:Number(e.getAttribute('data-qa-sticky-index')),section:e.getAttribute('data-pin-section')||e.closest('[data-section-name]')?.getAttribute('data-section-name')||e.closest('section')?.id||null,marked:!!e.closest('[data-pin]'),exempt:!!e.closest('header,nav,[data-sticky-exempt]'),top:parseFloat(getComputedStyle(e).top)||0,selector:e.id||e.getAttribute('data-pin-section')||e.tagName.toLowerCase()})),
             marked:[...main.querySelectorAll('[data-pin]')].map(e=>({section:e.getAttribute('data-pin-section')})),
             sections:[...main.querySelectorAll('section[data-section-name]')].map(section=>{
               const r=section.getBoundingClientRect(),wrap=section.querySelector(':scope > .wrap')||section;
@@ -65,14 +66,14 @@ async function main(){
         const samples=new Map();
         for(let y=0;y<=maxScroll;y+=step){
           await page.evaluate(y=>scrollTo(0,y),y);await page.waitForTimeout(10);
-          const state=await page.evaluate(()=>[...document.querySelectorAll('main [data-pin],main [style*="position: fixed"]')].filter(e=>['sticky','fixed'].includes(getComputedStyle(e).position)).map(e=>{
+          const state=await page.evaluate(()=>[...document.querySelectorAll('main [data-qa-sticky-index]')].map(e=>{
             const rect=e.getBoundingClientRect();let node=e;while(node&&node!==document.body&&!node.nextElementSibling)node=node.parentElement;const follower=node?.nextElementSibling?.getBoundingClientRect();
             const key=e.getAttribute('data-pin-section')||e.closest('[data-section-name]')?.getAttribute('data-section-name')||e.closest('section')?.id||e.tagName.toLowerCase();
-            return {key,scrollY,rectTop:rect.top,top:parseFloat(getComputedStyle(e).top)||0,followerDocumentTop:follower?follower.top+scrollY:null};
+            return {key, index:Number(e.getAttribute('data-qa-sticky-index')),scrollY,rectTop:rect.top,top:parseFloat(getComputedStyle(e).top)||0,followerDocumentTop:follower?follower.top+scrollY:null};
           }));
-          for(const item of state){if(!samples.has(item.key))samples.set(item.key,[]);samples.get(item.key).push(item);}
+          for(const item of state){if(!samples.has(String(item.index)))samples.set(String(item.index),[]);samples.get(String(item.index)).push(item);}
         }
-        const stages=inventory.sticky.map(x=>({...x,behavior:analyzeStickySamples(samples.get(x.section)||samples.get(x.selector)||[],x.top,3)}));
+        const stages=inventory.sticky.map(x=>({...x,behavior:analyzeStickySamples(samples.get(String(x.index))||[],x.top,3)}));
         const expected=new Map((contract.geometryReview?.sectionReviews||[]).map(x=>[x.section,x]));
         const geometry=inventory.sections.map(x=>{
           const e=expected.get(x.name),maxH=e?(mobile?e.maxExpectedMobileHeightPx:e.maxExpectedDesktopHeightPx):null;
@@ -104,7 +105,7 @@ async function main(){
       }
     }
   }finally{await browser.close();}
-  const report={generatedAt:new Date().toISOString(),site,declaredPins:contract.motion?.pins||[],results,failures};
+  const report={generatedAt:new Date().toISOString(),site,declaredPins:contract.motion?.pins||[],method:'Computed main-content sticky/fixed stages are assigned QA-only stable indices and sampled throughout scroll, including unmarked stages.',results,failures};
   writeFileSync(join(output,'creative-behavior-v2.7.json'),JSON.stringify(report,null,2)+'\n');
   console.log('v2.7 browser report: '+join(output,'creative-behavior-v2.7.json'));
   for(const r of results)console.log(r.viewport.width+'x'+r.viewport.height+' '+r.motionPreference+': '+r.height+'px tall, '+r.sticky.length+' computed pin(s), overflow '+Math.max(0,r.width-r.viewportWidth)+'px.');
