@@ -96,7 +96,7 @@ async function main() {
       const photoContract=contract.imagery.find(item=>item.kind==='photo'&&item.role==='Hero category-context photograph');
       check('Treatment hero has both contracted task actions at '+viewport.width,!!primary&&!!secondary,JSON.stringify(state.hero.anchors));
       check('Treatment H1 contains all three promises at '+viewport.width,
-        ['TEMUKAN OPSI SERVIS.','PAHAMI BIAYANYA.','SIAPKAN DROP-OFF.'].every(line=>normalize(state.hero.headline).includes(normalize(line))),state.hero.headline);
+        ['Jangan tebak.','Ceritakan','Gejalanya.'].every(line=>normalize(state.hero.headline).includes(normalize(line))),state.hero.headline);
       check('Hero communicates drop-off model and factual evidence at '+viewport.width,
         normalize(heroSection?.text).includes('drop off saja')&&normalize(heroSection?.text).includes('jl cihampelas no 88')&&normalize(heroSection?.text).includes('08 00 17 00')&&normalize(heroSection?.text).includes('6 kursi'),
         heroSection?.text.slice(0,500));
