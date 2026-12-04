@@ -2117,7 +2117,7 @@ function validateV2_7(c) {
   check('v2.7 pin markers match declared pin count',html.length>0&&markers.length===(pins?.length??-1));
   check('v2.7 data-pin-section values match declared sections',
     html.length>0&&pinSections.length===(pins?.length??-1)&&(pins||[]).every(x=>pinSections.includes(x.section)));
-  const pinStates=[...source.matchAll(/data-pin-state\\s*=\\s*[\"']([^\"']+)[\"']/g)].map(x=>x[1]);
+  const pinStates=[...source.matchAll(/data-pin-state\s*=\s*["']([^"']+)["']/g)].map(x=>x[1]);
   if(Array.isArray(pins)) pins.forEach((pin,i)=>{
     const visibleStateMarkers=pinStates.filter(value=>value.startsWith(pin.section+'::'));
     check('v2.7 pin['+i+'] has a state marker for every declared progression step',visibleStateMarkers.length>=pin.progression.length,

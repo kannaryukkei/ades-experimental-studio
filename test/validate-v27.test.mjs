@@ -51,3 +51,23 @@ test('sticky audit surfaces a follower discontinuity',()=>{
  const a=analyzeStickySamples([{scrollY:0,rectTop:140,followerDocumentTop:1000},{scrollY:100,rectTop:20,followerDocumentTop:1000},{scrollY:200,rectTop:20,followerDocumentTop:1000},{scrollY:300,rectTop:-20,followerDocumentTop:1008}],20,2);
  assert.equal(a.followerContinuityOk,false);assert.equal(a.followerMaxStepJumpPx,8);
 });
+
+test('Roda Pagi Treatment v2.7 contract and photo provenance are valid',()=>{
+ const treatment=join(root,'experiments/creative-character-upgrade/roda-pagi-v2.7');
+ const treatmentContract=join(treatment,'visual-contract.json');
+ const run=spawnSync(process.execPath,[join(root,'scripts/qa-creative-contract-v2.7.mjs'),treatmentContract],{encoding:'utf8',env:{...process.env,ADES_PATTERNS_DIR:join(root,'data/patterns')}});
+ assert.equal(run.status,0,run.stdout+'\\n'+run.stderr);
+ assert.match(run.stdout,/CONTRACT v2\\.7 PASS/);
+ const contract=JSON.parse(readFileSync(treatmentContract,'utf8'));
+ const html=readFileSync(join(treatment,'index.html'),'utf8').replace(/<!--[\\s\\S]*?-->/g,'');
+ assert.equal(contract.sections.length,7);
+ assert.equal(contract.motion.pins.length,1);
+ assert.equal(contract.motion.pins[0].section,'Rencanakan drop-off');
+ assert.equal(contract.motion.pins[0].measuredScrollRangePx,1540);
+ assert.match(html,/src="assets\\/workshop\\.jpg"/);
+ assert.match(html,/Bike workshop - bicycle repair shop\\.jpg/);
+ assert.match(html,/https:\\/\\/creativecommons\\.org\\/licenses\\/by-sa\\/4\\.0\\//);
+ assert.equal((html.match(/data-pin-state=/g)||[]).length,3);
+ assert.equal((html.match(/\\bdata-pin(?=\\s|=|\\/>|>)/g)||[]).length,1);
+ assert.doesNotMatch(html,/data-scrub\\b|data-horizontal\\b|data-signature\\b/);
+});

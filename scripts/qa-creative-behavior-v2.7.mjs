@@ -59,7 +59,7 @@ async function main(){
             sticky:stages.map(e=>({index:Number(e.getAttribute('data-qa-sticky-index')),section:e.getAttribute('data-pin-section')||e.closest('[data-section-name]')?.getAttribute('data-section-name')||e.closest('section')?.id||null,marked:!!e.closest('[data-pin]'),exempt:!!e.closest('header,nav,[data-sticky-exempt]'),top:parseFloat(getComputedStyle(e).top)||0,selector:e.id||e.getAttribute('data-pin-section')||e.tagName.toLowerCase()})),
             marked:[...main.querySelectorAll('[data-pin]')].map(e=>({section:e.getAttribute('data-pin-section')})),
             sections:[...document.querySelectorAll('main [data-section-name],footer[data-section-name]')].map(section=>{
-              const r=section.getBoundingClientRect(),wrap=section.querySelector(':scope > .wrap')||section;
+              const r=section.getBoundingClientRect(),wrap=section.querySelector(':scope > .shell, :scope > .wrap')||section;
               const blocks=[...wrap.children].map(x=>x.getBoundingClientRect()).filter(r=>r.height>0).sort((a,b)=>a.top-b.top);
               let gap=0;for(let i=1;i<blocks.length;i++)gap=Math.max(gap,blocks[i].top-blocks[i-1].bottom);
               return {name:section.getAttribute('data-section-name'),height:Math.round(r.height),gap:Math.max(0,Math.round(gap))};
