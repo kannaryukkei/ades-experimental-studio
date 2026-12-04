@@ -21,6 +21,9 @@ test('static fixture declares zero pins and no fake animated signature',()=>{
  assert.deepEqual(contract.motion.patterns,[]);
  assert.deepEqual(contract.motion.vocabulary,[]);
  assert.deepEqual(contract.motion.interactions,[]);
+ assert.equal(contract.motion.minHoverRules,0);
+ assert.equal(contract.motion.minTransitionRules,0);
+ assert.equal(contract.motion.statefulWidget,undefined);
  assert.equal(contract.motion.signature,undefined);
  assert.equal(contract.motion.budget.maxPinnedSections,0);
  assert.equal(contract.motion.budget.maxSignatureElements,0);

@@ -847,13 +847,13 @@
           "type": "string"
         },
         "minHoverRules": {
-          "description": "REQUIRED (v2.3): minimum number of :hover rules in the built CSS. Declared here, counted from the CSS by qa-site. (v2.3, teardown §4)",
-          "minimum": 10,
+          "description": "Minimum hover rules actually used; zero is valid. A build does not add hover effects to satisfy a numeric quota.",
+          "minimum": 0,
           "type": "integer"
         },
         "minTransitionRules": {
-          "description": "REQUIRED (v2.3): minimum number of transition rules in the built CSS. Declared here, counted from the CSS by qa-site. (v2.3, teardown §4)",
-          "minimum": 10,
+          "description": "Minimum CSS transition rules actually used; zero is valid. A build does not add transitions to satisfy a numeric quota.",
+          "minimum": 0,
           "type": "integer"
         },
         "parallaxCentred": {
@@ -927,7 +927,7 @@
         },
         "statefulWidget": {
           "additionalProperties": false,
-          "description": "REQUIRED (v2.3): the one stateful widget. A native <select> is not a widget. (v2.3, teardown §4)",
+          "description": "OPTIONAL in v2.7. Declare only when the page genuinely contains a meaningful stateful widget; kind none or omission is valid. Native controls and standard form fields do not create an interaction quota.",
           "properties": {
             "kind": {
               "description": "Stateful widget kind: option-grid, accordion, or tabs. (v2.3)",
@@ -942,7 +942,13 @@
           "required": [
             "kind"
           ],
-          "type": "object"
+          "type": "object",
+          "enum": [
+            "none",
+            "option-grid",
+            "accordion",
+            "tabs"
+          ]
         },
         "patterns": {
           "description": "Declare the motion patterns actually used; an empty array is valid.",
@@ -1259,7 +1265,6 @@
         "parallaxOversizePct",
         "reducedMotion",
         "springEasing",
-        "statefulWidget",
         "minHoverRules",
         "minTransitionRules",
         "patterns",

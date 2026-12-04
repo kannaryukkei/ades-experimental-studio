@@ -175,11 +175,8 @@
     "parallaxOversizePct": 0,
     "reducedMotion": true,
     "springEasing": [],
-    "statefulWidget": {
-      "kind": "accordion"
-    },
-    "minHoverRules": 12,
-    "minTransitionRules": 12,
+    "minHoverRules": 0,
+    "minTransitionRules": 0,
     "patterns": [],
     "budget": {
       "maxPinnedSections": 0,

@@ -1243,15 +1243,20 @@ function validateV2_3(c) {
         isPlainObject(m.persistentMotion) && ['marquee', 'ticker'].includes(m.persistentMotion.kind),
         'motion.persistentMotion missing — v2.3: one persistent motion element (marquee/ticker) is mandatory (teardown §4)');
     }
-    check('v2.3 motion.statefulWidget.kind is option-grid | accordion | tabs',
-      isPlainObject(m.statefulWidget) && ['option-grid', 'accordion', 'tabs'].includes(m.statefulWidget.kind),
-      'motion.statefulWidget missing — v2.3: one stateful widget (option-grid/accordion/tabs) is mandatory; a native <select> is not a widget (teardown §4)');
-    check('v2.3 motion.minHoverRules is an integer >= 10',
-      Number.isInteger(m.minHoverRules) && m.minHoverRules >= 10,
-      `minHoverRules=${m.minHoverRules ?? 'missing'} — v2.3: >= 10 :hover rules, counted from the CSS by QA (teardown §4)`);
-    check('v2.3 motion.minTransitionRules is an integer >= 10',
-      Number.isInteger(m.minTransitionRules) && m.minTransitionRules >= 10,
-      `minTransitionRules=${m.minTransitionRules ?? 'missing'} — v2.3: >= 10 transition rules, counted from the CSS by QA (teardown §4)`);
+    if (c.schemaVersion === 2.7) {
+      check('v2.7 motion.statefulWidget is absent, none or a real declared widget',
+        m.statefulWidget === undefined || (isPlainObject(m.statefulWidget) && ['none','option-grid','accordion','tabs'].includes(m.statefulWidget.kind)));
+    } else {
+      check('v2.3 motion.statefulWidget.kind is option-grid | accordion | tabs',
+        isPlainObject(m.statefulWidget) && ['option-grid', 'accordion', 'tabs'].includes(m.statefulWidget.kind),
+        'motion.statefulWidget missing — v2.3: one stateful widget (option-grid/accordion/tabs) is mandatory; a native <select> is not a widget (teardown §4)');
+    }
+    check(c.schemaVersion === 2.7 ? 'v2.7 motion.minHoverRules is an integer >= 0' : 'v2.3 motion.minHoverRules is an integer >= 10',
+      Number.isInteger(m.minHoverRules) && (c.schemaVersion === 2.7 ? m.minHoverRules >= 0 : m.minHoverRules >= 10),
+      `minHoverRules=${m.minHoverRules ?? 'missing'} — v2.7 permits zero; v2.3–v2.6 retain the 10-rule requirement.`);
+    check(c.schemaVersion === 2.7 ? 'v2.7 motion.minTransitionRules is an integer >= 0' : 'v2.3 motion.minTransitionRules is an integer >= 10',
+      Number.isInteger(m.minTransitionRules) && (c.schemaVersion === 2.7 ? m.minTransitionRules >= 0 : m.minTransitionRules >= 10),
+      `minTransitionRules=${m.minTransitionRules ?? 'missing'} — v2.7 permits zero; v2.3–v2.6 retain the 10-rule requirement.`);
   }
 
   // --- rhythm: one jolt in the middle third (teardown §2) ---
