@@ -36,3 +36,12 @@
 - **Reason:** it contains no canonical URLs, descriptions, licences, maintenance/version evidence, or per-resource STEAL/AVOID/BAN; it duplicates discovery territory already represented by the curated repo/tooling index.
 - **Retained:** all 20 business-site text research records. Their scope is clarified as offer/pricing/copy/positioning/trust observations only; they are not rendered visual evidence or measured patterns.
 - **Safety:** no entry is deleted from Git history; no unverified resource is promoted to a recommendation. Future promotion requires an actual project need and independent source/provenance verification.
+
+
+## 2026-12-04 — Promote the 80 resources and 20 business sites into structured reference intelligence
+
+- **Decision:** mirror Core's 80-entry resource catalogue and 20-site commercial deep audit into Studio as working research references. The original index archive is retained unchanged.
+- **Classification:** 80 entries each receive an evidence status, disposition, practical ADES use, limits, licence/terms note and action. The catalogue is a reference index, not 80 mandatory dependencies. Redirected, ambiguous, retired or inaccessible services stay HOLD/REPLACED/RETIRED.
+- **Business sites:** each of the 20 receives a dated current-source assessment, corrections to the 2026-12-01 text notes, reusable commercial/content/IA lessons and explicit transaction/render limitations. They do not enter the measured visual pattern set without real rendered evidence.
+- **Workflow:** Stage B and README now require separation of rendered visual references, text/DOM commercial research, and tool/product/licence evidence.
+- **Status:** mirrored on this PR branch; rendered verification of the 20 sites remains NOT VERIFIED.

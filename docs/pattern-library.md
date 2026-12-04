@@ -6,6 +6,14 @@
 
 **Separate quality benchmark:** [`docs/benchmarks/pangkas-senja-v41.md`](benchmarks/pangkas-senja-v41.md) records an operator-supplied 9/10 site. It is source-inspected but not render-verified in this audit, so it is not one of the selectable measured patterns and does not replace category-specific rendered references. Its annotated-service-hero remains a candidate until desktop/mobile evidence exists.
 
+## Separate research intelligence
+
+- `docs/reference-intelligence/business-site-deep-audit-2026-12-04.md`: current 20-site commercial/content/IA audit. These records are text/DOM evidence, not measured visual patterns.
+- `docs/reference-intelligence/resource-catalogue.md`: individually classified 80-resource catalogue; use by need, not as a dependency checklist.
+- `docs/reference-intelligence/operating-rules.md`: evidence classes, licence boundaries and Core-promotion criteria.
+
+Only the render/interaction inspector can promote a visual pattern into `data/patterns/`. Commercial text, product marketing pages and tool directories cannot do so by themselves.
+
 Three owner verdicts on the same barbershop brief vs the same comparator
 (Arunika, 8/10): Senja v2.2 5/10, Senja v2.3 rematch 5/10, Senja v2.3
 round 2 ≤5/10 ("still very lacking, no character, same or worse, too

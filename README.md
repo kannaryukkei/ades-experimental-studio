@@ -21,6 +21,7 @@ The agent owns safe execution within the approved scope: repository inspection, 
 5. Check [agent capability requirements](docs/agent-capability-contract.md) before claiming an environment is fully supported.
 6. Use [the agent adapter notes](adapters/README.md) for Codex, Cursor, and Antigravity setup.
 7. Read the [Pangkas Senja v41 gold-standard benchmark](docs/benchmarks/pangkas-senja-v41.md) for cross-cutting quality lessons and documented design decisions.
+8. Use the [80-resource intelligence catalogue](docs/reference-intelligence/resource-catalogue.md), [20-site business audit](docs/reference-intelligence/business-site-deep-audit-2026-12-04.md), and [reference operating rules](docs/reference-intelligence/operating-rules.md) as separate research inputs—not as a dependency list or visual pattern library.
 
 ## Imported engine and assets
 
@@ -32,7 +33,8 @@ The agent owns safe execution within the approved scope: repository inspection, 
 - original four Roda Pagi JPEGs; unused target-only SVG transport wrappers were removed
 - source tests and local fixtures
 - source-to-target Git blob audit after screenshot restoration: 208 identical blobs and four documented intentional adaptations
-- 20 business-site text research notes retained for offer/pricing/copy/trust only (not visual patterns); the unverified 80-name designer index is preserved in archive only
+- 20-site business research re-audited for offer/pricing/copy/IA/trust; 80-resource name index upgraded into an individually classified resource catalogue (no longer an unverified recommendation list)
+- Original archive remains preserved; business-site text sources remain explicitly NOT rendered visual patterns
 - Pangkas Senja v41 benchmark extracted from an operator-supplied HTML source; analysis only, not copied website code or licensed asset payloads
 
 ## Validation evidence
