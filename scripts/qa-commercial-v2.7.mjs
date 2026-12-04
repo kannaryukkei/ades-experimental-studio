@@ -8,140 +8,206 @@ export function normalize(value) {
   return String(value ?? '').toLocaleLowerCase('id-ID').replace(/[^a-z0-9]+/g,' ').replace(/\s+/g,' ').trim();
 }
 export function parseHex(hex) {
-  const value=String(hex??'').replace(/^#/,'');
-  if(/^[0-9a-f]{3}$/i.test(value))return [...value].map(ch=>parseInt(ch+ch,16));
-  if(/^[0-9a-f]{6}$/i.test(value))return [parseInt(value.slice(0,2),16),parseInt(value.slice(2,4),16),parseInt(value.slice(4,6),16)];
+  const value=String(hex ?? '').replace(/^#/,'');
+  if (/^[0-9a-f]{3}$/i.test(value)) return [...value].map(ch=>parseInt(ch+ch,16));
+  if (/^[0-9a-f]{6}$/i.test(value)) return [parseInt(value.slice(0,2),16),parseInt(value.slice(2,4),16),parseInt(value.slice(4,6),16)];
   return null;
 }
 export function parseRgb(value) {
-  const match=String(value??'').match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/);
-  return match?[Number(match[1]),Number(match[2]),Number(match[3])]:null;
+  const match=String(value ?? '').match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/);
+  return match ? [Number(match[1]),Number(match[2]),Number(match[3])] : null;
 }
-export function colorMatches(hex,rgb,tolerance=3) {
+export function colorMatches(hex, rgb, tolerance=3) {
   const expected=parseHex(hex);
-  return !!expected&&Array.isArray(rgb)&&expected.every((channel,i)=>Math.abs(channel-rgb[i])<=tolerance);
+  return !!expected && Array.isArray(rgb) && expected.every((channel,i)=>Math.abs(channel-rgb[i])<=tolerance);
 }
-async function main(){
-  const siteDir=resolve(process.argv[2]||'test/fixtures/v27-static-site');
-  const outputDir=resolve(process.argv[3]||join(siteDir,'qa-v2.7'));
+async function main() {
+  const siteDir=resolve(process.argv[2] || 'experiments/creative-character-upgrade/roda-pagi-v2.7');
+  const outputDir=resolve(process.argv[3] || join(siteDir,'qa-v2.7'));
   mkdirSync(outputDir,{recursive:true});
   const contract=JSON.parse(readFileSync(join(siteDir,'visual-contract.json'),'utf8'));
-  const indexPath=join(siteDir,'index.html'),checks=[],failures=[],rendered=[];
-  const check=(name,ok,detail='')=>{checks.push({name,ok:!!ok,detail});if(!ok)failures.push(name+(detail?' — '+detail:''));};
+  const checks=[], failures=[], rendered=[];
+  const check=(name,ok,detail='')=>{
+    checks.push({name,ok:!!ok,detail});
+    if(!ok) failures.push(name+(detail ? ' — '+detail : ''));
+  };
   const browser=await chromium.launch();
-  try{
-    for(const viewport of [{width:1440,height:1000},{width:390,height:844}]){
+  try {
+    for (const viewport of [{width:1440,height:1000},{width:390,height:844}]) {
       const mobile=viewport.width<760;
       const context=await browser.newContext({viewport,isMobile:mobile,hasTouch:mobile,reducedMotion:'reduce'});
-      const page=await context.newPage(),pageErrors=[];
+      const page=await context.newPage(), pageErrors=[], httpRequests=[];
       page.on('pageerror',error=>pageErrors.push(error.message));
-      await page.goto(pathToFileURL(indexPath).href,{waitUntil:'load',timeout:30000});
-      await page.waitForTimeout(30);
+      page.on('request',request=>{if(/^https?:\/\//i.test(request.url()))httpRequests.push(request.url());});
+      await page.goto(pathToFileURL(join(siteDir,'index.html')).href,{waitUntil:'load',timeout:30000});
+      await page.waitForFunction(()=>Array.from(document.images).every(image=>image.complete),{timeout:15000}).catch(()=>{});
       const state=await page.evaluate(()=>{
         const text=node=>(node?.innerText||node?.textContent||'').trim();
-        const sections=[...document.querySelectorAll('main [data-section-name],footer[data-section-name]')].map(node=>{
-          let current=node,bg='transparent';
-          while(current){const color=getComputedStyle(current).backgroundColor;if(color&&color!=='transparent'&&!color.includes('rgba(0, 0, 0, 0)')){bg=color;break;}current=current.parentElement;}
+        const rect=node=>{
+          if(!node)return null;
           const r=node.getBoundingClientRect();
-          return {name:node.getAttribute('data-section-name'),text:text(node),background:bg,top:r.top,height:r.height};
+          return {top:r.top,bottom:r.bottom,left:r.left,right:r.right,width:r.width,height:r.height};
+        };
+        const sections=[...document.querySelectorAll('main [data-section-name]')].map(node=>{
+          let current=node,bg='transparent';
+          while(current){
+            const color=getComputedStyle(current).backgroundColor;
+            if(color&&color!=='transparent'&&!color.includes('rgba(0, 0, 0, 0)')){bg=color;break;}
+            current=current.parentElement;
+          }
+          const r=node.getBoundingClientRect();
+          return {name:node.getAttribute('data-section-name'),text:text(node),background:bg,height:r.height};
         });
-        const hero=document.querySelector('main [data-section-name="Hero"]');
-        const copy=hero?.querySelector('.hero-copy'),photo=hero?.querySelector('.hero-photo'),image=photo?.querySelector('img'),h1=hero?.querySelector('h1');
-        const anchors=[...hero?.querySelectorAll('a[href]')||[]].map(node=>{const r=node.getBoundingClientRect();return {label:text(node),href:node.getAttribute('href'),rect:{top:r.top,bottom:r.bottom,width:r.width}};});
-        const rect=node=>{if(!node)return null;const r=node.getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width,height:r.height};};
-        const gallery=[...document.querySelectorAll('[data-section-name="Di Dalam Kursi"] figure')].map(node=>({image:!!node.querySelector('img'),caption:!!node.querySelector('figcaption'),alt:node.querySelector('img')?.alt||'',src:node.querySelector('img')?.getAttribute('src')||''}));
-        const faq=[...document.querySelectorAll('.faq article,.faq details')].map(text);
-        const img=[...document.images].map(node=>({src:node.getAttribute('src'),loaded:node.complete&&node.naturalWidth>0,alt:node.alt}));
-        const service=document.querySelector('#service'),form=document.querySelector('#booking-form');
+        const hero=document.querySelector('main [data-section-name="Berangkat dari gejala"]');
+        const image=hero?.querySelector('.hero-photo');
+        const actions=hero?.querySelector('.hero-actions');
+        const evidence=hero?.querySelector('.hero-evidence');
+        const anchors=[...(hero?.querySelectorAll('a[href]')||[])].map(node=>({label:text(node),href:node.getAttribute('href'),rect:rect(node)}));
+        const prices=[...document.querySelectorAll('#services .service-row')].map(node=>({
+          name:text(node.querySelector('h3')),price:text(node.querySelector('.service-price')),
+          note:text(node.querySelector('.service-note')),text:text(node)
+        }));
+        const visit=[...document.querySelectorAll('#visit [data-pin-state]')].map(node=>{
+          const style=getComputedStyle(node),r=node.getBoundingClientRect();
+          return {state:node.getAttribute('data-pin-state'),text:text(node),display:style.display,
+            visibility:style.visibility,opacity:Number(style.opacity),height:r.height};
+        });
+        const componentCards=[...document.querySelectorAll('#components .component-card')].map(node=>({
+          title:text(node.querySelector('h3')),svg:!!node.querySelector('svg[role="img"]'),alt:node.querySelector('svg')?.getAttribute('aria-label')||''
+        }));
+        const form=document.querySelector('#service-request'),select=document.querySelector('#service-interest'),footer=document.querySelector('footer');
+        const creditLinks=[...(footer?.querySelectorAll('a[href]')||[])].map(a=>({href:a.href,text:text(a)}));
+        const images=[...document.images].map(node=>({src:node.getAttribute('src'),loaded:node.complete&&node.naturalWidth>0,naturalWidth:node.naturalWidth,alt:node.alt}));
+        const details=[...document.querySelectorAll('#faq details')].map(node=>({question:text(node.querySelector('summary')),answer:text(node.querySelector('.faq-answer'))}));
         return {
-          width:document.documentElement.scrollWidth,viewportWidth:innerWidth,
-          sections,hero:{text:text(hero),h1:text(h1),copyRect:rect(copy),photoRect:rect(image),imageLoaded:!!image?.complete&&!!image?.naturalWidth,caption:text(photo?.parentElement?.querySelector('figcaption')),anchors},
-          gallery,faq,people:text(document.querySelector('.team-line')),credits:text(document.querySelector('footer')),images:img,
-          booking:{exists:!!form,action:form?.getAttribute('action')??null,submitButtons:form?.querySelectorAll('button[type="submit"]').length??0,serviceOptions:service?[...service.options].map(o=>({value:o.value,label:text(o)})):[]},
-          process:text(document.querySelector('[data-section-name="Cara Booking"]')),
-          priceBoard:text(document.querySelector('[data-section-name="Layanan & Harga"]')),
-          hours:text(document.querySelector('[data-section-name="Jam & Lokasi"]'))
+          width:document.documentElement.scrollWidth,viewportWidth:innerWidth,sections,
+          hero:{headline:text(hero?.querySelector('h1')),text:text(hero),image:images[0]||null,imageRect:rect(image),
+            caption:text(hero?.querySelector('.photo-caption')),copyRect:rect(hero?.querySelector('.hero-copy')),
+            actionsRect:rect(actions),evidenceRect:rect(evidence),anchors},
+          prices,visit,componentCards,details,
+          form:{exists:!!form,action:form?.getAttribute('action')??null,submitButtons:form?.querySelectorAll('button[type="submit"]').length??0,
+            previewButton:!!form?.querySelector('#preview-button'),serviceOptions:select?[...select.options].map(o=>({value:o.value,label:text(o)})):[]},
+          footerText:text(footer),creditLinks,images
         };
       });
-      const heroSection=state.sections.find(x=>x.name==='Hero');
-      const primary=state.hero.anchors.find(x=>x.href===contract.hero.primaryCTA.destination&&normalize(x.label)===normalize(contract.hero.primaryCTA.label));
-      const secondary=state.hero.anchors.find(x=>x.href===contract.hero.secondaryCTA.destination&&normalize(x.label)===normalize(contract.hero.secondaryCTA.label));
-      check('Hero primary CTA has the contracted label and destination at '+viewport.width,!!primary,JSON.stringify(state.hero.anchors));
-      check('Hero secondary CTA has the contracted label and destination at '+viewport.width,!!secondary,JSON.stringify(state.hero.anchors));
-      check('Hero headline matches the three contracted lines at '+viewport.width,normalize(state.hero.h1)===normalize(contract.hero.h1Lines.join(' ')),state.hero.h1);
-      check('Hero photo is loaded and captioned honestly at '+viewport.width,state.hero.imageLoaded&&normalize(state.hero.caption).includes('bukan dokumentasi'),state.hero.caption);
-      check('Hero evidence and regular hours are visible at '+viewport.width,normalize(heroSection?.text).includes(normalize(contract.hero.evidence))&&normalize(heroSection?.text).includes('selasa minggu 09 00 20 00'),heroSection?.text.slice(0,400));
+      const heroSection=state.sections.find(x=>x.name==='Berangkat dari gejala');
+      const primary=state.hero.anchors.find(x=>x.href==='#request'&&normalize(x.label).includes('siapkan permintaan servis'));
+      const secondary=state.hero.anchors.find(x=>x.href==='#services'&&normalize(x.label).includes('lihat layanan harga'));
+      const photoContract=contract.imagery.find(item=>item.kind==='photo'&&item.role==='Hero category-context photograph');
+      check('Treatment hero has both contracted task actions at '+viewport.width,!!primary&&!!secondary,JSON.stringify(state.hero.anchors));
+      check('Treatment H1 contains all three promises at '+viewport.width,
+        ['TEMUKAN OPSI SERVIS.','PAHAMI BIAYANYA.','SIAPKAN DROP-OFF.'].every(line=>normalize(state.hero.headline).includes(normalize(line))),state.hero.headline);
+      check('Hero communicates drop-off model and factual evidence at '+viewport.width,
+        normalize(heroSection?.text).includes('drop off saja')&&normalize(heroSection?.text).includes('jl cihampelas no 88')&&normalize(heroSection?.text).includes('08 00 17 00')&&normalize(heroSection?.text).includes('6 kursi'),
+        heroSection?.text.slice(0,500));
+      check('Licensed Wikimedia hero photo loads at naturalWidth 1280 at '+viewport.width,
+        !!state.hero.image?.loaded&&state.hero.image.naturalWidth===1280&&state.hero.image.src===photoContract?.localFile,
+        JSON.stringify(state.hero.image));
+      check('Photo alt and caption explicitly identify an illustrative image, not the Roda Pagi location',
+        normalize(state.hero.image?.alt).includes('foto ilustratif bukan lokasi roda pagi')
+        &&normalize(state.hero.caption).includes('foto ilustrasi bukan lokasi roda pagi'),
+        JSON.stringify({alt:state.hero.image?.alt,caption:state.hero.caption}));
+      check('Footer links the Commons source, CC BY-SA deed and requested Tredz attribution',
+        state.creditLinks.some(x=>x.href==='https://commons.wikimedia.org/wiki/File:Bike_workshop_-_bicycle_repair_shop.jpg')
+        &&state.creditLinks.some(x=>x.href==='https://creativecommons.org/licenses/by-sa/4.0/')
+        &&state.creditLinks.some(x=>x.href==='https://www.tredz.co.uk/')
+        &&normalize(state.footerText).includes('alextredz'),
+        state.creditLinks.map(x=>x.href).join(' | '));
       if(mobile){
-        check('Mobile photo appears before the copy panel',state.hero.photoRect&&state.hero.copyRect&&state.hero.photoRect.top<state.hero.copyRect.top);
-        check('Mobile hero image is a full-width 22vh band',state.hero.photoRect&&state.hero.photoRect.width>=viewport.width-2&&state.hero.photoRect.height>=150&&state.hero.photoRect.height<=220,JSON.stringify(state.hero.photoRect));
-        check('Mobile primary CTA remains inside the first viewport',!!primary&&primary.rect.bottom<=viewport.height,JSON.stringify(primary?.rect));
+        check('Mobile hero copy precedes its illustrative photo',state.hero.copyRect&&state.hero.imageRect&&state.hero.copyRect.top<state.hero.imageRect.top);
+        check('Both hero actions and factual evidence remain inside the first viewport',
+          !!primary&&!!secondary&&primary.rect.bottom<=viewport.height&&secondary.rect.bottom<=viewport.height&&state.hero.evidenceRect?.bottom<=viewport.height,
+          JSON.stringify({primary:primary?.rect,secondary:secondary?.rect,evidence:state.hero.evidenceRect}));
+        check('Mobile hero photo is a full-width context band',state.hero.imageRect&&state.hero.imageRect.width>=viewport.width-2&&state.hero.imageRect.height>=150&&state.hero.imageRect.height<=220,JSON.stringify(state.hero.imageRect));
       }else{
-        const share=state.hero.copyRect&&state.hero.photoRect?state.hero.copyRect.width/(state.hero.copyRect.width+state.hero.photoRect.width):0;
-        check('Desktop hero keeps the editorial 58/42 relationship',share>=0.53&&share<=0.63,'copy share '+(share*100).toFixed(1)+'%');
+        const share=state.hero.copyRect&&state.hero.imageRect
+          ?state.hero.copyRect.width/(state.hero.copyRect.width+state.hero.imageRect.width):0;
+        check('Desktop hero keeps an editorial asymmetric copy/photo relationship',share>=.47&&share<=.56,'copy share '+(share*100).toFixed(1)+'%');
       }
-      check('Gallery contains the required distinct, captioned photo figures at '+viewport.width,state.gallery.length>=contract.proof.galleryMin&&state.gallery.every(x=>x.image&&x.caption&&x.alt.trim())&&new Set(state.gallery.map(x=>x.src)).size===state.gallery.length,'gallery figures '+state.gallery.length);
-      check('FAQ content meets its declared minimum at '+viewport.width,state.faq.length>=contract.proof.faqMin,'FAQ entries '+state.faq.length);
-      for(const person of contract.proof.namedPeople){
-        check('Named barber and specialty appear: '+person.name+' at '+viewport.width,normalize(state.people).includes(normalize(person.name))&&normalize(state.people).includes(normalize(person.specialty)),state.people);
-      }
+      check('All six contracted services and prices are present',state.prices.length===6
+        &&['Rp150.000','Rp350.000','Rp75.000','Rp120.000','Rp60.000','Rp90.000'].every(price=>state.prices.some(row=>normalize(row.price)===normalize(price))),
+        JSON.stringify(state.prices));
+      check('Additional part costs and unspecified service scope remain disclosed',
+        state.prices.some(row=>normalize(row.note).includes('biaya ban dalam'))
+        &&state.prices.some(row=>normalize(row.note).includes('biaya rantai'))
+        &&state.prices.some(row=>normalize(row.note).includes('cakupan komponen belum dirinci')),
+        state.prices.map(row=>row.note).join(' | '));
+      check('Visit planner contains its three decision-changing states',state.visit.length===3
+        &&state.visit.some(x=>normalize(x.text).includes('minggu tutup'))
+        &&state.visit.some(x=>normalize(x.text).includes('batas pukul 10 00'))
+        &&state.visit.some(x=>normalize(x.text).includes('drop off only')),
+        state.visit.map(x=>x.state+': '+x.text.slice(0,140)).join(' | '));
+      check('All visit chapters remain visible in reduced-motion/touch presentation',
+        state.visit.every(x=>x.display!=='none'&&x.visibility!=='hidden'&&x.opacity>.9&&x.height>0),
+        JSON.stringify(state.visit));
+      check('Four original component illustrations remain in the static gallery',
+        state.componentCards.length===4&&state.componentCards.every(x=>x.svg&&x.alt.trim()),JSON.stringify(state.componentCards));
+      check('Five native FAQ disclosures remain',state.details.length===5&&state.details.every(x=>x.question&&x.answer),JSON.stringify(state.details));
+      check('Request form is a local draft tool, not a submission endpoint',
+        state.form.exists&&state.form.action===null&&state.form.submitButtons===0&&state.form.previewButton,JSON.stringify(state.form));
       for(const entry of contract.colorSequence){
-        const section=state.sections.find(x=>x.name===entry.section);
-        const token=contract.palette.tokens.find(x=>x.name===entry.dominantToken);
-        check('Color sequence includes section '+entry.section+' at '+viewport.width,!!section);
-        if(section&&token)check('Dominant token '+token.name+' is rendered at '+viewport.width, colorMatches(token.hex,parseRgb(section.background)), 'expected '+token.hex+', rendered '+section.background);
+        const section=state.sections.find(x=>x.name===entry.section),token=contract.palette.tokens.find(x=>x.name===entry.dominantToken);
+        check('Color sequence covers '+entry.section+' at '+viewport.width,!!section&&!!token);
+        if(section&&token)check('Rendered dominant field matches '+token.name+' at '+viewport.width,
+          colorMatches(token.hex,parseRgb(section.background)),'expected '+token.hex+', rendered '+section.background);
       }
-      check('All five service prices are visible at '+viewport.width,['Rp45.000','Rp65.000','Rp30.000','Rp95.000','Rp35.000'].every(v=>normalize(state.priceBoard).includes(normalize(v))),state.priceBoard);
-      check('Opening hours, Monday closure and address are visible at '+viewport.width,normalize(state.hours).includes('selasa')&&normalize(state.hours).includes('09 00')&&normalize(state.hours).includes('20 00')&&normalize(state.hours).includes('senin tutup')&&normalize(state.hours).includes('prawirotaman no 14'),state.hours);
-      check('Same-day 10.00 cutoff is visible at '+viewport.width,normalize(state.process).includes('10 00'),state.process);
-      check('All local image assets load and have useful alt text at '+viewport.width,state.images.length>0&&state.images.every(x=>x.loaded&&x.alt.trim()),JSON.stringify(state.images));
-      check('Every declared image asset is used in the rendered page at '+viewport.width,contract.imagery.every(item=>state.images.some(image=>image.src===item.localFile||image.src.endsWith(String(item.localFile).split('/').pop()))),'A declared imagery.localFile should be present in the rendered HTML.');
-      check('Footer attributes every declared asset and its licence at '+viewport.width,contract.imagery.every(item=>{
-        const source=String(item.source||'').replace(/^Wikimedia Commons\s*[—-]\s*/,'').replaceAll('"','');
-        const license=String(item.rights||'').match(/CC BY(?:-SA)?\s*[\w.]+/i)?.[0]||'';
-        return source&&license&&normalize(state.credits).includes(normalize(source))&&normalize(state.credits).includes(normalize(license));
-      }),'Photo title, creator and CC licence must be visible.');
-      check('Booking form is local demo only and has no server action at '+viewport.width,state.booking.exists&&state.booking.action===null&&state.booking.submitButtons===1&&normalize(state.sections.find(x=>x.name==='Booking (form)')?.text).includes('tidak mengirim'),JSON.stringify(state.booking));
-      check('No horizontal overflow at '+viewport.width,state.width<=state.viewportWidth+1,'scrollWidth '+state.width+' vs '+state.viewportWidth);
+      check('No horizontal overflow at '+viewport.width,state.width<=state.viewportWidth+1,'scrollWidth='+state.width+', viewport='+state.viewportWidth);
       check('No page errors at '+viewport.width,pageErrors.length===0,pageErrors.join('; '));
+      check('Local demo makes no third-party HTTP requests',httpRequests.length===0,httpRequests.join(', '));
       if(!mobile){
-        const service=page.locator('#service');
-        await service.selectOption('65000');
-        const price=await page.locator('#service-price').innerText();
-        check('Service selection updates the live price',normalize(price).includes('rp65 000'),price);
-        await service.selectOption('');
-        await page.locator('#booking-form button[type="submit"]').click();
-        const empty=await page.locator('#booking-feedback').innerText();
-        check('Empty form reports every missing field visibly',normalize(empty).includes('nama belum diisi')&&normalize(empty).includes('layanan belum dipilih')&&normalize(empty).includes('barber belum dipilih')&&normalize(empty).includes('tanggal belum dipilih'),empty);
-        await page.locator('#customer-name').fill('Raka Demo');
-        await service.selectOption('65000');
-        await page.locator('#barber').selectOption({label:'Bimo'});
-        await page.locator('#visit-date').fill('2027-01-04');
-        await page.locator('#booking-form button[type="submit"]').click();
-        const monday=await page.locator('#booking-feedback').innerText();
-        check('Monday is rejected and the hero pill agrees',normalize(monday).includes('kami tutup hari senin')&&normalize(await page.locator('#availability-pill').innerText()).includes('senin tutup'),monday);
-        await page.locator('#visit-date').fill('2027-01-05');
-        await page.locator('#booking-form button[type="submit"]').click();
-        const confirmation=await page.locator('#booking-feedback').innerText();
-        check('Valid selection produces an honest demo-only confirmation',normalize(confirmation).includes('demo saja')&&normalize(confirmation).includes('tidak dikirim')&&normalize(confirmation).includes('rp65 000'),confirmation);
-        await page.evaluate(() => { const NativeDate=window.Date; const fixed=new NativeDate(2027,0,5,11,30,0).getTime(); window.Date=class extends NativeDate { constructor(...args){if(args.length)super(...args);else super(fixed);} static now(){return fixed;} }; });
-        await page.locator('#visit-date').fill('2027-01-05');
-        await page.locator('#booking-form button[type="submit"]').click();
-        const afterCutoff=await page.locator('#booking-feedback').innerText();
-        check('Same-day selection after 10.00 moves to the next open day',await page.locator('#visit-date').inputValue()==='2027-01-06'&&normalize(afterCutoff).includes('batas booking hari yang sama sudah lewat pukul 10 00'),afterCutoff);
+        await page.locator('[data-service="Servis lengkap"]').click();
+        const selected=await page.locator('#service-interest').inputValue();
+        check('Selecting a service from the ledger preselects the local request draft',selected==='Servis lengkap',selected);
+        await page.locator('#observed-issue').fill('Ada bunyi saat pedal ditekan.');
+        await page.locator('#visit-context').fill('Rencana drop-off setelah akhir pekan.');
+        await page.locator('#preview-button').click();
+        const output=normalize(await page.locator('#preview-output').innerText());
+        check('Preview builds a local service note without sending or storing',
+          output.includes('servis lengkap')&&output.includes('bunyi saat pedal ditekan')&&output.includes('setelah akhir pekan')
+          &&normalize(await page.locator('#preview-state').innerText()).includes('pratinjau lokal'),
+          await page.locator('#preview-output').innerText());
+        check('Preview flow still makes no network requests',httpRequests.length===0,httpRequests.join(', '));
+        await page.locator('#service-request button[type="reset"]').click();
+        await page.waitForTimeout(20);
+        check('Reset restores the untouched preview state',normalize(await page.locator('#preview-state').innerText()).includes('belum dibuat'),
+          await page.locator('#preview-state').innerText());
       }
-      const tag=String(viewport.width)+'x'+String(viewport.height);
-      await page.evaluate(()=>window.scrollTo(0,0));
+      await page.evaluate(()=>scrollTo(0,0));
+      const tag=viewport.width+'x'+viewport.height;
       await page.screenshot({path:join(outputDir,tag+'-commercial-top.png')});
       await page.screenshot({path:join(outputDir,tag+'-commercial-full.png'),fullPage:true});
-      rendered.push({viewport,state,pageErrors});
+      rendered.push({viewport,state,pageErrors,httpRequests});
       await context.close();
     }
-  }finally{await browser.close();}
-  const report={generatedAt:new Date().toISOString(),siteDir,contractVersion:contract.schemaVersion,checks,failures,rendered:rendered.map(x=>({viewport:x.viewport,pageErrors:x.pageErrors,sections:x.state.sections,hero:x.state.hero,images:x.state.images}))};
+    const noJsContext=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,javaScriptEnabled:false,reducedMotion:'reduce'});
+    const noJs=await noJsContext.newPage(),noJsErrors=[];
+    noJs.on('pageerror',error=>noJsErrors.push(error.message));
+    await noJs.goto(pathToFileURL(join(siteDir,'index.html')).href,{waitUntil:'load',timeout:30000});
+    const noJsState=await noJs.evaluate(()=>({
+      width:document.documentElement.scrollWidth,viewportWidth:innerWidth,
+      states:[...document.querySelectorAll('#visit [data-pin-state]')].map(node=>{
+        const style=getComputedStyle(node),r=node.getBoundingClientRect();
+        return {display:style.display,visibility:style.visibility,opacity:Number(style.opacity),height:r.height};
+      }),
+      pinPosition:getComputedStyle(document.querySelector('#visit [data-pin]')).position,
+      photo:[...document.images].some(node=>node.complete&&node.naturalWidth===1280)
+    }));
+    check('No-JavaScript mobile keeps all three visit facts in visible static flow',
+      noJsState.states.length===3&&noJsState.states.every(x=>x.display!=='none'&&x.visibility!=='hidden'&&x.opacity>.9&&x.height>0),JSON.stringify(noJsState.states));
+    check('No-JavaScript mobile does not depend on sticky positioning',noJsState.pinPosition!=='sticky',noJsState.pinPosition);
+    check('No-JavaScript mobile photo loads without horizontal overflow',
+      noJsState.width<=noJsState.viewportWidth+1&&noJsState.photo,JSON.stringify(noJsState));
+    check('No-JavaScript page has no runtime errors',noJsErrors.length===0,noJsErrors.join('; '));
+    await noJs.screenshot({path:join(outputDir,'390x844-nojs-top.png')});
+    await noJsContext.close();
+  } finally {
+    await browser.close();
+  }
+  const report={generatedAt:new Date().toISOString(),siteDir,contractVersion:contract.schemaVersion,checks,failures,rendered};
   writeFileSync(join(outputDir,'commercial-v2.7.json'),JSON.stringify(report,null,2)+'\n');
-  console.log('v2.7 commercial QA: '+checks.filter(x=>x.ok).length+'/'+checks.length+' checks passed.');
+  console.log('v2.7 Roda Pagi commercial QA: '+checks.filter(x=>x.ok).length+'/'+checks.length+' checks passed.');
   console.log('Report: '+join(outputDir,'commercial-v2.7.json'));
   if(failures.length){failures.forEach(x=>console.error('FAIL '+x));process.exitCode=1;}
-  else console.log('PASS v2.7 commercial QA.');
+  else console.log('PASS v2.7 Roda Pagi commercial QA.');
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url))main().catch(error=>{console.error(error);process.exitCode=1;});

@@ -1,40 +1,20 @@
 # Creative Character Upgrade — v2.7 Candidate
 
 **Branch:** upgrade/creative-character-rhythm-v2.7-candidate  
-**Base:** Studio main 3391384efdf9ce210f72347a2fc71e13b9fb0a41  
-**Role:** R&D only. Muse Core remains production authority.
+**Status:** R&D only. Muse Core and its frozen v2.6 contract remain untouched.
 
-## Why this branch exists
+## Executable v2.7 Treatment
 
-Pilot 1 showed the BIZ treatment is a stronger starting point than baseline, but it can still look generic and over-choreographed. It has no real photography, and its color composition, page rhythm, harmony and whitespace need improvement.
+The actual Roda Pagi Treatment from Pilot 1 is at `experiments/creative-character-upgrade/roda-pagi-v2.7/`. It preserves the supplied seven-section Treatment and its local service-request preview while applying the v2.7 character, whitespace and motion rules.
 
-The owner has decided not to spend more file-upload quota on repeat matched pilots. The next value is to improve the creative engine, guided by the strongest existing output benchmark.
+- The hero keeps its three-line service promise and two task actions. A locally vendored, CC BY-SA 4.0 Wikimedia Commons bicycle-shop photograph provides category context; its caption, alt text and footer explicitly state that it is illustrative and not the fictional Roda Pagi premises. The original RP—01 technical SVG remains as a smaller inset.
+- The service ledger, observation prompts, component drawings, local request draft, visit facts and five FAQs are retained.
+- The 1,700px decorative component scroll stage and unnecessary sticky side panels are removed. The price ticker and broad reveal/hero-draw effects are not used.
+- One desktop-only visit pin is kept because it reveals three decision-relevant facts. At 1440×1000 it uses a 2300px track and a 760px stage, for 1540px of intended pinned travel. Touch, mobile, reduced motion and no-JavaScript display the three chapters in normal flow.
+- The original Pilot 1 baseline remains unchanged.
 
-## Primary source: Pangkas Senja v41
+## Reproducible checks
 
-The owner-supplied Pangkas Senja Hero v41.html is already present in the user's Library; do not ask for another upload. Its extracted benchmark is in docs/benchmarks/pangkas-senja-v41.md.
+`npm run qa:v27` runs both the static zero-pin contract fixture and the Treatment contract, then commercial and creative-behavior browser QA on the actual Treatment. The browser audit discovers computed sticky elements, not just markers; it checks pin entry/hold/exit, state progression, section geometry, photo delivery, mobile first-fold actions, no-JavaScript and reduced-motion fallbacks, local-draft behavior and external requests.
 
-Transfer the decisions, not the brand:
-- make the hero a specific composition grounded in service/craft evidence; crop-aware annotations must remain attached to what they identify;
-- give price, proof and booking information distinct roles rather than repeating them in a ticker;
-- keep content visible by default; broad reveals and the price marquee were removed after they damaged readability/stability;
-- prefer stable first paint over late entrance tweens;
-- use motion selectively; recompose horizontal galleries for mobile instead of forcing desktop interaction onto touch;
-- use common tokens to harmonize without flattening every section into the same layout.
-
-Do not copy the original wordmark, palette, content, image/font/vendor bytes. The source business details are fictional demo facts; its assets have provenance/licensing of their own.
-
-## Treatment 1 findings
-
-See experiments/creative-character-upgrade/treatment-1-audit.md. The key defect: the four-card component showcase has a 1,700px sticky scroll track and a static 1,000px sticky stage, but it is not marked data-pin. Existing marker-driven QA misses it. The visit sticky has a genuine three-state information purpose, but its 3,000px track should be shortened and tested. The Treatment's page is 9,829px tall vs 7,675px baseline at 1440×1000; neither has any img element.
-
-## Immediate engineering continuation
-
-1. Implement the new v2.7 JSON Schema and validator from core/ADES-MUSE-v2.7-candidate.md.
-2. Add browser QA that discovers computed sticky elements and audits pin markers, scroll-track range and major section gaps.
-3. Add a no-pin/no-marquee fixture proving a fully valid v2.7 site does not invent motion.
-4. Keep all v2.3–v2.6 checks and fixtures unchanged and green.
-5. Rebuild the Treatment direction with a real, rights-cleared, business-relevant photo asset and an intentional page-wide color/section sequence. Remove the nonfunctional component pin; retain/shorten the visit progression only if it remains useful.
-6. Run Studio CI, inspect rendered evidence, then request the owner's visual judgment.
-
-Do not add more planning layers instead of implementing the schema, validator and browser audit. No changes to Muse Core, no deploy, no paid APIs, no copying Pangkas assets, no history rewrite.
+Pangkas Senja v41 remains a benchmark of design decisions, not a template. Its identity, copy, images, font payloads and vendor scripts are not copied.
