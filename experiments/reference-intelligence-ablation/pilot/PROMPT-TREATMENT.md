@@ -11,7 +11,7 @@ This is one matched pair. The operator will run this prompt in a fresh ChatGPT c
 - Do not use prior chat context, memory-derived project facts, or outputs from the other arm. Do not share drafts between conversations.
 - Do not change the brief, reference set, scope, delivery format or QA standard.
 - Do not intentionally weaken or simplify the design in either arm.
-- Do not reveal the experimental condition in the site copy, page title, metadata, source comments or visible interface. Condition details belong only in the separate run record.
+- Do not reveal the experimental condition in the site copy, page title, metadata, source comments, visible interface or run record. In run-record.md write `condition: WITHHELD_FOR_BLIND_REVIEW`; the operator keeps the condition-to-candidate mapping privately.
 - Do not inspect the existing manually authored baseline or treatment fixture pages in Experimental Studio. They are not generated outputs and must not be used as templates.
 - Do not inspect the other conversation or attempt to infer its output.
 
@@ -112,7 +112,7 @@ Return these complete files, with no omitted sections:
 2. **visual-contract.json** — the actual v2.6 contract implemented by the page.
 3. **run-record.md** — include the selected ChatGPT model and reasoning setting, run date/time in Asia/Jakarta, whether each reference screenshot was inspected, reference-access/tool limitations, the approved contract checkpoint, the named patterns and sources, test/review steps actually completed, and all NOT VERIFIED items.
 
-Do not include the experimental arm name in index.html or visual-contract.json. The run record may identify the experimental condition for audit purposes, but the operator will later relabel the two outputs anonymously before evaluation.
+Do not include the experimental arm name in index.html or visual-contract.json. The run record must not identify the experimental condition, prompt filename or BIZ availability. Use `condition: WITHHELD_FOR_BLIND_REVIEW`; the operator retains the condition mapping privately.
 
 Do not claim a test, viewport, browser render, contrast check, form interaction, or reference inspection passed unless you actually performed it. Clearly separate VERIFIED, USER-PROVIDED, INFERRED and NOT VERIFIED evidence. If a required tool is unavailable, report the exact limitation and continue with the work that can honestly be completed.
 
