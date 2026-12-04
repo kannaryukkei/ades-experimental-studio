@@ -1,0 +1,754 @@
+{
+  "schemaVersion": 2.7,
+  "project": "Roda Pagi — Service Bench",
+  "brief": "Roda Pagi is a fictional neighbourhood bicycle workshop in Bandung. Jl. Cihampelas No. 88. Mon–Sat 08.00–17.00; Sunday closed. Services and contextual prices: Tune-up dasar Rp150.000; Servis lengkap Rp350.000; Ganti ban dalam Rp75.000 plus inner tube; Ganti rantai Rp120.000 plus chain; Setting rem & gigi Rp60.000; Cuci & poles Rp90.000. Same-day service request only before 10.00; otherwise next working day. Drop-off only; six waiting seats; coffee Rp15.000. This is a fictional, non-transactional demonstration; no real contact, availability, staff, payment, repair duration or backend is supplied.",
+  "thesis": "Roda Pagi should feel like a precise neighbourhood repair desk: visitors move from observable symptoms to contextual prices and a clear drop-off plan without being sold an unverified promise. A licensed category-context photograph adds warmth, while the original bicycle-system SVG remains the static technical signature.",
+  "feeling": "Informed, calm, capable, and never misled into thinking a service has been booked.",
+  "visitorJob": "Understand which listed service may fit the bicycle's issue, compare stated prices and limitations, plan a visit, and prepare a local service-request draft.",
+  "primaryAction": "Prepare a non-submitting service-request draft in the browser.",
+  "mustNotDo": "Never imply that a request was sent, a booking or quote was confirmed, parts are included, a technician is identified, or a repair duration is guaranteed. The licensed photograph is illustrative only and does not depict the fictional Roda Pagi premises.",
+  "hardestConstraint": "The brief supplies no real contact channel, booking availability, technician identity, workshop photography, payment method, repair duration, or detailed service inclusions. The category-context photo is a licensed external reference, not documentation of Roda Pagi; the page must remain honest and non-transactional.",
+  "stance": {
+    "sourceTruth": "The fictional brief provides a drop-off-only service model, six stated service prices, opening hours, a before-10.00 same-day cutoff, six waiting seats, and coffee at Rp15.000.",
+    "sourceTruthEvidence": "USER-PROVIDED",
+    "for": "Make the visitor's next decision clearer before they travel or hand over a bicycle.",
+    "against": "Unverified expertise claims, fake live availability, diagnostic pressure, and implied booking confirmation."
+  },
+  "loadBearingIdea": "The page behaves like a repair index: observe what can be seen or heard, compare service names and price context, plan the drop-off, then assemble a local draft.",
+  "majorDecisions": [
+    {
+      "decision": "Pair one licensed bicycle-shop context photograph with the original inline-SVG bicycle-system index, which remains the page's static technical signature.",
+      "rejectedAlternative": "Replace the hero entirely with an uncaptioned stock photo or discard the original bespoke technical diagram.",
+      "reasonClass": "original",
+      "reason": "The photo introduces visual warmth and category context, while the diagram retains the precise, ownable bicycle-service signal. Neither is presented as documentary proof of Roda Pagi.",
+      "cost": "The photograph depicts a different bike-shop display; it cannot prove Roda Pagi's premises, staff, quality or completed work.",
+      "mitigation": "Keep all content visible at rest; use a locally vendored photograph with explicit Alextredz/Commons/CC BY-SA 4.0 and Tredz links, label it as category context rather than Roda Pagi documentation, and retain the original inline-SVG RP—01 index as a static technical inset."
+    },
+    {
+      "decision": "Present prices as a contextual service ledger with extra-part costs and unknown scope adjacent to each price.",
+      "rejectedAlternative": "Six promotional service cards with short claims and isolated price badges.",
+      "reasonClass": "timeless",
+      "reason": "Visitors must compare the price and its limitation together; the two replacement services have explicit extra part charges and the other scopes are not specified.",
+      "cost": "The page feels more like a decision tool than a lifestyle storefront.",
+      "mitigation": "Use concise service descriptions and a strong typographic hierarchy while keeping each price attached to its own row."
+    },
+    {
+      "decision": "Give drop-off hours, Sunday closure, same-day cutoff, and the next-working-day rule their own visit-planning section.",
+      "rejectedAlternative": "A small hours note in the footer or a generic 'Book now' action.",
+      "reasonClass": "timeless",
+      "reason": "These operating constraints change when a visitor should arrive and must be visible before the request decision.",
+      "cost": "The page carries more operational information near the top of the journey.",
+      "mitigation": "Use a three-part visit planner and repeat only the highest-impact facts near the service decision."
+    },
+    {
+      "decision": "Make the request builder local-only and visibly non-submitting.",
+      "rejectedAlternative": "A conventional contact form, WhatsApp handoff, appointment selector, or success state implying a booking.",
+      "reasonClass": "original",
+      "reason": "No contact channel, backend, availability source, or permission to transmit data exists in this pilot.",
+      "cost": "The visitor cannot contact the fictional workshop through this prototype.",
+      "mitigation": "Generate a visible draft summary in-page, state that nothing is sent or stored, and leave the real contact path explicitly NOT VERIFIED."
+    }
+  ],
+  "antiDefault": {
+    "genericDefault": "A cream-and-rust bicycle-shop landing page with a serif headline, two-column hero, lifestyle stock photo, repeated service cards, and a generic enquiry form.",
+    "whatChanged": "Replace the default with a cool, high-contrast mechanical field guide: original bicycle diagrams, one promise-led H1, a contextual price ledger, a visit-planning chapter, and a local-only request draft."
+  },
+  "aestheticRisk": "The technical field-guide language may still feel too mechanical for a neighbourhood workshop; use the licensed context image and plain Indonesian instructions for warmth, but never fabricate the real shop, staff, customer outcomes or testimonials.",
+  "signatureElement": "The original custom inline-SVG bicycle hub and chainline index, now retained as the RP—01 technical inset over a clearly labelled illustrative shop-context photograph. The signature is static; no line-draw animation or data-signature is used.",
+  "operatorApproval": {
+    "by": "Approved by operator — exact approval phrase received",
+    "date": "2026-12-04",
+    "version": "2.6"
+  },
+  "palette": {
+    "tokens": [
+      {
+        "name": "Ink",
+        "hex": "#101A20",
+        "role": "background"
+      },
+      {
+        "name": "Mist",
+        "hex": "#F3F6F5",
+        "role": "background"
+      },
+      {
+        "name": "White",
+        "hex": "#FFFFFF",
+        "role": "text"
+      },
+      {
+        "name": "Cobalt",
+        "hex": "#315CFF",
+        "role": "action / signal"
+      },
+      {
+        "name": "Lime",
+        "hex": "#C4F263",
+        "role": "brand"
+      },
+      {
+        "name": "Slate",
+        "hex": "#586A72",
+        "role": "text"
+      }
+    ],
+    "contrast": [
+      {
+        "text": "#101A20",
+        "background": "#F3F6F5",
+        "backgroundAsRendered": "#F3F6F5 (flat Mist section field)",
+        "ratio": 16.22,
+        "size": "normal body text",
+        "pass": true
+      },
+      {
+        "text": "#101A20",
+        "background": "#FFFFFF",
+        "backgroundAsRendered": "#FFFFFF (flat White card field)",
+        "ratio": 17.64,
+        "size": "normal body text",
+        "pass": true
+      },
+      {
+        "text": "#FFFFFF",
+        "background": "#101A20",
+        "backgroundAsRendered": "#101A20 (flat Ink field)",
+        "ratio": 17.64,
+        "size": "normal body text",
+        "pass": true
+      },
+      {
+        "text": "#C4F263",
+        "background": "#101A20",
+        "backgroundAsRendered": "#101A20 (flat Ink hero field)",
+        "ratio": 13.63,
+        "size": "large display headline",
+        "pass": true
+      },
+      {
+        "text": "#FFFFFF",
+        "background": "#315CFF",
+        "backgroundAsRendered": "#315CFF (Cobalt primary-action button)",
+        "ratio": 5.12,
+        "size": "normal button text",
+        "pass": true
+      },
+      {
+        "text": "#586A72",
+        "background": "#F3F6F5",
+        "backgroundAsRendered": "#F3F6F5 (flat Mist field)",
+        "ratio": 5.19,
+        "size": "normal secondary text",
+        "pass": true
+      },
+      {
+        "text": "#101A20",
+        "background": "#C4F263",
+        "backgroundAsRendered": "#C4F263 (flat Lime highlight field)",
+        "ratio": 13.63,
+        "size": "normal text",
+        "pass": true
+      }
+    ]
+  },
+  "colorRoles": {
+    "roles": {
+      "Ink": "background",
+      "Mist": "background",
+      "White": "text",
+      "Cobalt": "signal",
+      "Lime": "brand",
+      "Slate": "text"
+    },
+    "signalHex": "#315CFF",
+    "signalMaxElements": 4
+  },
+  "type": {
+    "families": [
+      "system-ui"
+    ],
+    "scale": {
+      "basePx": 16,
+      "ratio": 1.25,
+      "display": "clamp(32px, 4vw, 54px)",
+      "h1": "clamp(32px, 4vw, 54px)",
+      "h2": "clamp(1.8rem, 3.2vw, 3rem)",
+      "body": "1rem",
+      "label": "0.72rem"
+    },
+    "bodyMinPx": 15,
+    "labelMinPx": 11,
+    "displayWeight": 900,
+    "label": {
+      "uppercase": true,
+      "letterSpacingEm": 0.14
+    }
+  },
+  "hero": {
+    "framing": "editorial-asymmetric",
+    "desktopComposition": "At 1440px, retain the editorial 52/48 split: the three-line promise, concise lead and two actions sit in a dense Ink text field; opposite them, a wide licensed bicycle-shop context photo carries the visual warmth. The original RP—01 bicycle hub/chainline SVG sits as a smaller Ink technical inset at the photo's lower edge. The photograph is explicitly illustrative, not Roda Pagi's premises.",
+    "mobileComposition": "At 390px, recompose as a single sequence: compact identity bar, drop-off-only status, three-line H1, concise lead, both full-width actions, and the address/hours/seats facts first. The photo follows as a 160–190px wide context band, with the original RP—01 SVG inset overlapping its lower edge. No desktop crop or split is simply shrunk.",
+    "evidence": "Jl. Cihampelas No. 88, Bandung · Senin–Sabtu 08.00–17.00 · 6 kursi tunggu",
+    "visualSubject": "A licensed photograph of bicycles displayed in a bike shop; it is a category-context image, not a photograph of the fictional Roda Pagi workshop. The original inline SVG remains as a separate technical index.",
+    "maxElements": 12,
+    "visualAssetPath": "assets/workshop.jpg",
+    "visualAssetType": "Locally vendored Wikimedia Commons photograph (CC BY-SA 4.0) with original inline-SVG technical inset",
+    "visualAssetPurpose": "Introduce category context and a warmer photographic texture without implying this is the real Roda Pagi site; the original technical SVG continues to identify the bicycle system.",
+    "primaryCTA": {
+      "label": "Siapkan permintaan servis",
+      "destination": "#request",
+      "expectedResult": "Opens the local request builder; the visitor can prepare a draft summary without sending or storing data.",
+      "placement": "Below the lead and before the hero art; on mobile both actions and the factual address/hours/seats line precede the illustrative photograph."
+    },
+    "secondaryCTA": {
+      "label": "Lihat layanan & harga",
+      "destination": "#services",
+      "expectedResult": "Moves to the complete service ledger with extra-part charges and scope limitations visible."
+    },
+    "h1Lines": [
+      "TEMUKAN OPSI SERVIS.",
+      "PAHAMI BIAYANYA.",
+      "SIAPKAN DROP-OFF."
+    ],
+    "highlightedLine": 2,
+    "highlightColor": "#C4F263",
+    "liveStatus": "MODEL LAYANAN · DROP-OFF SAJA (bukan status buka atau ketersediaan real-time)",
+    "actionColor": "#315CFF",
+    "copy": {
+      "maxWordsPerLine": 3,
+      "promisesAttested": true
+    },
+    "focalPoint": {
+      "loudElement": "h1",
+      "maxLoudElements": 1
+    },
+    "photo": {
+      "photoType": "interior",
+      "evidence": "A bicycle retail/workshop display with multiple bicycles mounted and a prominent foreground bicycle. Source: “Bike workshop - bicycle repair shop.jpg” by Alextredz, Wikimedia Commons, CC BY-SA 4.0. This is a category-context illustration, not the Roda Pagi premises or evidence of its staff or work."
+    }
+  },
+  "sections": [
+    {
+      "name": "Berangkat dari gejala",
+      "visualIdea": "A 52/48 editorial hero: the original three-line promise and two actions lead on the left; a licensed, clearly labelled shop-context photograph and smaller RP—01 SVG index form the right-hand visual. The H1 is still the only loud typographic element.",
+      "purpose": "Help visitors identify the drop-off-only service model and immediately choose between preparing a local request draft and scanning the contextual price ledger.",
+      "layoutPattern": "hero",
+      "kicker": "ARAH SERVIS",
+      "sub": "Lihat layanan yang tercantum, pahami harga dan batasnya, lalu siapkan informasi sebelum datang.",
+      "maxEmptyFieldRatio": 0.35,
+      "minComponents": 4,
+      "minColumnBalance": 0.45
+    },
+    {
+      "name": "Mulai dari yang terasa",
+      "visualIdea": "A guided observation panel with three prompts—what is seen or heard, when it appears, and which area seems affected—plus an equally visible 'Belum yakin' route; no diagnostic quiz.",
+      "purpose": "Help a visitor describe observable information without asking them to diagnose a mechanical fault.",
+      "layoutPattern": "editorial-split",
+      "kicker": "CERITAKAN GEJALANYA",
+      "sub": "Kamu tidak perlu tahu nama kerusakannya; mulai dari hal yang terlihat, terdengar, atau terasa.",
+      "maxEmptyFieldRatio": 0.35,
+      "minComponents": 4,
+      "minColumnBalance": 0.45
+    },
+    {
+      "name": "Layanan & harga",
+      "visualIdea": "A dark-slab service ledger: each service name, cautious literal restatement, price, and explicit extra-part or unknown-scope note stay in one row, connected by a dotted leader.",
+      "purpose": "Let visitors compare all six stated prices without losing the additional part cost or the unspecified scope.",
+      "layoutPattern": "price-board",
+      "kicker": "DAFTAR LAYANAN",
+      "sub": "Setiap harga tetap menempel pada layanannya; biaya komponen tambahan dan cakupan yang belum dijelaskan ditampilkan terbuka.",
+      "maxEmptyFieldRatio": 0.35,
+      "minComponents": 4,
+      "minColumnBalance": 0.45
+    },
+    {
+      "name": "Rencanakan drop-off",
+      "visualIdea": "One desktop-only three-state visit planner: published hours, the before-10.00 same-day cutoff, and the drop-off-only model. The static fallback stacks all three facts at mobile widths and under reduced motion.",
+      "purpose": "Put operating hours, Sunday closure, cutoff, next-working-day rule, waiting seats, and coffee beside the visit decision.",
+      "layoutPattern": "timetable",
+      "kicker": "JAM & KUNJUNGAN",
+      "sub": "Periksa jam buka, batas layanan hari yang sama, dan model drop-off sebelum berangkat.",
+      "maxEmptyFieldRatio": 0.35,
+      "minComponents": 4,
+      "minColumnBalance": 0.45
+    },
+    {
+      "name": "Kenali komponen",
+      "visualIdea": "Four original labelled SVG component drawings in a normal two-column gallery; all remain visible together. The former scroll track and scrub rails are removed because they did not reveal additional visitor information.",
+      "purpose": "Provide four static, labelled component references for wheel/tube, chain, brakes/gears and whole bicycle without forcing the visitor through decorative scroll choreography.",
+      "layoutPattern": "gallery",
+      "kicker": "PETA KOMPONEN",
+      "sub": "Empat ilustrasi membantu menyebut bagian sepeda; semuanya gambar orisinal, bukan foto bengkel atau hasil servis.",
+      "maxEmptyFieldRatio": 0.35,
+      "minComponents": 4,
+      "minColumnBalance": 0.45
+    },
+    {
+      "name": "Siapkan permintaan",
+      "visualIdea": "A local-only request form and a persistent preview placed in a straightforward grid; preview content appears only after the visitor asks to review it. No submission, contact channel or backend.",
+      "purpose": "Let a visitor assemble a non-submitting local draft that makes the information they have easier to review before visiting.",
+      "layoutPattern": "form",
+      "kicker": "DRAF LOKAL",
+      "sub": "Pratinjau hanya membuat ringkasan di halaman ini; tidak ada data yang dikirim, disimpan, atau diunggah.",
+      "maxEmptyFieldRatio": 0.35,
+      "minComponents": 4,
+      "minColumnBalance": 0.45
+    },
+    {
+      "name": "Pertanyaan sebelum berangkat",
+      "visualIdea": "A compact native disclosure accordion with five distinct objections; essential price, parts, hours, and drop-off facts remain visible outside the accordion too.",
+      "purpose": "Answer practical objections using only the supplied business facts and clearly labelled unknowns.",
+      "layoutPattern": "faq",
+      "kicker": "INFO SEBELUM DATANG",
+      "sub": "Jawaban singkat untuk hal-hal yang memengaruhi pilihan layanan dan rencana kunjungan.",
+      "maxEmptyFieldRatio": 0.35,
+      "minComponents": 4,
+      "minColumnBalance": 0.45
+    }
+  ],
+  "spacing": {
+    "minSideGutterPx": 20,
+    "maxLineLengthChars": 66
+  },
+  "imagery": [
+    {
+      "source": "Original inline SVG planned for this pilot; no source photo or third-party file.",
+      "rights": "Original self-authored illustration; no third-party image rights are claimed.",
+      "crop": "Full SVG viewBox; preserve the entire diagram without cropping labels.",
+      "localFile": "index.html",
+      "loadEvidence": "VERIFIED — the inline SVG is present in the rendered Chromium DOM and visible in the relevant 1440×1000 desktop / 390×844 mobile captures. Direct file:// navigation remains NOT VERIFIED.",
+      "role": "Hero hub and chainline index",
+      "assetType": "Inline SVG technical illustration",
+      "subject": "Unbranded bicycle side view with one enlarged hub and chainline.",
+      "purpose": "Provide a distinct category-specific visual without implying real workshop photography.",
+      "kind": "svg"
+    },
+    {
+      "source": "Original inline SVG planned for this pilot; no source photo or third-party file.",
+      "rights": "Original self-authored illustration; no third-party image rights are claimed.",
+      "crop": "Full SVG viewBox; all wheel and tube markers remain visible.",
+      "localFile": "index.html",
+      "loadEvidence": "VERIFIED — the inline SVG is present in the rendered Chromium DOM and visible in the relevant 1440×1000 desktop / 390×844 mobile captures. Direct file:// navigation remains NOT VERIFIED.",
+      "role": "Illustration gallery — wheel and inner tube",
+      "assetType": "Inline SVG technical illustration",
+      "subject": "A simplified wheel and inner-tube cross-section.",
+      "purpose": "Give a neutral visual cue for the listed inner-tube replacement service.",
+      "kind": "svg"
+    },
+    {
+      "source": "Original inline SVG planned for this pilot; no source photo or third-party file.",
+      "rights": "Original self-authored illustration; no third-party image rights are claimed.",
+      "crop": "Full SVG viewBox; retain chain links and sprocket outline.",
+      "localFile": "index.html",
+      "loadEvidence": "VERIFIED — the inline SVG is present in the rendered Chromium DOM and visible in the relevant 1440×1000 desktop / 390×844 mobile captures. Direct file:// navigation remains NOT VERIFIED.",
+      "role": "Illustration gallery — chain",
+      "assetType": "Inline SVG technical illustration",
+      "subject": "A simplified chain link and sprocket outline.",
+      "purpose": "Give a neutral visual cue for the listed chain replacement service.",
+      "kind": "svg"
+    },
+    {
+      "source": "Original inline SVG planned for this pilot; no source photo or third-party file.",
+      "rights": "Original self-authored illustration; no third-party image rights are claimed.",
+      "crop": "Full SVG viewBox; keep lever and gear shapes legible.",
+      "localFile": "index.html",
+      "loadEvidence": "VERIFIED — the inline SVG is present in the rendered Chromium DOM and visible in the relevant 1440×1000 desktop / 390×844 mobile captures. Direct file:// navigation remains NOT VERIFIED.",
+      "role": "Illustration gallery — brakes and gears",
+      "assetType": "Inline SVG technical illustration",
+      "subject": "A simplified brake lever and gear control diagram.",
+      "purpose": "Give a neutral visual cue for the listed brake and gear adjustment service.",
+      "kind": "svg"
+    },
+    {
+      "source": "Original inline SVG planned for this pilot; no source photo or third-party file.",
+      "rights": "Original self-authored illustration; no third-party image rights are claimed.",
+      "crop": "Full SVG viewBox; preserve the full bicycle outline.",
+      "localFile": "index.html",
+      "loadEvidence": "VERIFIED — the inline SVG is present in the rendered Chromium DOM and visible in the relevant 1440×1000 desktop / 390×844 mobile captures. Direct file:// navigation remains NOT VERIFIED.",
+      "role": "Illustration gallery — whole bicycle",
+      "assetType": "Inline SVG technical illustration",
+      "subject": "An unbranded whole-bicycle outline with no rider or workshop.",
+      "purpose": "Help visitors describe the overall bicycle context without suggesting any repair result.",
+      "kind": "svg"
+    },
+    {
+      "source": "Wikimedia Commons — “Bike workshop - bicycle repair shop.jpg” by Alextredz",
+      "rights": "CC BY-SA 4.0 — attribution to Alextredz, link to the license deed, indicate the CSS crop, and do not imply endorsement. The Commons caption also asks for a link to Tredz.",
+      "crop": "Local 1280×853 JPEG; CSS object-fit: cover with object-position 24% 48%; original asset bytes are unchanged.",
+      "localFile": "assets/workshop.jpg",
+      "loadEvidence": "LOCAL LAYOUT PASS — same-aspect-ratio layout stand-in was used in this runtime because its browser cannot navigate local files. The Studio commit reuses the verified 1280×853 Wikimedia JPEG blob from examples/roda-pagi/assets/workshop.jpg; GitHub CI must verify naturalWidth=1280 at 1440×1000 and 390×844.",
+      "role": "Hero category-context photograph",
+      "assetType": "Licensed photograph (Wikimedia Commons, CC BY-SA 4.0)",
+      "subject": "A bicycle shop display with several bicycles, including a prominent foreground bicycle. Not the Roda Pagi premises.",
+      "purpose": "Add a grounded bicycle-retail/workshop category context to the hero without pretending the fictional business provided a real premises or technician photo.",
+      "kind": "photo"
+    }
+  ],
+  "interactions": [
+    {
+      "name": "Service choice to request draft",
+      "purpose": "Connect service-price exploration to the local draft without creating a booking.",
+      "expectedBehaviour": "Selecting one listed service pre-fills the optional service-interest field in the local request builder; selecting 'Belum yakin' leaves the visitor free to describe observations instead.",
+      "reducedMotion": "The selected state and summary update instantly with no animation."
+    },
+    {
+      "name": "Local request preview",
+      "purpose": "Show the visitor a readable summary of the information they entered without transmitting it.",
+      "expectedBehaviour": "The preview button builds an in-page draft summary and a visible notice that nothing is sent, saved, or uploaded.",
+      "reducedMotion": "The summary appears immediately in its final visible state."
+    },
+    {
+      "name": "FAQ disclosure",
+      "purpose": "Let the visitor open practical answers without hiding essential policy information.",
+      "expectedBehaviour": "Native disclosure controls expand and collapse one answer; core prices and operating limits remain visible elsewhere.",
+      "reducedMotion": "Native disclosure changes state without animated movement."
+    }
+  ],
+  "banList": [
+    "Cream paper + Georgia-style serif + rust as the default visual combination.",
+    "Decorative all-caps eyebrows; required section kickers are restrained functional labels only.",
+    "01/02/03 markers used as decoration rather than to label a real sequence.",
+    "An italic accent word inside the H1.",
+    "A generic two-column hero with stock workshop photography.",
+    "Invented staff, customer portraits, testimonials, ratings, awards, metrics, guarantees, or superiority claims.",
+    "A fake live-open indicator, an appointment selector, a booking confirmation, or any external contact/payment/navigation link.",
+    "A promotional modal, newsletter popup, cookie wall, or chat overlay covering the first viewport.",
+    "Price cards that detach component charges or unknown scope from the corresponding service.",
+    "A form that sends, stores, uploads, or implies a real service request."
+  ],
+  "text": {
+    "maxWordsPerSection": 130
+  },
+  "motion": {
+    "library": "vanilla-js",
+    "files": [],
+    "heroLoadInMs": 0,
+    "revealCount": 0,
+    "parallaxPct": 0,
+    "parallaxCentred": true,
+    "parallaxOversizePct": 0,
+    "reducedMotion": true,
+    "springEasing": [
+      {
+        "name": "workshop-soft-overshoot",
+        "cubicBezier": "cubic-bezier(0.22, 1.12, 0.36, 1)"
+      }
+    ],
+    "minHoverRules": 0,
+    "minTransitionRules": 0,
+    "patterns": [
+      {
+        "pattern": "visit-fact-chapter-pin",
+        "source": "Roda Pagi Treatment v2.7; locally measured three-state sticky progression at 1440×1000, with static mobile/reduced-motion fallback."
+      }
+    ],
+    "budget": {
+      "maxPinnedSections": 1,
+      "maxWebGL": 0,
+      "maxHorizontalSections": 0,
+      "maxInteractionsPerSection": 1,
+      "maxSignatureElements": 0
+    },
+    "lenis": {
+      "enabled": false,
+      "disabledOnTouch": true,
+      "disabledOnReducedMotion": true
+    },
+    "webgl": {
+      "library": "none",
+      "fallback": "none"
+    },
+    "cssScrollDriven": false,
+    "vocabulary": [],
+    "interactions": [],
+    "rejected": [
+      "Continuous price ticker: prices must remain attached to the service row and readable at rest.",
+      "Components sticky showcase and scrub rails: all four diagrams are visible together; the former scroll stage moved decoration rather than revealing new information.",
+      "Sticky observation, request-preview and FAQ side panels: these add persistent positioning without adding visitor value.",
+      "Hero SVG line-draw signature and broad section reveals: the original diagram remains visible at first paint and no-JavaScript.",
+      "Centred parallax and WebGL: neither improves the visitor's decision or category understanding in this page."
+    ],
+    "pins": [
+      {
+        "section": "Rencanakan drop-off",
+        "purpose": "Give three decision-changing visit facts—opening hours, same-day cutoff, and drop-off-only model—one focused desktop viewport each, rather than compressing all three into a dense card strip.",
+        "progression": [
+          "Jam operasional",
+          "Batas pukul 10.00",
+          "Drop-off only"
+        ],
+        "startCondition": "At 1440×1000, the visit-scroll track reaches the viewport top (document scroll approximately 2,794px in the current render); the 760px stage becomes sticky at top:0.",
+        "endCondition": "The 2,300px track contains a 760px sticky stage, giving 1,540px of actual pinned travel. At the parent track end the stage releases; the next section remains at its original document position without a jump.",
+        "measuredScrollRangePx": 1540,
+        "measurementViewport": "1440x1000",
+        "mobileAlternative": "Below 1024px, including the 390px layout, all three visit chapters appear in normal document flow in their intended order; no sticky positioning is used.",
+        "reducedMotionFallback": "With prefers-reduced-motion: reduce, the same three chapters are simultaneously visible as a static stack and no pin class is activated."
+      }
+    ]
+  },
+  "proof": {
+    "namedPeople": [
+      {
+        "name": "NOT VERIFIED — no named person was supplied",
+        "specialty": "No staff identity or specialty is provided; this placeholder must not be rendered as a real person or profile."
+      }
+    ],
+    "galleryMin": 4,
+    "faqMin": 5,
+    "processSection": "Rencanakan drop-off"
+  },
+  "rhythm": {
+    "jolt": {
+      "kind": "dark-slab",
+      "section": "Layanan & harga"
+    },
+    "sequence": [
+      {
+        "section": "Berangkat dari gejala",
+        "density": "dense",
+        "composition": "Ink hero with one promise-led H1, two actions, factual evidence, a licensed category-context photo, and the original RP—01 SVG as a compact technical inset.",
+        "transitionToNext": "Move from the dark, high-contrast hero into the pale observation field; the task changes from identifying the service model to describing symptoms."
+      },
+      {
+        "section": "Mulai dari yang terasa",
+        "density": "moderate",
+        "composition": "A guided observation field with three prompts and an equally visible 'Belum yakin' route; the original prompt rows and explanatory aside remain in normal flow.",
+        "transitionToNext": "Switch to the dark service ledger so prices and their extra-part/scope conditions become the dominant comparison."
+      },
+      {
+        "section": "Layanan & harga",
+        "density": "dense",
+        "composition": "A dark-slab service ledger with six service rows, dotted leaders, contextual prices and explicit extra-part or unknown-scope notes attached to the corresponding service.",
+        "transitionToNext": "Move from the compact price ledger into the pale visit planner; the visitor shifts from comparing cost to choosing when to drop off."
+      },
+      {
+        "section": "Rencanakan drop-off",
+        "density": "moderate",
+        "composition": "One desktop-only three-state visit chapter with measured 1,540px pinned travel. All three operational facts remain visible in static flow on mobile and reduced motion.",
+        "transitionToNext": "Release the single pin into a normal white component index; the shift from operational facts to named components is signalled by a clean background reset."
+      },
+      {
+        "section": "Kenali komponen",
+        "density": "moderate",
+        "composition": "Four labelled SVG component references in a static two-column gallery; no pin, scroll track, scrub rails or forced sequence. Each diagram remains visible together.",
+        "transitionToNext": "Move into a dark intake area: visitors go from reading component references to drafting their own observations."
+      },
+      {
+        "section": "Siapkan permintaan",
+        "density": "moderate",
+        "composition": "A practical local-only request form beside a visible draft-preview surface. The preview is generated only by an explicit user action; no contact, upload or send flow is implied.",
+        "transitionToNext": "Close with a pale, quiet FAQ disclosure; answers address remaining objections without repeating the entire service ledger."
+      },
+      {
+        "section": "Pertanyaan sebelum berangkat",
+        "density": "quiet",
+        "composition": "A compact native disclosure list with five practical questions; core service and drop-off facts remain visible outside the accordion.",
+        "transitionToNext": "The page ends on a calm, readable set of answers without a repeated CTA, ticker or artificial closing animation."
+      }
+    ]
+  },
+  "external": {
+    "dependencies": []
+  },
+  "patterns": [
+    {
+      "pattern": "hero-promise-h1",
+      "source": "Arunika Barbershop (comparator file, shown 2026-12-02)"
+    },
+    {
+      "pattern": "section-head-h2-plus-sub",
+      "source": "Arunika Barbershop (comparator file, shown 2026-12-02)"
+    },
+    {
+      "pattern": "dotted-leader-price-ledger",
+      "source": "Simplified benchmark build, Kedai Roti Arunika (ades-three-repo-audit)"
+    },
+    {
+      "pattern": "faq-accordion-objections",
+      "source": "Arunika Barbershop (six-item objection FAQ)"
+    }
+  ],
+  "precommitmentPredictions": [
+    {
+      "dimension": "perception",
+      "claim": "The H1 remains the only loud typographic hero element; the licensed context image adds warmth and the smaller RP—01 SVG preserves the original technical signal.",
+      "viewport": "1440×1000 desktop",
+      "passSignal": "CI screenshot inspection shows the photograph loaded at naturalWidth 1280, the H1 remains primary, and the original SVG inset is readable without obscuring the photo caption."
+    },
+    {
+      "dimension": "comprehension",
+      "claim": "At 390px, the visitor sees the drop-off-only model, the request and price actions, and the Bandung/hours/seats evidence before the photo.",
+      "viewport": "390×844 mobile",
+      "passSignal": "Measured local Chromium layout places both actions and the hero evidence above the photo; the hero image is a 160–190px context band and has no horizontal overflow."
+    },
+    {
+      "dimension": "responsive",
+      "claim": "The service ledger keeps prices and extra-part/scope limitations attached; the page has no horizontal overflow across 320–1920px.",
+      "viewport": "320–1920px responsive sweep",
+      "passSignal": "Browser QA records no horizontal document overflow and the section/visit pin behavior falls back to static flow at touch/mobile and reduced motion."
+    }
+  ],
+  "colorSequence": [
+    {
+      "section": "Berangkat dari gejala",
+      "dominantToken": "Ink",
+      "supportingTokens": [
+        "White",
+        "Lime",
+        "Cobalt"
+      ],
+      "transition": "Begin in Ink. The photo and technical inset add texture and category context; Lime is reserved for the third promise line and small system markers, Cobalt for the primary action."
+    },
+    {
+      "section": "Mulai dari yang terasa",
+      "dominantToken": "Mist",
+      "supportingTokens": [
+        "Ink",
+        "Slate",
+        "Cobalt"
+      ],
+      "transition": "Move to Mist as the observation canvas; Ink headings and Slate explanatory text keep the prompts calm and legible."
+    },
+    {
+      "section": "Layanan & harga",
+      "dominantToken": "Ink",
+      "supportingTokens": [
+        "White",
+        "Lime",
+        "Cobalt"
+      ],
+      "transition": "Return to Ink for the price ledger; keep white service names, Lime contextual cues, and Cobalt only for the focused action signal."
+    },
+    {
+      "section": "Rencanakan drop-off",
+      "dominantToken": "Mist",
+      "supportingTokens": [
+        "Ink",
+        "Slate",
+        "Lime"
+      ],
+      "transition": "Switch to Mist to reduce visual pressure while the three visit facts progress; Lime marks chapter indexing, not urgency."
+    },
+    {
+      "section": "Kenali komponen",
+      "dominantToken": "White",
+      "supportingTokens": [
+        "Ink",
+        "Slate",
+        "Cobalt"
+      ],
+      "transition": "Reset to White for the static component gallery; the diagram linework and labels do the work without an extra color panel or motion cue."
+    },
+    {
+      "section": "Siapkan permintaan",
+      "dominantToken": "Ink",
+      "supportingTokens": [
+        "White",
+        "Mist",
+        "Lime"
+      ],
+      "transition": "Return to Ink for focused form entry; the Mist preview surface is an adjacent working area, not a success banner."
+    },
+    {
+      "section": "Pertanyaan sebelum berangkat",
+      "dominantToken": "Mist",
+      "supportingTokens": [
+        "Ink",
+        "Slate",
+        "Cobalt"
+      ],
+      "transition": "Close on Mist and native disclosure controls; the quieter surface gives the final practical answers room without another promotion."
+    }
+  ],
+  "creativeDirection": {
+    "ownableEvidence": [
+      "The fictional brief is explicit about six service names and contextual prices, including extra-part charges for inner-tube and chain replacement.",
+      "The service model is drop-off only; Monday–Saturday 08.00–17.00, Sunday closed, with a same-day request cutoff before 10.00.",
+      "The hero has an original inline-SVG bicycle hub/chainline index, and the existing Studio example provides one locally vendored licensed bicycle-shop context photograph; neither image documents the fictional shop."
+    ],
+    "characterSystem": {
+      "typography": "Keep the original heavy system-ui display scale and three-line promise; tabular or clearly aligned price numerals do the utilitarian work, while small uppercase micro-labels identify service context without turning every label into a heading.",
+      "color": "Keep the original Ink/Mist/White foundation with Lime as the quiet brand signal and Cobalt reserved for the primary action; do not convert it into a generic cream-and-rust shop palette.",
+      "imageTreatment": "Use one local licensed bicycle-shop context photograph, cropped around the prominent foreground bicycle and display wall; explicitly caption it as illustrative and link Alextredz, the Commons file page, the CC BY-SA 4.0 deed, and Tredz. Keep the original SVG technical index as a smaller inset.",
+      "materials": "Use the restrained technical-grid field, soft translucent Ink surfaces, thin rules and precise SVG linework already present; the photograph supplies texture, so no extra grain, ornamental pattern or fake metal texture is needed.",
+      "graphicLanguage": "Repeat the RP—01 index, chapter count, dotted price leaders and labelled component diagrams; these are the page's own category-specific graphic cues.",
+      "interactionBehavior": "Keep content readable on first paint. One measured desktop visit pin is retained for the three useful operational states; component rails and side-panel stickiness are removed. The request preview remains local-only and appears only after an explicit preview action."
+    },
+    "signatureIdea": "The original RP—01 bicycle-system SVG remains the memorable technical signifier, now paired with a clearly attributed category-context photograph; both remain visible at rest with no line-draw or reveal animation.",
+    "recurringCues": [
+      "RP—01 bicycle-system index",
+      "Dotted price leaders and numbered visit chapters",
+      "Lime signals used sparingly against Ink"
+    ]
+  },
+  "geometryReview": {
+    "desktopViewport": "1440x1000",
+    "mobileViewport": "390x844",
+    "sectionReviews": [
+      {
+        "section": "Berangkat dari gejala",
+        "maxExpectedDesktopHeightPx": 920,
+        "maxExpectedMobileHeightPx": 930,
+        "maxUnexplainedGapPx": 48,
+        "whitespaceEarned": true,
+        "reason": "The hero needs room for a dense three-line promise, the two clear actions, factual evidence and a layered photo/index composition.",
+        "correctionIfExceeded": "Reduce excess hero padding or the photo/index overlap before reducing the H1 size or hiding the factual evidence."
+      },
+      {
+        "section": "Mulai dari yang terasa",
+        "maxExpectedDesktopHeightPx": 850,
+        "maxExpectedMobileHeightPx": 1260,
+        "maxUnexplainedGapPx": 60,
+        "whitespaceEarned": true,
+        "reason": "Observation prompts are easier to use when the three questions and the unsure path have distinct breathing room.",
+        "correctionIfExceeded": "Tighten redundant inner padding and align prompt rows; do not collapse labels or the unsure route into a hidden interaction."
+      },
+      {
+        "section": "Layanan & harga",
+        "maxExpectedDesktopHeightPx": 1200,
+        "maxExpectedMobileHeightPx": 1950,
+        "maxUnexplainedGapPx": 60,
+        "whitespaceEarned": false,
+        "reason": "The ledger is information-dense by design; each service, price and extra-part/scope note should remain connected in one row.",
+        "correctionIfExceeded": "Remove redundant vertical spacing between ledger rows before shrinking type or detaching the price conditions."
+      },
+      {
+        "section": "Rencanakan drop-off",
+        "maxExpectedDesktopHeightPx": 2850,
+        "maxExpectedMobileHeightPx": 1900,
+        "maxUnexplainedGapPx": 60,
+        "whitespaceEarned": true,
+        "reason": "The three meaningful visit states need enough room to read, but the measured desktop travel is capped at 1,540px and mobile stacks the states.",
+        "correctionIfExceeded": "Shorten the pin track or static stack spacing; never add another pinned stage to fill the section."
+      },
+      {
+        "section": "Kenali komponen",
+        "maxExpectedDesktopHeightPx": 850,
+        "maxExpectedMobileHeightPx": 850,
+        "maxUnexplainedGapPx": 48,
+        "whitespaceEarned": false,
+        "reason": "Four component diagrams fit together in a static gallery; no large empty sticky stage is required.",
+        "correctionIfExceeded": "Recompose the two-column gallery or reduce unused card padding while keeping every labelled diagram visible."
+      },
+      {
+        "section": "Siapkan permintaan",
+        "maxExpectedDesktopHeightPx": 1300,
+        "maxExpectedMobileHeightPx": 1750,
+        "maxUnexplainedGapPx": 60,
+        "whitespaceEarned": false,
+        "reason": "The form and preview are a single practical task; spacing should keep labels, notes and the preview related.",
+        "correctionIfExceeded": "Bring related form controls and preview details closer together without removing their labels or local-only notice."
+      },
+      {
+        "section": "Pertanyaan sebelum berangkat",
+        "maxExpectedDesktopHeightPx": 900,
+        "maxExpectedMobileHeightPx": 900,
+        "maxUnexplainedGapPx": 60,
+        "whitespaceEarned": true,
+        "reason": "The final native disclosure list should feel calmer than the form and allow each answer to be scanned individually.",
+        "correctionIfExceeded": "Tighten excessive row padding while leaving question labels and their native disclosure behavior intact."
+      }
+    ]
+  }
+}
