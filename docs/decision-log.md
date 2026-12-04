@@ -28,3 +28,11 @@
 - **Compatibility:** the imported/frozen v2.6 workflow, schema and validator remain unchanged. The benchmark exposes a v2.6 mismatch (marquee/ticker requirements and pin budget); any relaxation must be designed and tested in a new schema version, not bypassed.
 - **Reuse boundary:** no Pangkas Senja HTML, brand identity, fictional business facts, photo/font bytes or vendored runtime files are copied. Only extracted design principles are tracked.
 - **Status:** benchmark and workflow integration proposed on a feature branch; merge and rendered benchmark verification remain pending.
+
+
+## 2026-12-04 — Archive unverified designer-resource name index
+
+- **Decision:** remove the 80-resource TikTok name-only appendix from the active `docs/reference-library.md` and preserve the original appendix under `archive/reference-research/`.
+- **Reason:** it contains no canonical URLs, descriptions, licences, maintenance/version evidence, or per-resource STEAL/AVOID/BAN; it duplicates discovery territory already represented by the curated repo/tooling index.
+- **Retained:** all 20 business-site text research records. Their scope is clarified as offer/pricing/copy/positioning/trust observations only; they are not rendered visual evidence or measured patterns.
+- **Safety:** no entry is deleted from Git history; no unverified resource is promoted to a recommendation. Future promotion requires an actual project need and independent source/provenance verification.

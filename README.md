@@ -32,6 +32,7 @@ The agent owns safe execution within the approved scope: repository inspection, 
 - original four Roda Pagi JPEGs; unused target-only SVG transport wrappers were removed
 - source tests and local fixtures
 - source-to-target Git blob audit after screenshot restoration: 208 identical blobs and four documented intentional adaptations
+- 20 business-site text research notes retained for offer/pricing/copy/trust only (not visual patterns); the unverified 80-name designer index is preserved in archive only
 - Pangkas Senja v41 benchmark extracted from an operator-supplied HTML source; analysis only, not copied website code or licensed asset payloads
 
 ## Validation evidence
