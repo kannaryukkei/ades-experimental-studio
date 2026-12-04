@@ -104,7 +104,8 @@ async function main(){
       check('No horizontal overflow at '+viewport.width,state.width<=state.viewportWidth+1,'scrollWidth '+state.width+' vs '+state.viewportWidth);
       check('No page errors at '+viewport.width,pageErrors.length===0,pageErrors.join('; '));
       if(!mobile){
-        await page.locator('#service').selectOption('65000');
+        const service=page.locator('#service');
+        await service.selectOption('65000');
         const price=await page.locator('#service-price').innerText();
         check('Service selection updates the live price',normalize(price).includes('rp65 000'),price);
         await service.selectOption('');
