@@ -63,7 +63,7 @@ test('Roda Pagi Treatment v2.7 contract and photo provenance are valid',()=>{
  assert.equal(contract.sections.length,7);
  assert.equal(contract.motion.pins.length,1);
  assert.equal(contract.motion.pins[0].section,'Rencanakan drop-off');
- assert.equal(contract.motion.pins[0].measuredScrollRangePx,1540);
+ assert.equal(contract.motion.pins[0].measuredScrollRangePx,557);
  assert.ok(html.includes('src="assets/workshop.jpg"'));
  assert.ok(html.includes('Bike workshop - bicycle repair shop.jpg'));
  assert.ok(html.includes('https://creativecommons.org/licenses/by-sa/4.0/'));
