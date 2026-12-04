@@ -45,3 +45,13 @@
 - **Business sites:** each of the 20 receives a dated current-source assessment, corrections to the 2026-12-01 text notes, reusable commercial/content/IA lessons and explicit transaction/render limitations. They do not enter the measured visual pattern set without real rendered evidence.
 - **Workflow:** Stage B and README now require separation of rendered visual references, text/DOM commercial research, and tool/product/licence evidence.
 - **Status:** mirrored on this PR branch; rendered verification of the 20 sites remains NOT VERIFIED.
+
+
+## 2026-12-04 — Inspect 20 business-reference first viewports
+
+- **Evidence:** Studio capture workflow `47292128652` produced 37 usable viewport pages from 40 requested (18 sites usable at both widths; Campfire desktop only, Cloudflare challenge on mobile; Estéban blocked at both widths).
+- **Review:** `docs/reference-intelligence/business-site-render-review-2026-12-04.md` records first-viewport observations for all 20 sites, overlay/interstitial state, actual screenshot paths, mobile behavior and candidate lessons.
+- **Confirmed issue:** Dellarocco’s 390px view visibly clips the hero title and controls and the DOM reports horizontal overflow.
+- **Unconfirmed issue:** Oasi reports DOM horizontal overflow at 390px, but the screenshot does not show the cause; keep as a signal until the offending element is identified.
+- **Pattern disposition:** Skip’s guided intake, Spoke’s type-led service hero, The Sill’s customer-language product matching, Poilâne’s product-price rail, Flour’s category-first menu, and destination/visit heroes are candidates for deeper source and interaction review—not automatically promoted patterns.
+- **Limitations:** no transactions, booking or checkout; no keyboard/accessibility audit; cookie/newsletter overlays are captured states; Cloudflare-blocked pages remain NOT_VERIFIED.

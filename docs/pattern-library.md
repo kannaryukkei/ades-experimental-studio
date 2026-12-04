@@ -274,3 +274,8 @@ Closed 2026-12-03: the motion-pattern gap — the 8 v2.5 motion patterns now exi
    the sandbox for some builds, so typography measurements are on fallback
    fonts where noted in the teardown; weight/caps/tracking — the things the
    patterns actually specify — survive the fallback.
+
+
+## Business reference render review — 2026-12-04
+
+See [`docs/reference-intelligence/business-site-render-review-2026-12-04.md`](reference-intelligence/business-site-render-review-2026-12-04.md) and the [GitHub capture artifact](https://github.com/kannaryukkei/ades-experimental-studio/actions/runs/47292128652). The first-viewport capture produced 37 usable viewport pages out of 40. This review records overlays, blocked pages, visual observations, candidate lessons and responsive findings. It does **not** auto-promote patterns. Skip’s guided service intake, Spoke’s type-led onsite service hero, The Sill’s customer-language product matching and several menu/visit-hero treatments remain candidate material until their source/interaction behavior is inspected and recorded as canonical pattern evidence.
