@@ -18,21 +18,21 @@
     "Long paragraphs: no section over 160 visible words",
     "Copying Arunika's prices (Rp55.000 / Rp85.000 / Rp120.000), address, or copy"
   ],
-  "brief": "Fictional barbershop, Yogyakarta. Jl. Prawirotaman No. 14. Tue–Sun 09.00–20.00, closed Monday. Services: Potong Reguler Rp45.000; Potong + Cuci Rp65.000; Cukur Jenggot Rp30.000; Paket Senja Rp95.000; Potong Anak Rp35.000. 4 chairs, 3 barbers (Bimo, Arka, Dimas). Demo booking form, no data sent, no WhatsApp number. Same-day only if booked before 10.00.",
+  "brief": "Fictional barbershop in Yogyakarta, Jl. Prawirotaman No. 14. Tue–Sun 09.00–20.00; Monday closed. Services: Potong Reguler Rp45.000; Potong + Cuci Rp65.000; Cukur Jenggot Rp30.000; Paket Senja Rp95.000; Potong Anak Rp35.000. Four chairs, three named barbers (Bimo, Arka, Dimas). Same-day booking must be selected before 10.00. Payment at the shop. Booking form is a local demo only; it sends and stores no data. No invented testimonials, ratings or WhatsApp integration.",
   "external": {
     "dependencies": []
   },
-  "feeling": "Hangat dan tenang seperti sore di Jogja — rapi tanpa ribet.",
+  "feeling": "Rapi, hangat dan terbuka — informasi jelas sebelum pelanggan datang.",
   "hardestConstraint": "Beat Arunika on a different identity (navy + terracotta, Space Grotesk + Inter, Yogyakarta dusk) without copying it, while keeping the hero uncrowded and the text short.",
   "hero": {
-    "desktopComposition": "Editorial-asymmetric: ink panel left (58%) carrying the H1 'Potong rapi, / pulang senja.' in white Space Grotesk 800, a terracotta 09.00 numeral as the time anchor, evidence line, one CTA row (Booking potong + Lihat harga); the licensed barber photo right (42%) in a terracotta-offset frame, not a clean 50/50 split. Price anchor 'Potong dari Rp30.000'. The photo is the proof, the type is the offer.",
-    "evidence": "Sejak 2019 · 4 kursi · 3 barber · Booking 2 menit, tanpa antre",
+    "desktopComposition": "Editorial-asymmetric: ink copy panel takes approximately 58% and the licensed barber-at-work photo approximately 42%, framed by a terracotta offset border. H1 is the single loudest element; a 09.00 numeral anchors opening hours, followed by grounded proof, the lowest service price and two clear actions. The photo shows the work, not a stock smile.",
+    "evidence": "4 kursi · 3 barber · Harga di muka · Booking sebelum datang",
     "framing": "editorial-asymmetric",
     "maxElements": 14,
-    "mobileComposition": "Independent composition: photo as a top band (22vh, full-bleed, no text over it); ink panel below with H1, 09.00 numeral, evidence line, and CTA stacked. Evidence line and CTA must sit inside the first viewport at 390x844. Gutter 20px at 390px.",
+    "mobileComposition": "Independent composition: licensed photo first as a full-bleed top band at approximately 22vh, without text overlay; the ink copy panel follows. H1, 09.00 anchor, grounded proof, service-from price and primary CTA stay inside the first viewport at 390x844. Gutter 20px.",
     "primaryCTA": {
       "destination": "#pesan",
-      "expectedResult": "Jumps to the booking form (#pesan); the visitor picks a service and sees its live price before committing.",
+      "expectedResult": "Moves to the local demo form; service, price, barber and date are shown before a browser-only demo confirmation. No reservation is submitted.",
       "label": "Booking potong",
       "placement": "Hero, in the CTA row directly under the evidence line"
     },
@@ -41,17 +41,17 @@
       "label": "Lihat harga"
     },
     "visualAssetPath": "../assets/hero.jpg",
-    "visualAssetPurpose": "The hero's proof: a real barber at work is the hero image — the work itself, not a stock smile.",
+    "visualAssetPurpose": "The hero's proof is the act of barbering itself, with explicit attribution and an honest illustrative-photo caption.",
     "visualAssetType": "licensed photograph",
-    "visualSubject": "Foto barbershop asli berlisensi, di-crop ulang: tangan barber di pelipis klien + kepala klien menjadi subjek — pekerjaannya kelihatan, bukan ilustrasi. Bukan foto Pangkas Senja; dikasih caption jujur di footer.",
+    "visualSubject": "Foto barber sedang bekerja dari Wikimedia Commons; ilustratif dan bukan dokumentasi Pangkas Fajar.",
     "h1Lines": [
       "POTONG RAPI.",
-      "TANPA ANTRE.",
-      "HARGA JELAS."
+      "HARGA TERBUKA.",
+      "CEK JAM BUKA."
     ],
     "highlightedLine": 2,
     "highlightColor": "#E07A4F",
-    "liveStatus": "Buka hari ini · 09.00–20.00",
+    "liveStatus": "Selasa–Minggu · 09.00–20.00 (jadwal reguler, bukan status buka real-time)",
     "actionColor": "#25D366",
     "copy": {
       "maxWordsPerLine": 3,
@@ -118,7 +118,7 @@
   ],
   "interactions": [
     {
-      "expectedBehaviour": "Service select (5 services, prices as briefed) shows a live price. Barber select (Bimo / Arka / Dimas / siapa saja). Name and date are required. A Monday date is rejected with a visible message ('Kami tutup hari Senin — pilih hari lain') and the hero's open/closed pill must agree with the form's decision. A same-day booking after 10.00 is confirmed for the NEXT open day, stated plainly in the confirmation. Empty submit shows a visible error panel listing every missing field. Valid submit shows a demo-only confirmation with service, barber, price, date and day-note, stating plainly that no data is sent or stored. No invented facts: hours exactly 09.00–20.00, Monday closed.",
+      "expectedBehaviour": "Service select (5 services, prices as briefed) shows a live price. Barber select (Bimo / Arka / Dimas / siapa saja). Name and date are required. A Monday date is rejected with a visible message ('Kami tutup hari Senin — pilih hari lain') and the hero schedule pill agrees with the date decision. A same-day date selected after 10.00 is moved to the next open day, stated plainly. Empty submit shows a visible error list for every missing field. Valid submit shows a demo-only confirmation with service, barber, price, date and day-note, stating no data is sent or stored.",
       "name": "Booking form",
       "purpose": "Primary conversion: book one service for a day and show its price before the visitor commits.",
       "reducedMotion": "No motion in the form. Focus moves to the error panel on failed submit; focus moves to the confirmation on success."
@@ -127,7 +127,7 @@
       "expectedBehaviour": "Skip link 'Lewati ke konten utama' moves keyboard focus to <main id='utama' tabindex='-1'>. Visible 3px terra focus outline on all focusable elements. No trap; tab order follows the visual order.",
       "name": "Skip link + anchor navigation",
       "purpose": "Keyboard access to the main content and sections.",
-      "reducedMotion": "Anchor jumps are instant (scroll-behavior: auto under reduced motion)."
+      "reducedMotion": "Skip and anchor jumps remain instant; no smooth-scroll behavior is introduced."
     }
   ],
   "loadBearingIdea": "The real licensed barber-at-work photo IS the hero — in a terracotta-offset frame, with the headline breaking across the panel/photo seam. Remove the photo and the site collapses into another text-led template with a price list.",
@@ -325,8 +325,8 @@
       },
       {
         "hex": "#25D366",
-        "name": "whatsapp",
-        "role": "WhatsApp action green — the action colour for the primary CTA; the third colour, distinct from the terracotta accent"
+        "name": "action",
+        "role": "Action green for the primary booking-demo CTA; not a WhatsApp integration."
       }
     ]
   },
@@ -351,7 +351,7 @@
     }
   ],
   "primaryAction": "Book a cut (demo form).",
-  "project": "Pangkas Senja — v2.4 fixture (Senja structure + v2.3 delta + v2.4 fields)",
+  "project": "Pangkas Fajar — v2.7 static-capable commercial specimen (fictional Yogyakarta barbershop)",
   "schemaVersion": 2.7,
   "sections": [
     {
@@ -359,8 +359,8 @@
       "purpose": "State the offer in one glance: a barbershop, opens 09.00, booking starts here.",
       "visualIdea": "Editorial-asymmetric hero: ink panel left with H1 breaking over the seam, terracotta 09.00 numeral, photo right in a terracotta-offset frame.",
       "layoutPattern": "hero",
-      "kicker": "PANGKAS SENJA",
-      "sub": "Potong rapi, pulang senja — buka 09.00, tutup Senin.",
+      "kicker": "BARBERSHOP · YOGYAKARTA",
+      "sub": "Harga di muka, layanan jelas dan jadwal reguler Selasa–Minggu mulai 09.00.",
       "maxEmptyFieldRatio": 0.3,
       "minComponents": 5,
       "minColumnBalance": 0.45
@@ -379,21 +379,21 @@
     {
       "name": "Cara Booking",
       "purpose": "Explain the same-day rule (before 10.00) and Monday closure in three steps, without a card grid.",
-      "visualIdea": "Photo-led steps: the tools photo is the section's left column (tall, full-height); the three steps run down the right as a numbered rule-strip (01–03) joined by one continuous terracotta rule.",
+      "visualIdea": "Two-part composition: a bold 10.00 same-day cutoff panel and a three-step rule strip. No decorative photograph or card grid is needed.",
       "layoutPattern": "steps",
       "kicker": "CARA BOOKING",
-      "sub": "Tiga langkah, dua menit — sebelum 10.00 untuk hari yang sama.",
+      "sub": "Pilih layanan, barber dan tanggal sebelum datang; booking hari yang sama sebelum 10.00.",
       "maxEmptyFieldRatio": 0.3,
       "minComponents": 4,
       "minColumnBalance": 0.45
     },
     {
       "name": "Di Dalam Kursi",
-      "purpose": "Show the place: two different corners of a barbershop, honestly captioned.",
-      "visualIdea": "Two captioned figures, no repeat: interior photo and detail photo side by side on bone, with short captions and one honest line (licensed photos, illustrative, not photos of Pangkas Senja).",
+      "purpose": "Show two genuinely different aspects of barbering and the space, with distinct licensed photos and honest captions.",
+      "visualIdea": "Two captioned photo figures on a bone field: an interior view and a beard-trimming moment. Distinct images, no repeated crop, with an illustrative-photo disclosure.",
       "layoutPattern": "gallery",
       "kicker": "DI DALAM KURSI",
-      "sub": "Dua sudut kursi — foto berlisensi, dikasih caption jujur.",
+      "sub": "Dua sudut berbeda, dengan sumber dan batas representasi yang ditulis terang.",
       "maxEmptyFieldRatio": 0.3,
       "minComponents": 3,
       "minColumnBalance": 0.45
@@ -412,10 +412,10 @@
     {
       "name": "Booking (form)",
       "purpose": "The primary conversion action: book one service for a day, with the Monday rule enforced.",
-      "visualIdea": "Editorial two-column form on a bone band: left column is the rules in plain language (demo-only, no data sent, before 10.00 for same-day, pay at the shop) plus a compact hours timetable; right column is the booking — service select with live price, barber select, name, date, ink submit button. Errors appear as a visible list above the form, never silently.",
+      "visualIdea": "Compact editorial form with visit rules beside it; service selection updates the visible price, date validation makes Monday closure clear, and browser-only demo confirmation never submits or stores data.",
       "layoutPattern": "form",
       "kicker": "BOOKING",
-      "sub": "Pilih layanan, pilih barber — harga langsung kelihatan.",
+      "sub": "Pilih layanan, barber dan tanggal; harga tampil sebelum konfirmasi demo.",
       "maxEmptyFieldRatio": 0.3,
       "minComponents": 5,
       "minColumnBalance": 0.45
@@ -425,14 +425,14 @@
       "purpose": "Close with the photo credits and the demo-only status, plainly stated.",
       "visualIdea": "Dark ink footer; three short columns (identity, hours, short services) in bone; the photo credits and demo disclaimer in full.",
       "layoutPattern": "single-column",
-      "kicker": "PANGKAS SENJA",
-      "sub": "Kredit foto dan status demo, ditulis terang-terangan.",
+      "kicker": "KREDIT FOTO & STATUS DEMO",
+      "sub": "Atribusi tiap foto, lisensi dan batas demo tertulis tanpa klaim booking nyata.",
       "maxEmptyFieldRatio": 0.2,
       "minComponents": 3,
       "minColumnBalance": 0.45
     }
   ],
-  "signatureElement": "Senja — the giant terracotta 09.00 numeral as the time anchor, plus the terracotta-offset hero photo frame. The dusk light (navy field, terracotta sun) is the one thing a visitor will remember.",
+  "signatureElement": "The oversized terracotta 09.00 opening-time numeral, paired with the terracotta-framed barber-at-work photograph; a static visual signature, not an animation.",
   "spacing": {
     "maxLineLengthChars": 68,
     "minSideGutterPx": 20
@@ -446,7 +446,7 @@
   "text": {
     "maxWordsPerSection": 160
   },
-  "thesis": "Potong sore yang rapi tanpa ribet — senja di Jogja, pulang langsung rapi. The dusk light does the talking; the prices do the selling.",
+  "thesis": "Pangkas Fajar makes the service easy to decide: clear prices, published hours and a direct route to check a visit.",
   "type": {
     "bodyMinPx": 17,
     "families": [
@@ -483,13 +483,13 @@
         "specialty": "Cukur jenggot"
       }
     ],
-    "galleryMin": 6,
+    "galleryMin": 2,
     "faqMin": 6,
     "processSection": "Cara Booking"
   },
   "rhythm": {
     "jolt": {
-      "kind": "dark-slab",
+      "kind": "gallery",
       "section": "Di Dalam Kursi"
     },
     "sequence": [
@@ -508,13 +508,13 @@
       {
         "section": "Cara Booking",
         "density": "moderate",
-        "composition": "Two-column editorial explanation with one support photograph and three numbered steps.",
+        "composition": "A bold same-day cutoff panel and a three-step rule strip; no photo dependency and no card grid.",
         "transitionToNext": "Carry the fine-rule motif into a quiet, caption-led gallery."
       },
       {
         "section": "Di Dalam Kursi",
         "density": "quiet",
-        "composition": "Two captioned photographs and one small team record with a bounded pause.",
+        "composition": "Two distinct captioned photographs: the room and a beard-trimming moment, with an honest note that both are illustrative.",
         "transitionToNext": "Reset the page with a dark timetable field for the key logistics."
       },
       {
@@ -526,7 +526,7 @@
       {
         "section": "Booking (form)",
         "density": "moderate",
-        "composition": "Practical editorial form with operating rules beside the action, avoiding empty columns.",
+        "composition": "Practical demo form with live service-price display, visible schedule rules and browser-only confirmation; no empty side column.",
         "transitionToNext": "Close with a short dark footer that resolves credits and demo status."
       },
       {
@@ -555,8 +555,8 @@
       "source": "Arunika Barbershop"
     },
     {
-      "pattern": "price-marquee-handoff",
-      "source": "Arunika Barbershop"
+      "pattern": "static-price-board-handoff",
+      "source": "v2.7 commercial composition"
     }
   ],
   "colorRoles": {
@@ -569,26 +569,26 @@
       "slateText": "text",
       "white": "text",
       "terraLight": "text",
-      "whatsapp": "signal"
+      "action": "signal"
     },
     "signalHex": "#25D366",
     "signalMaxElements": 4
   },
   "creativeDirection": {
     "ownableEvidence": [
-      "The business publishes individual haircut and beard-service prices instead of asking visitors to request a quote.",
-      "The fictional shop has four chairs and three named barbers, with a same-day booking cutoff before 10.00.",
-      "The Yogyakarta shop is closed every Monday, which materially affects the booking decision."
+      "Five named services have individually published prices from Rp30.000 to Rp95.000.",
+      "The fictional shop has four chairs and three named barbers with different specialties.",
+      "Regular hours are Tuesday through Sunday, 09.00–20.00; Monday is closed and same-day booking has a 10.00 cutoff."
     ],
     "characterSystem": {
-      "typography": "Compact high-weight geometric display type for short service promises; tabular numerals for prices and opening hours; calm, legible body copy.",
-      "color": "Navy ink dominates, bone is the practical reading surface, terracotta is a restrained craft accent and green has one action role.",
-      "imageTreatment": "Use licensed barber-at-work photography as illustrative imagery, cropping around the hands and haircut, with honest captions.",
-      "materials": "Paper-like bone surfaces, crisp ink rules and one offset photo frame replace ornamental texture.",
-      "graphicLanguage": "Repeat price rules, time numerals and crop-aware image captions through a consistent alignment system.",
-      "interactionBehavior": "Use quiet focus, hover and form states; avoid scroll choreography when static composition communicates the same information."
+      "typography": "A compact, heavy geometric display voice for the three-line service promise, with tabular numerals for 09.00, prices and hours; body text stays calm and readable.",
+      "color": "Navy ink leads the hero and footer; bone is the main reading surface; light terracotta signals craft and time; action green is reserved for the primary action.",
+      "imageTreatment": "A rights-cleared barber-at-work hero image is cropped to show the work, not a generic smile; two distinct supporting images are captioned as illustrative, never represented as photos of the fictional shop.",
+      "materials": "Paper-like bone surfaces, crisp navy rules and one offset terracotta photo frame; no texture or ornamental detail competes with prices.",
+      "graphicLanguage": "Repeat the 09.00 time anchor, straight price rules and short image captions with one consistent left alignment.",
+      "interactionBehavior": "No scroll choreography or animated signature; the form gives immediate price and date feedback through simple browser state changes."
     },
-    "signatureIdea": "A dusk-time editorial price board: large time numerals, precise ink rules and a cropped barber-at-work photograph connect craft with a clear booking decision.",
+    "signatureIdea": "A clear 09.00 opening-time anchor paired with a licensed barber-at-work crop: time and craft make the offer memorable without scroll animation.",
     "recurringCues": [
       "Tabular time and price numerals",
       "Fine terracotta rules and offset photo framing"
@@ -620,7 +620,7 @@
         "ink",
         "terra"
       ],
-      "transition": "Continue the light surface but change composition and density so the page does not repeat one flat band."
+      "transition": "Keep the bone field but introduce a bold 10.00 cutoff panel and a three-step sequence to distinguish the section without a photo or motion."
     },
     {
       "section": "Di Dalam Kursi",
@@ -629,7 +629,7 @@
         "ink",
         "terra"
       ],
-      "transition": "Keep the gallery quiet and image-led; captions and crop carry the section rather than another loud panel."
+      "transition": "Shift into two distinct caption-led photographs; subject and crop provide contrast without a new loud color panel."
     },
     {
       "section": "Jam & Lokasi",
