@@ -20,7 +20,8 @@
     "qa:v25": "node scripts/qa-creative-contract-v2.5.mjs test/fixtures/valid-v2.5-contract.json",
     "qa:v26": "node scripts/qa-creative-contract-v2.6.mjs test/fixtures/valid-v2.6-contract.json",
     "test": "node --test test/*.test.mjs",
-    "refs": "node scripts/reference-inspector.mjs"
+    "refs": "node scripts/reference-inspector.mjs",
+    "benchmark:reference-intelligence": "node scripts/benchmark-reference-intelligence.mjs"
   },
   "type": "module",
   "version": "3.0.0-experimental.0"
