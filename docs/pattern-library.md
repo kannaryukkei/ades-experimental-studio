@@ -4,6 +4,16 @@
 
 ## Why this library exists
 
+**Separate quality benchmark:** [`docs/benchmarks/pangkas-senja-v41.md`](benchmarks/pangkas-senja-v41.md) records an operator-supplied 9/10 site. It is source-inspected but not render-verified in this audit, so it is not one of the selectable measured patterns and does not replace category-specific rendered references. Its annotated-service-hero remains a candidate until desktop/mobile evidence exists.
+
+## Separate research intelligence
+
+- `docs/reference-intelligence/business-site-deep-audit-2026-12-04.md`: current 20-site commercial/content/IA audit. These records are text/DOM evidence, not measured visual patterns.
+- `docs/reference-intelligence/resource-catalogue.md`: individually classified 80-resource catalogue; use by need, not as a dependency checklist.
+- `docs/reference-intelligence/operating-rules.md`: evidence classes, licence boundaries and Core-promotion criteria.
+
+Only the render/interaction inspector can promote a visual pattern into `data/patterns/`. Commercial text, product marketing pages and tool directories cannot do so by themselves.
+
 Three owner verdicts on the same barbershop brief vs the same comparator
 (Arunika, 8/10): Senja v2.2 5/10, Senja v2.3 rematch 5/10, Senja v2.3
 round 2 ≤5/10 ("still very lacking, no character, same or worse, too
@@ -264,3 +274,13 @@ Closed 2026-12-03: the motion-pattern gap — the 8 v2.5 motion patterns now exi
    the sandbox for some builds, so typography measurements are on fallback
    fonts where noted in the teardown; weight/caps/tracking — the things the
    patterns actually specify — survive the fallback.
+
+
+## Business reference render review — 2026-12-04
+
+See [`docs/reference-intelligence/business-site-render-review-2026-12-04.md`](reference-intelligence/business-site-render-review-2026-12-04.md) and the [GitHub capture artifact](https://github.com/kannaryukkei/ades-experimental-studio/actions/runs/47292128652). The first-viewport capture produced 37 usable viewport pages out of 40. This review records overlays, blocked pages, visual observations, candidate lessons and responsive findings. It does **not** auto-promote patterns. Skip’s guided service intake, Spoke’s type-led onsite service hero, The Sill’s customer-language product matching and several menu/visit-hero treatments remain candidate material until their source/interaction behavior is inspected and recorded as canonical pattern evidence.
+
+
+## Business Pattern Knowledge Bank
+
+See `docs/reference-intelligence/business-pattern-knowledge.md` for 14 reusable business-design rules. These support offer/IA and QA decisions but are **not** automatically promoted to the rendered pattern library. Promote only source-specific patterns that meet this library's screenshot, measurement and interaction evidence contract.

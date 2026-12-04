@@ -1,0 +1,45 @@
+name: Business reference render capture
+
+on:
+  push:
+    branches: [feat/pangkas-senja-gold-standard]
+    paths:
+      - 'scripts/capture-business-reference-set.mjs'
+      - 'docs/reference-intelligence/business-site-render-manifest-2026-12-04.json'
+      - 'scripts/reference-inspector.mjs'
+      - 'scripts/reference-page-status.mjs'
+      - '.github/workflows/business-reference-render.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: business-reference-render-\${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Capture 20 public reference pages at desktop and mobile widths
+        run: node scripts/capture-business-reference-set.mjs
+      - name: Upload screenshots and machine-readable evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ades-business-reference-render-2026-12-04
+          path: artifacts/business-reference-render/2026-12-04/
+          if-no-files-found: error
+          compression-level: 6

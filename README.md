@@ -20,6 +20,12 @@ The agent owns safe execution within the approved scope: repository inspection, 
 4. Review [the migration map](docs/migration-map-v2-to-v3.md) and [source provenance](docs/source-provenance.md).
 5. Check [agent capability requirements](docs/agent-capability-contract.md) before claiming an environment is fully supported.
 6. Use [the agent adapter notes](adapters/README.md) for Codex, Cursor, and Antigravity setup.
+7. Read the [Pangkas Senja v41 gold-standard benchmark](docs/benchmarks/pangkas-senja-v41.md) for cross-cutting quality lessons and documented design decisions.
+8. Use [Business Pattern Knowledge](docs/reference-intelligence/business-pattern-knowledge.md) to select applicable BIZ rules and map their acceptance criteria into client QA.
+8. Use the [80-resource intelligence catalogue](docs/reference-intelligence/resource-catalogue.md), [20-site business audit](docs/reference-intelligence/business-site-deep-audit-2026-12-04.md), and [reference operating rules](docs/reference-intelligence/operating-rules.md) as separate research inputs—not as a dependency list or visual pattern library.
+9. Review the [20-site viewport audit](docs/reference-intelligence/business-site-render-review-2026-12-04.md) and the [render-capture artifact](https://github.com/kannaryukkei/ades-experimental-studio/actions/runs/47292128652) before selecting visually grounded business-site patterns.
+10. Use the [machine-readable 20-site evidence index](docs/reference-intelligence/business-site-evidence-index.json) for SITE-01…SITE-20 capture status, commercial lessons and pattern-promotion boundaries.
+8. Use the [80-resource intelligence catalogue](docs/reference-intelligence/resource-catalogue.md), [20-site business audit](docs/reference-intelligence/business-site-deep-audit-2026-12-04.md), and [reference operating rules](docs/reference-intelligence/operating-rules.md) as separate research inputs—not as a dependency list or visual pattern library.
 
 ## Imported engine and assets
 
@@ -31,12 +37,20 @@ The agent owns safe execution within the approved scope: repository inspection, 
 - original four Roda Pagi JPEGs; unused target-only SVG transport wrappers were removed
 - source tests and local fixtures
 - source-to-target Git blob audit after screenshot restoration: 208 identical blobs and four documented intentional adaptations
+- 20-site business research re-audited for offer/pricing/copy/IA/trust; 80-resource name index upgraded into an individually classified resource catalogue (no longer an unverified recommendation list)
+- 14 BIZ business-design/QA rules extracted from the 20 audited sites and wired as reusable reference knowledge (not copied assets or canonical patterns)
+- Original archive remains preserved; business-site text sources remain explicitly NOT rendered visual patterns
+- Pangkas Senja v41 benchmark extracted from an operator-supplied HTML source; analysis only, not copied website code or licensed asset payloads
 
 ## Validation evidence
 
-Latest completed ADES quality run: [47236223470](https://github.com/kannaryukkei/ades-experimental-studio/actions/runs/47236223470) — PASS on commit `4dae43b9`. The subsequent migration-only commit `be34cf0` restored two verified PNGs; no ADES Actions run was observed for that commit at the last check. Re-run the suite against the purge/integration PR before merging.
+Latest completed ADES quality run: [47302218662](https://github.com/kannaryukkei/ades-experimental-studio/actions/runs/47302218662) — **PASS** on the reference-intelligence + BIZ-rule branch head `d72352c` (2026-12-04). The run completed **200/200 Node tests**, the Roda Pagi Visual Contract passed **429/429 checks**, and Commercial QA passed **28/28 checks**.
 
-A passing CI run does not prove Codex, Cursor, or Antigravity runtime compatibility. Their browser/render and interaction capabilities remain NOT VERIFIED.
+The 20-business reference capture run: [47292128652](https://github.com/kannaryukkei/ades-experimental-studio/actions/runs/47292128652) — **PASS**. It produced **37 usable viewport pages from 40**. Eighteen sites were usable at both viewports; Campfire Cycling was desktop-only because mobile hit a Cloudflare challenge; Estéban was blocked at both viewports. The render-review document records the individual outcomes and limitations.
+
+The BIZ-01…BIZ-14 knowledge bank is included in the passing source suite and mirrored with the same content as Core and Advanced. It remains reference intelligence, not a set of copied layouts or automatically promoted visual patterns.
+
+A passing Studio suite does not prove Codex, Cursor, or Antigravity runtime compatibility. Their browser/render and interaction capabilities remain NOT VERIFIED. External business-site capture is first-viewport evidence, not full-site, transaction, accessibility or rights QA.
 
 ## Optional capabilities
 
