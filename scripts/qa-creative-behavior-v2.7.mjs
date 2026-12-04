@@ -16,11 +16,11 @@ export function comparePinInventory(declared, marked, sticky) {
 export function analyzeStickySamples(samples, top=0, tolerance=2) {
   const data=[...(samples||[])].sort((a,b)=>a.scrollY-b.scrollY);
   const held=data.filter(x=>Math.abs(x.rectTop-top)<=tolerance);
-  const entered=held.length>0&&data.some(x=>x.scrollY<held[0].scrollY&&x.rectTop>top+tolerance);
+  const entered=held.length>0&&(data.some(x=>x.scrollY<held[0].scrollY&&x.rectTop>top+tolerance)||(data[0]?.scrollY===0&&data[0]?.rectTop<=top+tolerance));
   const exited=held.length>0&&data.some(x=>x.scrollY>held[held.length-1].scrollY&&x.rectTop<top-tolerance);
   const followers=data.map(x=>x.followerDocumentTop).filter(Number.isFinite);
   const jump=followers.length>1?Math.max(...followers.slice(1).map((x,i)=>Math.abs(x-followers[i]))):null;
-  return {entered,exited,heldSamples:held.length,stickyActuallyHeld:held.length>=2,followerMaxStepJumpPx:jump===null?null:Math.round(jump*100)/100,followerContinuityOk:jump===null||jump<=tolerance};
+  return {entered,exited,heldSamples:held.length,stickyActuallyHeld:held.length>=2,followerMaxStepJumpPx:jump===null?null:Math.round(jump*100)/100,followerContinuityOk:jump===null?null:jump<=tolerance};
 }
 async function main(){
   const site=resolve(process.argv[2]||'test/fixtures/v27-static-site');
@@ -62,9 +62,10 @@ async function main(){
             })
           };
         });
-        const maxScroll=Math.max(0,initial.height-viewport.height), step=Math.max(100,Math.round(viewport.height/5));
-        const samples=new Map();
-        for(let y=0;y<=maxScroll;y+=step){
+        const maxScroll=Math.max(0,initial.height-viewport.height), step=Math.max(90,Math.min(125,Math.round(viewport.height/8)));
+        const samples=new Map(), scrollPositions=new Set([0,maxScroll]);
+        for(let y=0;y<=maxScroll;y+=step)scrollPositions.add(Math.round(y));
+        for(const y of [...scrollPositions].sort((a,b)=>a-b)){
           await page.evaluate(y=>scrollTo(0,y),y);await page.waitForTimeout(10);
           const state=await page.evaluate(()=>[...document.querySelectorAll('main [data-qa-sticky-index]')].map(e=>{
             const rect=e.getBoundingClientRect();let node=e;while(node&&node!==document.body&&!node.nextElementSibling)node=node.parentElement;const follower=node?.nextElementSibling?.getBoundingClientRect();
@@ -98,8 +99,11 @@ async function main(){
         }
         for(const pin of stages){
           if(!pin.marked&&!pin.exempt)failures.push(tag+': unmarked sticky stage '+pin.selector);
+          if(!pin.behavior.entered)failures.push(tag+': sticky entry was not observed '+pin.selector);
           if(!pin.behavior.stickyActuallyHeld)failures.push(tag+': sticky stage did not hold '+pin.selector);
-          if(pin.behavior.followerContinuityOk===false)failures.push(tag+': follower discontinuity '+pin.selector);
+          if(!pin.behavior.exited)failures.push(tag+': sticky exit was not observed '+pin.selector);
+          if(pin.behavior.followerContinuityOk===null)failures.push(tag+': follower continuity NOT VERIFIED '+pin.selector);
+          else if(pin.behavior.followerContinuityOk===false)failures.push(tag+': follower discontinuity '+pin.selector);
         }
         await context.close();
       }

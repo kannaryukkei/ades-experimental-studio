@@ -16,7 +16,7 @@ test('v2.7 validator accepts a fully static creative contract',()=>{
 });
 test('static fixture declares zero pins and no fake animated signature',()=>{
  const contract=JSON.parse(readFileSync(contractPath,'utf8'));
- const html=readFileSync(join(site,'index.html'),'utf8').replace(/<!--[\\s\\S]*?-->/g,'');
+ const html=readFileSync(join(site,'index.html'),'utf8').replace(/<!--[\s\S]*?-->/g,'');
  assert.deepEqual(contract.motion.pins,[]);
  assert.deepEqual(contract.motion.patterns,[]);
  assert.deepEqual(contract.motion.vocabulary,[]);
@@ -24,7 +24,7 @@ test('static fixture declares zero pins and no fake animated signature',()=>{
  assert.equal(contract.motion.signature,undefined);
  assert.equal(contract.motion.budget.maxPinnedSections,0);
  assert.equal(contract.motion.budget.maxSignatureElements,0);
- assert.doesNotMatch(html,/data-pin\\b|data-scrub\\b|data-horizontal\\b|data-signature\\b/);
+ assert.doesNotMatch(html,/data-pin\b|data-scrub\b|data-horizontal\b|data-signature\b/);
 });
 test('browser audit inventory catches unmarked CSS sticky stages',()=>{
  const result=comparePinInventory([],[],[{section:'Components',marked:false,exempt:false}]);
