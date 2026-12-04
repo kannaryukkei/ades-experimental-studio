@@ -26,19 +26,19 @@ The agent owns safe execution within the approved scope: repository inspection, 
 - v2.6 workflow and playbook
 - v2.3–v2.6 Visual Contract schemas and QA scripts
 - 28 machine-readable pattern records, including four anti-patterns
-- 54 of 56 responsive pattern screenshot PNGs; two large source images remain outstanding
-- all seven v2.5 motion-demo vendor modules, including Three.js
-- original Roda Pagi JPEG assets and matching SVG wrappers
+- All 56 source pattern-render slots restored; two byte-identical render pairs share canonical PNG files (54 unique image payloads)
+- active v2.3–v2.6 QA fixtures; the unused vendor-only v2.5 motion demo was excluded after consumer audit
+- original four Roda Pagi JPEGs; unused target-only SVG transport wrappers were removed
 - source tests and local fixtures
-- source-to-target Git blob audit: 206 identical blobs and four documented intentional adaptations
+- source-to-target Git blob audit after screenshot restoration: 208 identical blobs and four documented intentional adaptations
 
 ## Validation evidence
 
-The merge to `main` triggered [GitHub Actions run 47235025790](https://github.com/kannaryukkei/ades-experimental-studio/actions/runs/47235025790). Dependency installation succeeded. Chromium installation was still in progress at the last inspection; test and versioned QA results are pending. Do not treat the earlier run on the foundation branch as validation of this exact merged tree.
+Latest completed ADES quality run: [47236223470](https://github.com/kannaryukkei/ades-experimental-studio/actions/runs/47236223470) — PASS on commit `4dae43b9`. The subsequent migration-only commit `be34cf0` restored two verified PNGs; no ADES Actions run was observed for that commit at the last check. Re-run the suite against the purge/integration PR before merging.
 
 A passing CI run does not prove Codex, Cursor, or Antigravity runtime compatibility. Their browser/render and interaction capabilities remain NOT VERIFIED.
 
-## Non-goals
+## Optional capabilities\n\nCurated, non-mandatory Graphify and official Scrapling skills are stored under `integrations/skills/`. OmniRoute is documented as a reference-only model-routing option. Hallmark and Ponytail remain existing Core entries in the repository library; they are not duplicated. See [integrations](integrations/README.md).\n\n## Non-goals
 
 - No automatic deployment, spending, credential handling, production mutation, or public release.
 - No fabricated business facts, testimonials, metrics, images presented as documentary evidence, or rights claims.
