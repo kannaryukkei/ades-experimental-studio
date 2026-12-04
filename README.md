@@ -4,7 +4,7 @@
 **Purpose:** Portable operating system for research-led website design and implementation.  
 **Compatibility targets:** Codex, Cursor, Antigravity, and other repository-capable agents.
 
-ADES v3 evolves the execution environment of the proven ADES-Muse v2.6 system. The original `kannaryukkei/ades-muse` repository remains untouched and is the methodology and quality benchmark. Experimental Studio is an independent evolution; it does not replace the source methodology.
+ADES v3 evolves the execution environment of the proven ADES-Muse v2.6 system. The original `kannaryukkei/ades-muse` repository remains the canonical operating authority and methodology benchmark, maintained independently from this experimental repository. Experimental Studio does not replace it.
 
 ## Core principle
 
