@@ -389,11 +389,11 @@
     },
     {
       "name": "Di Dalam Kursi",
-      "purpose": "Show two genuinely different aspects of barbering and the space, with distinct licensed photos and honest captions.",
-      "visualIdea": "Two captioned photo figures on a bone field: an interior view and a beard-trimming moment. Distinct images, no repeated crop, with an illustrative-photo disclosure.",
+      "purpose": "Show three distinct, licensed aspects of barbering and the space: interior, beard-trimming and tools, all captioned honestly.",
+      "visualIdea": "Three captioned photo figures on a bone field: one interior view, one beard-trimming moment and one antique-tools still life. Distinct images, no repeated crop, with explicit illustrative-photo disclosures.",
       "layoutPattern": "gallery",
       "kicker": "DI DALAM KURSI",
-      "sub": "Dua sudut berbeda, dengan sumber dan batas representasi yang ditulis terang.",
+      "sub": "Tiga visual berbeda, dengan sumber dan batas representasi yang ditulis terang.",
       "maxEmptyFieldRatio": 0.3,
       "minComponents": 3,
       "minColumnBalance": 0.45
@@ -483,7 +483,7 @@
         "specialty": "Cukur jenggot"
       }
     ],
-    "galleryMin": 2,
+    "galleryMin": 3,
     "faqMin": 6,
     "processSection": "Cara Booking"
   },
@@ -514,7 +514,7 @@
       {
         "section": "Di Dalam Kursi",
         "density": "quiet",
-        "composition": "Two distinct captioned photographs: the room and a beard-trimming moment, with an honest note that both are illustrative.",
+        "composition": "Three distinct captioned photographs: interior, beard-trimming detail and antique tools, all identified as illustrative rather than photos of this fictional shop.",
         "transitionToNext": "Reset the page with a dark timetable field for the key logistics."
       },
       {
@@ -555,8 +555,8 @@
       "source": "Arunika Barbershop"
     },
     {
-      "pattern": "static-price-board-handoff",
-      "source": "v2.7 commercial composition"
+      "pattern": "price-marquee-handoff",
+      "source": "Arunika Barbershop"
     }
   ],
   "colorRoles": {
@@ -583,7 +583,7 @@
     "characterSystem": {
       "typography": "A compact, heavy geometric display voice for the three-line service promise, with tabular numerals for 09.00, prices and hours; body text stays calm and readable.",
       "color": "Navy ink leads the hero and footer; bone is the main reading surface; light terracotta signals craft and time; action green is reserved for the primary action.",
-      "imageTreatment": "A rights-cleared barber-at-work hero image is cropped to show the work, not a generic smile; two distinct supporting images are captioned as illustrative, never represented as photos of the fictional shop.",
+      "imageTreatment": "A rights-cleared barber-at-work hero image is cropped to show the work, not a generic smile; three distinct supporting images show interior, beard trimming and antique tools with honest illustrative captions.",
       "materials": "Paper-like bone surfaces, crisp navy rules and one offset terracotta photo frame; no texture or ornamental detail competes with prices.",
       "graphicLanguage": "Repeat the 09.00 time anchor, straight price rules and short image captions with one consistent left alignment.",
       "interactionBehavior": "No scroll choreography or animated signature; the form gives immediate price and date feedback through simple browser state changes."

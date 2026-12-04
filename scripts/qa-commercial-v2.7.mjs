@@ -49,7 +49,7 @@ async function main(){
         const copy=hero?.querySelector('.hero-copy'),photo=hero?.querySelector('.hero-photo'),image=photo?.querySelector('img'),h1=hero?.querySelector('h1');
         const anchors=[...hero?.querySelectorAll('a[href]')||[]].map(node=>{const r=node.getBoundingClientRect();return {label:text(node),href:node.getAttribute('href'),rect:{top:r.top,bottom:r.bottom,width:r.width}};});
         const rect=node=>{if(!node)return null;const r=node.getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width,height:r.height};};
-        const gallery=[...document.querySelectorAll('[data-section-name="Di Dalam Kursi"] figure')].map(node=>({image:!!node.querySelector('img'),caption:!!node.querySelector('figcaption'),alt:node.querySelector('img')?.alt||''}));
+        const gallery=[...document.querySelectorAll('[data-section-name="Di Dalam Kursi"] figure')].map(node=>({image:!!node.querySelector('img'),caption:!!node.querySelector('figcaption'),alt:node.querySelector('img')?.alt||'',src:node.querySelector('img')?.getAttribute('src')||''}));
         const faq=[...document.querySelectorAll('.faq article,.faq details')].map(text);
         const img=[...document.images].map(node=>({src:node.getAttribute('src'),loaded:node.complete&&node.naturalWidth>0,alt:node.alt}));
         const service=document.querySelector('#service'),form=document.querySelector('#booking-form');
@@ -79,7 +79,7 @@ async function main(){
         const share=state.hero.copyRect&&state.hero.photoRect?state.hero.copyRect.width/(state.hero.copyRect.width+state.hero.photoRect.width):0;
         check('Desktop hero keeps the editorial 58/42 relationship',share>=0.53&&share<=0.63,'copy share '+(share*100).toFixed(1)+'%');
       }
-      check('Gallery contains the required distinct, captioned photo figures at '+viewport.width,state.gallery.length>=contract.proof.galleryMin&&state.gallery.every(x=>x.image&&x.caption&&x.alt.trim()),'gallery figures '+state.gallery.length);
+      check('Gallery contains the required distinct, captioned photo figures at '+viewport.width,state.gallery.length>=contract.proof.galleryMin&&state.gallery.every(x=>x.image&&x.caption&&x.alt.trim())&&new Set(state.gallery.map(x=>x.src)).size===state.gallery.length,'gallery figures '+state.gallery.length);
       check('FAQ content meets its declared minimum at '+viewport.width,state.faq.length>=contract.proof.faqMin,'FAQ entries '+state.faq.length);
       for(const person of contract.proof.namedPeople){
         check('Named barber and specialty appear: '+person.name+' at '+viewport.width,normalize(state.people).includes(normalize(person.name))&&normalize(state.people).includes(normalize(person.specialty)),state.people);
@@ -94,6 +94,7 @@ async function main(){
       check('Opening hours, Monday closure and address are visible at '+viewport.width,normalize(state.hours).includes('selasa')&&normalize(state.hours).includes('09 00')&&normalize(state.hours).includes('20 00')&&normalize(state.hours).includes('senin tutup')&&normalize(state.hours).includes('prawirotaman no 14'),state.hours);
       check('Same-day 10.00 cutoff is visible at '+viewport.width,normalize(state.process).includes('10 00'),state.process);
       check('All local image assets load and have useful alt text at '+viewport.width,state.images.length>0&&state.images.every(x=>x.loaded&&x.alt.trim()),JSON.stringify(state.images));
+      check('Every declared image asset is used in the rendered page at '+viewport.width,contract.imagery.every(item=>state.images.some(image=>image.src===item.localFile||image.src.endsWith(String(item.localFile).split('/').pop()))),'A declared imagery.localFile should be present in the rendered HTML.');
       check('Footer attributes every declared asset and its licence at '+viewport.width,contract.imagery.every(item=>{
         const source=String(item.source||'').replace(/^Wikimedia Commons\s*[—-]\s*/,'').replaceAll('"','');
         const license=String(item.rights||'').match(/CC BY(?:-SA)?\s*[\w.]+/i)?.[0]||'';
@@ -106,10 +107,12 @@ async function main(){
         await page.locator('#service').selectOption('65000');
         const price=await page.locator('#service-price').innerText();
         check('Service selection updates the live price',normalize(price).includes('rp65 000'),price);
+        await service.selectOption('');
         await page.locator('#booking-form button[type="submit"]').click();
         const empty=await page.locator('#booking-feedback').innerText();
         check('Empty form reports every missing field visibly',normalize(empty).includes('nama belum diisi')&&normalize(empty).includes('layanan belum dipilih')&&normalize(empty).includes('barber belum dipilih')&&normalize(empty).includes('tanggal belum dipilih'),empty);
         await page.locator('#customer-name').fill('Raka Demo');
+        await service.selectOption('65000');
         await page.locator('#barber').selectOption({label:'Bimo'});
         await page.locator('#visit-date').fill('2027-01-04');
         await page.locator('#booking-form button[type="submit"]').click();
@@ -119,6 +122,11 @@ async function main(){
         await page.locator('#booking-form button[type="submit"]').click();
         const confirmation=await page.locator('#booking-feedback').innerText();
         check('Valid selection produces an honest demo-only confirmation',normalize(confirmation).includes('demo saja')&&normalize(confirmation).includes('tidak dikirim')&&normalize(confirmation).includes('rp65 000'),confirmation);
+        await page.evaluate(() => { const NativeDate=window.Date; const fixed=new NativeDate(2027,0,5,11,30,0).getTime(); window.Date=class extends NativeDate { constructor(...args){if(args.length)super(...args);else super(fixed);} static now(){return fixed;} }; });
+        await page.locator('#visit-date').fill('2027-01-05');
+        await page.locator('#booking-form button[type="submit"]').click();
+        const afterCutoff=await page.locator('#booking-feedback').innerText();
+        check('Same-day selection after 10.00 moves to the next open day',await page.locator('#visit-date').inputValue()==='2027-01-06'&&normalize(afterCutoff).includes('batas booking hari yang sama sudah lewat pukul 10 00'),afterCutoff);
       }
       const tag=String(viewport.width)+'x'+String(viewport.height);
       await page.evaluate(()=>window.scrollTo(0,0));

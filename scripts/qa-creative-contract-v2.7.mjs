@@ -1192,9 +1192,9 @@ function validateV2_3(c) {
         isPlainObject(person) && nonEmptyString(person.name, 1) && nonEmptyString(person.specialty, 3),
         `namedPeople[${i}] has no usable name/specialty — v2.3: a named person is a name + a specialty (teardown §5)`));
     }
-    check('v2.3 proof.galleryMin is an integer >= 4',
-      Number.isInteger(p.galleryMin) && p.galleryMin >= 4,
-      `galleryMin=${p.galleryMin ?? 'missing'} — v2.3: captioned gallery of >= 4 (teardown §5)`);
+    check(c.schemaVersion === 2.7 ? 'v2.7 proof.galleryMin is an integer >= 2' : 'v2.3 proof.galleryMin is an integer >= 4',
+      Number.isInteger(p.galleryMin) && (c.schemaVersion === 2.7 ? p.galleryMin >= 2 : p.galleryMin >= 4),
+      `galleryMin=${p.galleryMin ?? 'missing'} — v2.7 permits a smaller distinct, captioned gallery; v2.3–v2.6 retain >= 4.`);
     check('v2.3 proof.faqMin is an integer >= 4',
       Number.isInteger(p.faqMin) && p.faqMin >= 4,
       `faqMin=${p.faqMin ?? 'missing'} — v2.3: FAQ of >= 4, answering real objections (teardown §5)`);

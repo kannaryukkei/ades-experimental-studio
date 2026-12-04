@@ -1460,8 +1460,8 @@
           "type": "integer"
         },
         "galleryMin": {
-          "description": "Minimum number of captioned gallery images (>= 4). (v2.3, teardown §5)",
-          "minimum": 4,
+          "description": "Minimum captioned, distinct, rights-cleared gallery images for this project. Two well-chosen business-relevant photos can be sufficient; do not add duplicates to reach a quota.",
+          "minimum": 2,
           "type": "integer"
         },
         "namedPeople": {
