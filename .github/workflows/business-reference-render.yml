@@ -15,7 +15,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: business-reference-render-\${{ github.ref }}
+  group: business-reference-render-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
