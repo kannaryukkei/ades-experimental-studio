@@ -57,3 +57,11 @@
 - **Limitations:** no transactions, booking or checkout; no keyboard/accessibility audit; cookie/newsletter overlays are captured states; Cloudflare-blocked pages remain NOT_VERIFIED.
 
 - Machine-readable per-site evidence is available at `docs/reference-intelligence/business-site-evidence-index.json` (SITE-01…SITE-20); every pattern remains candidate-only until deeper verification.
+
+
+## 2026-12-04 — Add 14 reusable business-design rules
+
+- Mirrored Core's structured BIZ-01…BIZ-14 knowledge bank into Studio.
+- Rules derive from the 20-site commercial/text research and 37/40 usable first-viewport captures.
+- Each rule has source references, confidence boundary, use/avoid conditions, implementation guidance, acceptance tests, NOT VERIFIED limitations and an explicit do-not-copy boundary.
+- Rules are reference intelligence only; they are not canonical measured pattern records or evidence of conversion uplift.
