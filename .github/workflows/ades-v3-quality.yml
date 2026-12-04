@@ -65,6 +65,14 @@ jobs:
           npm run qa:v24
           npm run qa:v25
           npm run qa:v26
+      - name: Run v2.6 responsive rendered-site QA
+        run: npm run qa:site
+      - name: Run paired reference-intelligence benchmark
+        run: npm run benchmark:reference-intelligence
+      - name: Render baseline and reference-informed benchmark sites
+        run: |
+          node scripts/qa-site.mjs experiments/reference-intelligence-ablation/baseline
+          node scripts/qa-site.mjs experiments/reference-intelligence-ablation/treatment
       - name: Run v2.6 rendered commercial QA fixture
         run: npm run qa:commercial
       - name: Upload QA evidence
@@ -72,5 +80,8 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: ades-v3-qa-evidence
-          path: test/fixtures/v26-site/qa/
+          path: |
+            test/fixtures/v26-site/qa/
+            experiments/reference-intelligence-ablation/baseline/qa/
+            experiments/reference-intelligence-ablation/treatment/qa/
           if-no-files-found: warn
