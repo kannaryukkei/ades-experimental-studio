@@ -4,6 +4,8 @@ on:
   push:
     branches: [ades-v3-foundation, main]
     paths:
+      - '.gitignore'
+      - 'integrations/**'
       - 'AGENTS.md'
       - 'core/**'
       - 'docs/**'
@@ -19,6 +21,8 @@ on:
   pull_request:
     branches: [ades-v3-foundation, main]
     paths:
+      - '.gitignore'
+      - 'integrations/**'
       - 'AGENTS.md'
       - 'core/**'
       - 'docs/**'

@@ -233,12 +233,12 @@
       "canonical": "Nutlope/hallmark",
       "license": "MIT",
       "name": "hallmark",
-      "notes": "Second anti-slop pass after Impeccable. Order: direction drafted with wave-2 inputs, Impeccable audit, then hallmark audit against the ban list on the render.",
+      "notes": "MIT design skill with a 50-theme material catalogue, task-shaped page composition, browser slop-lint gates, and redesign/audit workflows that record and preserve existing page content and wiring. Use after ADES direction and contract approval; Hallmark does not replace ADES methodology or QA gates.",
       "slot": "Anti-slop audit (second pass)",
       "stars": 64193,
       "stars_verified_date": "2026-12-02",
       "status": "Core",
-      "use_when": "Anti-slop checklist for Claude Code / Cursor / Codex builders."
+      "use_when": "Use as a second-pass design/review skill when building or redesigning a website, especially to diversify visual direction and catch generic UI patterns. Preserve the approved brief, content, and interactions."
     },
     {
       "ades_step": "Step 3 — Write one direction",
@@ -275,15 +275,45 @@
       "stars_verified_date": "2026-12-03",
       "status": "Core",
       "use_when": "Before adding any dependency, component, or section. The only new Core entry of this set."
+    },
+    {
+      "ades_step": "Step 1 / Step 7 — Inspect and audit",
+      "canonical": "Graphify-Labs/graphify",
+      "license": "Apache-2.0",
+      "name": "Graphify",
+      "notes": "Optional local codebase knowledge graph. The vendored skill and references are under integrations/skills/graphify (upstream ref v8). Code AST extraction is local; semantic extraction for documents/media may use model tokens and requires explicit approval. Keep generated graphify-out/ output untracked by default.",
+      "slot": "Codebase / architecture intelligence",
+      "status": "Supporting",
+      "use_when": "Use for broad architecture, cross-file dependency paths, relationship tracing, and impact analysis when ordinary search is insufficient. Do not build a graph for a simple one-file lookup."
+    },
+    {
+      "ades_step": "Step 2 — Reference intelligence",
+      "canonical": "D4Vinci/Scrapling",
+      "license": "BSD 3-Clause (official agent skill)",
+      "name": "Scrapling",
+      "notes": "Official author-published agent skill (v0.5.2), curated under integrations/skills/scrapling with upstream references and license. Optional Python extraction/browser tooling; not a default dependency. Respect robots.txt, terms, authorization, and ADES privacy/safety rules.",
+      "slot": "Reference extraction / dynamic-page research",
+      "status": "Supporting",
+      "use_when": "Use only when authorized reference extraction needs dynamic rendering, session-aware fetching, or structured crawling beyond the available browser/reference tooling."
+    },
+    {
+      "ades_step": "Architecture / optional model orchestration",
+      "canonical": "cheaper-inference/OmniRoute",
+      "license": "MIT",
+      "name": "OmniRoute",
+      "notes": "Reference-only architecture study (upstream release/v3.8.55). Not vendored, installed, or required. Centralizes model-provider selection and fallback, but requires external provider accounts/credentials and therefore is not part of ADES's API-key-free default.",
+      "slot": "Model routing / provider fallback",
+      "status": "Supporting",
+      "use_when": "Consider only for a separately approved future workflow that explicitly needs multiple provider accounts, credential management, and model routing. Never make it a prerequisite for standard ADES runs."
     }
   ],
-  "source": "ADES Playbook, pruned to essential variables only (2026-12-02). Core entries only: repos whose pattern, component, or check directly changes the built website or its QA verdict. Supporting-only and Held identities were removed, not downgraded.",
+  "source": "ADES repository library, curated update (2026-12-04). Existing Core entries retained; Hallmark refreshed; Ponytail confirmed already present. Graphify and official Scrapling added as optional Supporting capabilities. OmniRoute recorded as a reference-only option, not a dependency.",
   "status_meanings": {
     "Core": "Default in every relevant project.",
     "Held": "Do not install or cite yet; reason recorded.",
     "Supporting": "Use when the specific need arises, under the stated rule."
   },
-  "verified_date": "2026-12-03",
-  "version": "1.3-pure",
+  "verified_date": "2026-12-04",
+  "version": "1.4-curated",
   "warning": "Star counts are a snapshot on verified_date, not permanent facts. Re-verify stars, maintenance status, and licence before quoting or reusing. A licence value of NOT VERIFIED means: do not copy code verbatim until the repo LICENSE file has been read and recorded. Identities that could not be verified are excluded from this library entirely."
 }

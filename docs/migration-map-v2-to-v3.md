@@ -17,7 +17,7 @@ The successful ADES-Muse v2.6 methodology remains the quality benchmark. The mig
 - `core/ADES-MUSE-v2.6.md` — source `ADES.md` copied verbatim.
 - `docs/ades-playbook.md`, `docs/pattern-library.md`, `docs/body-patterns.md`, `docs/hero-patterns.md`, `docs/reference-library.md`, `docs/sellable-bar.md`, `docs/what-ten-looks-like.md`.
 - `data/repo-library.json`, `data/verdicts.md`, and all 28 JSON records in `data/patterns/` (including four anti-pattern records).
-- 54 responsive screenshot PNGs under `data/patterns/renders/` (1440px and 390px evidence where available).
+- All 56 source render slots are accounted for; two byte-identical pairs share canonical paths, leaving 54 unique PNG payloads under `data/patterns/renders/`.
 - `schemas/visual-contract-v2.3.schema.json` through `visual-contract-v2.6.schema.json`.
 - `scripts/`: v2.3–v2.6 contract validators, site/commercial QA, reference inspector, motion and version-specific measurement utilities, image-quality utility.
 - `test/`: source test files and the valid/invalid contract and HTML fixture files required by the imported tests, including v2.3–v2.6 site fixtures and local vendor assets. The v2.5 motion demo's seven vendor modules are present.
@@ -50,8 +50,8 @@ The original live companion playbook and repository library were separately veri
 
 ## Known migration gaps
 
-1. Two large pattern screenshots — `data/patterns/renders/no-two-sections-share-layout-1440.png` and `no-two-sections-share-layout-390.png` — remain to be copied and Git-blob-checksum-verified. Their source SHAs and exact byte sizes are recorded in [source provenance](source-provenance.md). The other 54 of 56 source PNGs are present.
-2. **Automated source/target text provenance audit: substantially completed.** A Git tree/blob comparison found 210 corresponding source/target paths: 206 identical blobs and four intentional differences, all documented. The source-only paths were reviewed as scope exclusions or the two known screenshot gaps; they are not silently treated as migrated.
+1. Binary migration gap: CLOSED. Both `no-two-sections-share-layout` screenshots are present and their exact source blob SHAs are recorded in [source provenance](source-provenance.md). All 56 render slots are represented by 54 unique payloads after exact duplicate consolidation.
+2. **Automated source/target provenance audit: VERIFIED.** The post-restoration Git tree/blob comparison found 212 corresponding source/target paths: 208 identical blobs and four intentional differences, all documented. The active-tree purge and its intentional exclusions are separately recorded in [source provenance](source-provenance.md).
 3. Agent compatibility: Codex/Cursor/Antigravity remain NOT VERIFIED until each environment passes the capability contract, especially rendered browser inspection and interaction QA.
 4. TAMU pilot: the uploaded TAMU brief's Visual Contract is proposed, not approved; do not build that pilot until the human approval gate is satisfied.
 
@@ -61,8 +61,7 @@ The merge to main triggered GitHub Actions run [47235025790](https://github.com/
 
 ## Next sequence
 
-1. Transfer the two original screenshot binaries through a binary-capable local Git clone and verify the exact Git blob SHAs; do not redraw or substitute them.
-2. Inspect the completed main-branch CI run and preserve its real results.
-3. Test Codex, Cursor, and Antigravity against the capability contract, including browser-rendered inspection and interaction QA.
-4. Read and audit the uploaded TAMU project brief, then submit the five-line brief summary, evidence labels, scope, and constraints for operator approval. No Visual Contract or build before that approval.
-5. Only propose changes to quality gates after pilot evidence and explicit operator approval.
+1. Run the full test and rendered-QA suite against the purge/integration branch before merging.
+2. Test Codex, Cursor, and Antigravity against the capability contract, including browser-rendered inspection and interaction QA.
+3. Read and audit the uploaded TAMU project brief, then submit the five-line brief summary, evidence labels, scope, and constraints for operator approval. No Visual Contract or build before that approval.
+4. Only propose changes to quality gates after pilot evidence and explicit operator approval.
