@@ -28,10 +28,11 @@ import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
-test('baseline and treatment use the exact same shared visual stylesheet', () => {
-  const shared = readFileSync(resolve(root, 'experiments/reference-intelligence-ablation/style.css'), 'utf8');
-  const baselineCss = readFileSync(resolve(root, 'experiments/reference-intelligence-ablation/baseline/style.css'), 'utf8');
-  const treatmentCss = readFileSync(resolve(root, 'experiments/reference-intelligence-ablation/treatment/style.css'), 'utf8');
-  assert.equal(baselineCss, shared);
-  assert.equal(treatmentCss, shared);
+test('baseline and treatment embed the exact same shared visual stylesheet', () => {
+  const shared = readFileSync(resolve(root, 'experiments/reference-intelligence-ablation/style.css'), 'utf8').trim();
+  const baselineHtml = readFileSync(resolve(root, 'experiments/reference-intelligence-ablation/baseline/index.html'), 'utf8');
+  const treatmentHtml = readFileSync(resolve(root, 'experiments/reference-intelligence-ablation/treatment/index.html'), 'utf8');
+  const extract = html => html.match(/<style>\\s*([\\s\\S]*?)\\s*<\\/style>/)?.[1]?.trim() ?? null;
+  assert.equal(extract(baselineHtml), shared);
+  assert.equal(extract(treatmentHtml), shared);
 });
