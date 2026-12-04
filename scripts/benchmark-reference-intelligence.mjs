@@ -16,7 +16,7 @@ export function evaluate(html) {
   return {
     taskToServiceMatching: cards.length >= 6 && cards.every(card => /Cocok untuk:/i.test(card)),
     contextualPricing: cards.length >= 6 && contextualCards === cards.length,
-    guidedIntake: /<form[^>]*id=["']service-intake["']/i.test(html) &&
+    guidedIntake: /<(?:form|fieldset)[^>]*id=["']service-intake["']/i.test(html) &&
       /name=["']problem["']/i.test(html) && /name=["']service["']/i.test(html) &&
       /name=["']bike["']/i.test(html),
     operationalExpectations: /sebelum 10[.:]00/i.test(html) &&
