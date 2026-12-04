@@ -20,3 +20,18 @@ test('benchmark checks are independently measurable, not inferred from a declare
   assert.equal(treatment.visitPlanning, false);
   assert.equal(treatment.taskToServiceMatching, false);
 });
+
+
+import { readFileSync } from 'node:fs';
+import { resolve, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+
+test('baseline and treatment use the exact same shared visual stylesheet', () => {
+  const shared = readFileSync(resolve(root, 'experiments/reference-intelligence-ablation/style.css'), 'utf8');
+  const baselineCss = readFileSync(resolve(root, 'experiments/reference-intelligence-ablation/baseline/style.css'), 'utf8');
+  const treatmentCss = readFileSync(resolve(root, 'experiments/reference-intelligence-ablation/treatment/style.css'), 'utf8');
+  assert.equal(baselineCss, shared);
+  assert.equal(treatmentCss, shared);
+});
