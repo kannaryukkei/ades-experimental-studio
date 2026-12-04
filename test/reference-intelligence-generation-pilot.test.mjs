@@ -32,7 +32,7 @@ test('baseline arm explicitly excludes the BIZ knowledge bank', () => {
   const block = extractCondition(baseline);
   assert.match(block, /do NOT open, fetch, search for, summarize or use/i);
   assert.match(block, /brief-only business-intelligence condition/i);
-  assert.doesNotMatch(block, /BIZ-0[1-9]|BIZ-1[0-4]|business-pattern-knowledge\.md/i);
+  assert.doesNotMatch(block, /BIZ-|business-pattern-knowledge\.md/i);
 });
 
 test('treatment arm uses only the five preselected relevant BIZ rules', () => {
@@ -55,8 +55,9 @@ test('both arms freeze the same brief, references, model controls and deliverabl
     assert.match(prompt, /Roda Pagi/);
     assert.match(prompt, /visual-contract\.json/);
     assert.match(prompt, /run-record\.md/);
+    assert.match(prompt, /WITHHELD_FOR_BLIND_REVIEW/);
     assert.match(prompt, /Approved — build exactly to this contract/);
     assert.match(prompt, /same ChatGPT model, reasoning setting/);
-    assert.match(prompt, /no-transmitting demo/i);
+    assert.match(prompt, /non-transmitting demo/i);
   }
 });
