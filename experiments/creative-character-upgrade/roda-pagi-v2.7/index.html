@@ -142,6 +142,8 @@
 
     /* 02 — Price ledger */
     .services-section{position:relative;overflow:hidden;padding-block:clamp(76px,9vw,122px);color:var(--paper-light);background:var(--forest-deep)}
+    .ledger-aside .text-action{border-color:rgba(251,248,240,.4);color:var(--paper-light)}
+    .ledger-aside .text-action:hover{border-color:var(--yellow);color:var(--forest-deep);background:var(--yellow)}
     .services-section::before{position:absolute;top:-280px;right:-130px;width:660px;height:660px;content:"";border:1px solid rgba(232,201,99,.18);border-radius:50%;box-shadow:0 0 0 40px rgba(232,201,99,.025),0 0 0 120px rgba(232,201,99,.018);pointer-events:none}
     .services-top{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:44px}
     .services-top .section-head{margin:0}
@@ -171,7 +173,7 @@
     .scope-note b{color:var(--yellow)}
 
     /* 03 — Visit chapter / one justified pin */
-    .visit-section{position:relative;padding-block:clamp(68px,8vw,104px);background:var(--yellow)}
+    .visit-section{position:relative;padding-block:clamp(68px,8vw,104px);background-color:var(--yellow);background-image:linear-gradient(rgba(232,201,99,.84),rgba(232,201,99,.84)),url("assets/workshop.jpg");background-size:cover;background-position:center 48%;background-repeat:no-repeat}
     .visit-section::before{position:absolute;top:0;right:0;bottom:0;width:28%;content:"";opacity:.22;background:repeating-linear-gradient(135deg,transparent 0 11px,rgba(23,39,37,.15) 11px 12px);pointer-events:none}
     .visit-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:28px;margin-bottom:34px}
     .visit-heading .section-head{margin:0}
