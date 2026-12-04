@@ -1782,7 +1782,7 @@ function validateV2_5(c) {
   // --- budget counts from the page (declaration-side; QA re-counts live) ---
   if (isPlainObject(m.budget)) {
     const b = m.budget;
-    const pinCount = countMarker(/data-pin\b/g);
+    const pinCount = c.schemaVersion === 2.7 ? countMarker(/data-pin(?=\s|=|\/>|>)/g) : countMarker(/data-pin\b/g);
     check('v2.5 pinned elements in the page (data-pin) <= motion.budget.maxPinnedSections',
       pinCount !== null && Number.isInteger(b.maxPinnedSections) && pinCount <= b.maxPinnedSections,
       pinCount === null ? 'index.html not found — NOT VERIFIED'

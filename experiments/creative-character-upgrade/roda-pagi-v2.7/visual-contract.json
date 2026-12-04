@@ -574,19 +574,19 @@
       "dimension": "perception",
       "claim": "The H1 remains the only loud typographic hero element; the licensed context image adds warmth and the smaller RP—01 SVG preserves the original technical signal.",
       "viewport": "1440×1000 desktop",
-      "passSignal": "CI screenshot inspection shows the photograph loaded at naturalWidth 1280, the H1 remains primary, and the original SVG inset is readable without obscuring the photo caption."
+      "passSignal": "NOT VERIFIED — CI screenshot inspection shows the photograph loaded at naturalWidth 1280, the H1 remains primary, and the original SVG inset is readable without obscuring the photo caption."
     },
     {
       "dimension": "comprehension",
       "claim": "At 390px, the visitor sees the drop-off-only model, the request and price actions, and the Bandung/hours/seats evidence before the photo.",
       "viewport": "390×844 mobile",
-      "passSignal": "Measured local Chromium layout places both actions and the hero evidence above the photo; the hero image is a 160–190px context band and has no horizontal overflow."
+      "passSignal": "NOT VERIFIED — Measured local Chromium layout places both actions and the hero evidence above the photo; the hero image is a 160–190px context band and has no horizontal overflow."
     },
     {
       "dimension": "responsive",
       "claim": "The service ledger keeps prices and extra-part/scope limitations attached; the page has no horizontal overflow across 320–1920px.",
       "viewport": "320–1920px responsive sweep",
-      "passSignal": "Browser QA records no horizontal document overflow and the section/visit pin behavior falls back to static flow at touch/mobile and reduced motion."
+      "passSignal": "NOT VERIFIED — Browser QA records no horizontal document overflow and the section/visit pin behavior falls back to static flow at touch/mobile and reduced motion."
     }
   ],
   "colorSequence": [
